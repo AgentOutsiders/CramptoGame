@@ -21,9 +21,17 @@ const SECTIONS: Array = [
 	{"title": "Licence du jeu", "lines": ["PolyForm Noncommercial 1.0.0"]},
 	{"title": "Police d'écriture", "lines": ["Pixel Operator 8", "par Jayvee Enaguas", "licence CC0 1.0"]},
 	{"title": "Moteur de jeu", "lines": ["Godot Engine", "licence MIT"]},
-	{"title": "Effets sonores", "lines": ["\"Button Press\" et", "\"Cash Register Kaching\"", "par DRAGON-STUDIO, via Pixabay", "Pixabay Content License"]},
-	{"title": "Images", "lines": ["Créées par l'équipe avec des scripts", "Python écrits avec Claude Code,", "ou générées avec Gemini", "puis pixélisées"]},
-	{"title": "Merci d'avoir joué !", "lines": []},
+	{"title": "Effets sonores", "lines": ["\"Button Press\"", "par DRAGON-STUDIO", "\"Cashier ka-ching sound effect\"", "par u_byub5wd934", "via Pixabay, Pixabay Content License"]},
+	{"title": "Images", "lines": ["Dessinées par l'équipe,", "créées avec des scripts Python", "écrits avec Claude Code,", "ou générées par IA (Gemini)", "puis pixélisées"]},
+]
+
+# Font size of the license texts at the end of the credits, small so the long lines fit on the paper
+const LICENSE_FONT_SIZE: int = 14
+
+# Notice asked by the FreeType license, FreeType is used by Godot to draw the texts
+const FREETYPE_NOTICE: Array[String] = [
+	"Portions of this software are copyright © 2025 The FreeType Project",
+	"(www.freetype.org). All rights reserved.",
 ]
 
 # Area that hides what goes out, list of the names and back button
@@ -84,6 +92,27 @@ func build_credits() -> void:
 		var spacer: Control = Control.new()
 		spacer.custom_minimum_size.y = 30
 		credits_list.add_child(spacer)
+
+	# The MIT license of Godot asks to give its text with the game, we take it from the engine so it is exact
+	var license_title: Label = create_label("Licence de Godot Engine", 36)
+	license_title.add_theme_stylebox_override("normal", title_box)
+	credits_list.add_child(license_title)
+	for line in Engine.get_license_text().split("\n"):
+		credits_list.add_child(create_label(line, LICENSE_FONT_SIZE))
+
+	var spacer_end: Control = Control.new()
+	spacer_end.custom_minimum_size.y = 30
+	credits_list.add_child(spacer_end)
+	for line in FREETYPE_NOTICE:
+		credits_list.add_child(create_label(line, LICENSE_FONT_SIZE))
+
+	# The last line of the credits
+	var spacer_thanks: Control = Control.new()
+	spacer_thanks.custom_minimum_size.y = 30
+	credits_list.add_child(spacer_thanks)
+	var thanks: Label = create_label("Merci d'avoir joué !", 36)
+	thanks.add_theme_stylebox_override("normal", title_box)
+	credits_list.add_child(thanks)
 
 
 # Creates the highlighter stroke shown behind the titles
