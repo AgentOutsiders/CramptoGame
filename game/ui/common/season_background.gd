@@ -1,5 +1,5 @@
 # Animated background of the game, it follows the seasons of the school year
-# Each picture is a sprite sheet made from a GIF: 96 frames of 480x270 pixels, 12 per row
+# Each picture is a sprite sheet made from a GIF: frames of 480x270 pixels, 12 per row
 extends TextureRect
 class_name SeasonBackground
 
@@ -22,11 +22,10 @@ const FILES: Array[String] = [
 ]
 const WEEKS_PER_BACKGROUND: int = 4
 
-# Size and number of the frames in the sprite sheet, and time of one frame like in the GIF
+# Size of the frames in the sprite sheet, and time of one frame like in the GIF
 const FRAME_WIDTH: int = 480
 const FRAME_HEIGHT: int = 270
 const COLUMNS: int = 12
-const FRAME_COUNT: int = 96
 const FRAME_TIME: float = 0.08
 
 # Sprite sheet to show instead of the season one, used by the menus before the game starts
@@ -35,6 +34,8 @@ const FRAME_TIME: float = 0.08
 # Part of the sprite sheet shown on the screen, we move it to play the animation
 var atlas: AtlasTexture
 var frame: int = 0
+# Number of frames, found from the size of the sprite sheet
+var frame_count: int = 1
 var time: float = 0.0
 
 
@@ -48,9 +49,11 @@ func _ready() -> void:
 		atlas.atlas = sheet
 	else:
 		atlas.atlas = load(FOLDER + FILES[index])
+	# The sheets do not all have the same number of frames, so we count the rows of the sheet
+	frame_count = COLUMNS * floori(atlas.atlas.get_height() / float(FRAME_HEIGHT))
 	# The first frame depends on the time since the game was launched,
 	# so the animation goes on without starting again when the screen changes
-	frame = floori(Time.get_ticks_msec() / (FRAME_TIME * 1000.0)) % FRAME_COUNT
+	frame = floori(Time.get_ticks_msec() / (FRAME_TIME * 1000.0)) % frame_count
 	show_frame(frame)
 	texture = atlas
 
@@ -60,7 +63,7 @@ func _process(delta: float) -> void:
 	time = time + delta
 	if time >= FRAME_TIME:
 		time = time - FRAME_TIME
-		frame = (frame + 1) % FRAME_COUNT
+		frame = (frame + 1) % frame_count
 		show_frame(frame)
 
 
