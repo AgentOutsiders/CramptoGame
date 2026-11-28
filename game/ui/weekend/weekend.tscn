@@ -1,8 +1,42 @@
 [gd_scene format=3 uid="uid://ca4elfusopvnm"]
 
 [ext_resource type="Script" uid="uid://c2jsnuvs85by3" path="res://ui/weekend/weekend.gd" id="1_weekend"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/bedroom.png" id="2_room"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/hud_tag.png" id="3_tag"]
+[ext_resource type="Script" path="res://ui/weekend/room_hotspot.gd" id="4_hotspot"]
+[ext_resource type="PackedScene" path="res://ui/common/week_frieze.tscn" id="5_frieze"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/bed_outline.png" id="7_bed_outline"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/bed_mask.png" id="8_bed_mask"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/jacket_outline.png" id="9_jacket_outline"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/jacket_mask.png" id="10_jacket_mask"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/books_outline.png" id="11_books_outline"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/books_mask.png" id="12_books_mask"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/computer_outline.png" id="13_computer_outline"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/computer_mask.png" id="14_computer_mask"]
+[ext_resource type="PackedScene" path="res://ui/common/money_tag.tscn" id="15_money"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/board_outline.png" id="16_board_outline"]
+[ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/board_mask.png" id="17_board_mask"]
+[ext_resource type="PackedScene" path="res://ui/common/scores_button.tscn" id="18_scores_button"]
 
-[node name="Weekend" type="Control" unique_id=392063484]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tag"]
+content_margin_left = 52.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 14.0
+texture = ExtResource("3_tag")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 24.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+bg_color = Color(0, 0, 0, 0.92)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Weekend" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,44 +45,123 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_weekend")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=669845476]
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 100
-theme_override_constants/margin_bottom = 100
+texture = ExtResource("2_room")
+expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1378862573]
+[node name="RoomControl" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BedHotspot" type="Control" parent="RoomControl"]
+unique_name_in_owner = true
+layout_mode = 1
+script = ExtResource("4_hotspot")
+room_rect = Rect2(1314, 578, 606, 358)
+outline = ExtResource("7_bed_outline")
+click_mask = ExtResource("8_bed_mask")
+tag_text = "Se reposer"
+tag_offset = Vector2(80, 120)
+
+[node name="JacketHotspot" type="Control" parent="RoomControl"]
+unique_name_in_owner = true
+layout_mode = 1
+script = ExtResource("4_hotspot")
+room_rect = Rect2(1082, 334, 176, 498)
+outline = ExtResource("9_jacket_outline")
+click_mask = ExtResource("10_jacket_mask")
+tag_text = "Sortir"
+
+[node name="BooksHotspot" type="Control" parent="RoomControl"]
+unique_name_in_owner = true
+layout_mode = 1
+script = ExtResource("4_hotspot")
+room_rect = Rect2(756, 558, 220, 78)
+outline = ExtResource("11_books_outline")
+click_mask = ExtResource("12_books_mask")
+tag_text = "Réviser"
+
+[node name="ComputerHotspot" type="Control" parent="RoomControl"]
+unique_name_in_owner = true
+layout_mode = 1
+script = ExtResource("4_hotspot")
+room_rect = Rect2(406, 454, 212, 176)
+outline = ExtResource("13_computer_outline")
+click_mask = ExtResource("14_computer_mask")
+tag_text = "Boutique"
+
+[node name="BoardHotspot" type="Control" parent="RoomControl"]
+unique_name_in_owner = true
+layout_mode = 1
+script = ExtResource("4_hotspot")
+room_rect = Rect2(1470, 190, 272, 200)
+outline = ExtResource("16_board_outline")
+click_mask = ExtResource("17_board_mask")
+tag_text = "Mes résultats"
+tag_below = true
+
+[node name="TopHBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 160.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="WeekTag" type="PanelContainer" parent="TopHBoxContainer"]
+custom_minimum_size = Vector2(440, 100)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_styles/panel = SubResource("StyleBoxTexture_tag")
 
-[node name="SummaryLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=69657721]
+[node name="WeekLabel" type="Label" parent="TopHBoxContainer/WeekTag"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-text = "Résumé"
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 22
+text = "Semaine 1
+Week-end"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="ShopButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=453927473]
+[node name="WeekFrieze" parent="TopHBoxContainer" instance=ExtResource("5_frieze")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Boutique"
 
-[node name="StudyButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1103764885]
+[node name="MoneyTag" parent="TopHBoxContainer" instance=ExtResource("15_money")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Activité : étudier"
 
-[node name="SocializeButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2107084175]
+[node name="ActivityCard" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="CardVBoxContainer" type="VBoxContainer" parent="ActivityCard"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Activité : sortir"
+mouse_filter = 2
+theme_override_constants/separation = 8
 
-[node name="RestButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1532879108]
+[node name="ScoresButton" parent="." instance=ExtResource("18_scores_button")]
 unique_name_in_owner = true
-layout_mode = 2
-text = "Activité : se reposer"
+visible = false
+layout_mode = 0

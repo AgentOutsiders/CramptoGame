@@ -1,0 +1,71 @@
+# Animated background of the game, it follows the seasons of the school year
+# Each picture is a sprite sheet made from a GIF: 96 frames of 480x270 pixels, 12 per row
+extends TextureRect
+class_name SeasonBackground
+
+const FOLDER: String = "res://assets/background/season/"
+# One background for every 4 weeks, from September to June
+const FILES: Array[String] = [
+	"01_september_back_to_school.png",
+	"02_october_autumn.png",
+	"03_october_rain.png",
+	"04_october_halloween_night.png",
+	"05_november_fog.png",
+	"06_december_first_snow.png",
+	"07_december_christmas_night.png",
+	"08_january_winter.png",
+	"09_february_thaw.png",
+	"10_april_spring.png",
+	"11_may_rainbow.png",
+	"12_june_summer.png",
+	"13_june_fireflies_night.png",
+]
+const WEEKS_PER_BACKGROUND: int = 4
+
+# Size and number of the frames in the sprite sheet, and time of one frame like in the GIF
+const FRAME_WIDTH: int = 480
+const FRAME_HEIGHT: int = 270
+const COLUMNS: int = 12
+const FRAME_COUNT: int = 96
+const FRAME_TIME: float = 0.08
+
+# Sprite sheet to show instead of the season one, used by the menus before the game starts
+@export var sheet: Texture2D
+
+# Part of the sprite sheet shown on the screen, we move it to play the animation
+var atlas: AtlasTexture
+var frame: int = 0
+var time: float = 0.0
+
+
+func _ready() -> void:
+	# We choose the background of the current week: weeks 1 to 4 get the first one, and so on
+	var index: int = floori((GameManager.current_week - 1) / float(WEEKS_PER_BACKGROUND))
+	index = clampi(index, 0, FILES.size() - 1)
+
+	atlas = AtlasTexture.new()
+	if sheet != null:
+		atlas.atlas = sheet
+	else:
+		atlas.atlas = load(FOLDER + FILES[index])
+	# The first frame depends on the time since the game was launched,
+	# so the animation goes on without starting again when the screen changes
+	frame = floori(Time.get_ticks_msec() / (FRAME_TIME * 1000.0)) % FRAME_COUNT
+	show_frame(frame)
+	texture = atlas
+
+
+# Called every frame, goes to the next picture of the animation every FRAME_TIME seconds
+func _process(delta: float) -> void:
+	time = time + delta
+	if time >= FRAME_TIME:
+		time = time - FRAME_TIME
+		frame = (frame + 1) % FRAME_COUNT
+		show_frame(frame)
+
+
+# Shows one frame by moving the visible part of the sprite sheet
+func show_frame(number: int) -> void:
+	var x: int = (number % COLUMNS) * FRAME_WIDTH
+	var y: int = floori(number / float(COLUMNS)) * FRAME_HEIGHT
+	atlas.region = Rect2(x, y, FRAME_WIDTH, FRAME_HEIGHT)

@@ -51,3 +51,30 @@ Cette statistique correspond à l'argent disponible additionné des revenus mens
 - Moyen de transport
 - Moyen de révision
 - Divertissement
+
+## Organisation du dépôt
+
+- `docs/` : diagramme UML (`uml.puml`) et règles de nommage (`naming_rules.md`)
+- `game/` : projet Godot
+  - `assets/` : images, sons et police
+    - `background/` : fonds animés (menu, saisons, chambre du week-end)
+    - `character/`, `item/`, `event/` : personnages, icônes des objets, images des choix
+    - `ui/` : morceaux de papier, surligneurs par couleur, icônes et thème du jeu
+  - `core/autoload/` : scripts globaux (GameManager, AudioManager, Highlighter)
+  - `models/` : classes de données (Event, Choice, Item, StatModifier, StatType)
+  - `data/` : ressources du jeu (personnages, événements, objets)
+  - `ui/` : un dossier par écran, `ui/common/` pour les éléments partagés
+
+## Licence et crédits
+
+CramptoGame est distribué sous la licence **PolyForm Noncommercial 1.0.0** : usage non commercial uniquement. Le texte complet est dans le fichier [LICENSE](LICENSE) et sur [polyformproject.org](https://polyformproject.org/licenses/noncommercial/1.0.0).
+
+Required Notice: Copyright CramptoStudio, Maxime Peignier, Yanis Herlin, Lucas Treiber-Lustig, Alexis Danrée
+
+- **Équipe** : Alexis Danrée, Yanis Herlin, Maxime Peignier, Lucas Treiber-Lustig
+- **Police d'écriture** : Pixel Operator 8, par Jayvee Enaguas, licence CC0 1.0
+- **Moteur de jeu** : Godot Engine, licence MIT
+- **Effets sonores** : "Button Press" et "Cash Register Kaching" par DRAGON-STUDIO, via Pixabay, Pixabay Content License
+- **Images** : créées par l'équipe avec des scripts Python écrits avec Claude Code, ou générées avec Gemini puis pixélisées
+
+Dans le jeu, les crédits et les conditions d'utilisation sont accessibles depuis l'écran Réglages.

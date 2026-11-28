@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/event/choice_placeholder.png" id="99"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+
+[sub_resource type="Resource" id="Mod_0_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = 0.03
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Urgences dentaires"
+_description = "Soigné en une heure, mais pas donné."
+_money_impact = -60
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Prendre un antidouleur"
+_description = "La douleur passe… pour quelques heures."
+_money_impact = -8
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_2_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.05
+
+[sub_resource type="Resource" id="Mod_2_1"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -3
+
+[sub_resource type="Resource" id="Choice_2"]
+script = ExtResource("2")
+_name = "Attendre le rendez-vous"
+_description = "Trois semaines à mâcher d'un seul côté."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0"), SubResource("Mod_2_1")])
+_image = ExtResource("99")
+
+[resource]
+script = ExtResource("3")
+_title = "Rage de dent"
+_description = "Une dent te fait mal, et le premier rendez-vous chez le dentiste est dans trois semaines."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])

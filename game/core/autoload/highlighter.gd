@@ -17,7 +17,7 @@ const COLORS: Array = [
 ]
 
 # Button styles that use a highlighter image
-const STYLE_NAMES: Array = ["focus", "pressed", "hover_pressed"]
+const STYLE_NAMES: Array = ["focus", "hover", "pressed", "hover_pressed"]
 
 # Index of the current color in the COLORS list
 var current_index: int = 0

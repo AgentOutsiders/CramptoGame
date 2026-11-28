@@ -1,71 +1,219 @@
+# Week-end screen: the player is in their room and clicks on an object to choose what to do
+# The bed, the jacket and the books are activities that end the week-end
+# The computer opens the shop and the board shows the results, they do not end the week-end
+# When the mouse is on an object, a small dark card next to it says what it does
 extends Control
 
 const SHOP_PATH: String = "res://ui/shop/shop.tscn"
 
-@onready var summary_label: Label = %SummaryLabel
-@onready var shop_button: Button = %ShopButton
-@onready var study_button: Button = %StudyButton
-@onready var socialize_button: Button = %SocializeButton
-@onready var rest_button: Button = %RestButton
+# Colors of the texts on the dark card, and the colors of what is won or lost
+const TEXT_COLOR: Color = Color.WHITE
+const SOFT_TEXT_COLOR: Color = Color(0.7, 0.75, 0.85)
+const GAIN_COLOR: Color = Color(0.3, 0.85, 0.4)
+const LOSS_COLOR: Color = Color(1, 0.45, 0.45)
+# Space between an object and its card, and the limits of the card on the screen
+const CARD_GAP: float = 24.0
+const CARD_TOP_LIMIT: float = 180.0
+const CARD_BOTTOM_MARGIN: float = 20.0
+# Multipliers go from 0.5 to 2, like in the scores panel
+const MIN_MULTIPLIER: float = 0.5
+const MAX_MULTIPLIER: float = 2.0
+
+@onready var week_label: Label = %WeekLabel
+@onready var money_tag: MoneyTag = %MoneyTag
+@onready var week_frieze: WeekFrieze = %WeekFrieze
+
+@onready var bed_hotspot: RoomHotspot = %BedHotspot
+@onready var jacket_hotspot: RoomHotspot = %JacketHotspot
+@onready var books_hotspot: RoomHotspot = %BooksHotspot
+@onready var computer_hotspot: RoomHotspot = %ComputerHotspot
+@onready var board_hotspot: RoomHotspot = %BoardHotspot
+
+# Card shown next to the object under the mouse, and the box where its lines are written
+@onready var activity_card: PanelContainer = %ActivityCard
+@onready var card_box: VBoxContainer = %CardVBoxContainer
+# Hidden button of the other screens, used to open the results window from the board
+@onready var scores_button: ScoresButton = %ScoresButton
+
+# Effects of each activity on the stats
+var study_modifiers: Array[StatModifier] = []
+var socialize_modifiers: Array[StatModifier] = []
+var rest_modifiers: Array[StatModifier] = []
 
 
 func _ready() -> void:
-	shop_button.pressed.connect(_on_shop_pressed)
-	study_button.pressed.connect(_on_study_pressed)
-	socialize_button.pressed.connect(_on_socialize_pressed)
-	rest_button.pressed.connect(_on_rest_pressed)
-	update_summary()
+	# We create the effects of each activity
+	# Each activity also costs a little, so the player has to balance them
+	study_modifiers = [make_modifier(StatType.Type.SCIENTIFIC, 3), make_modifier(StatType.Type.LITERATURE, 2), make_modifier(StatType.Type.METHODOLOGY, 0, 0.03), make_modifier(StatType.Type.LEISURE, -2)]
+	socialize_modifiers = [make_modifier(StatType.Type.SOCIAL_LIFE, 5), make_modifier(StatType.Type.LEISURE, 2), make_modifier(StatType.Type.SLEEP, 0, -0.03)]
+	rest_modifiers = [make_modifier(StatType.Type.SLEEP, 0, 0.05), make_modifier(StatType.Type.LEISURE, 1)]
+
+	# We show the week and the money of the player
+	week_label.text = "Semaine " + str(GameManager.current_week) + "\nWeek-end"
+	# The money is green, orange or red depending on how much the player has
+	money_tag.show_money(GameManager.money)
+	# Saturday and Sunday are highlighted in the frieze
+	week_frieze.show_week([5, 6])
+
+	# When the mouse goes on an object, its card shows what it does
+	# bind gives the object and the text of its card to the function when it is called
+	books_hotspot.mouse_entered.connect(_show_activity_card.bind(books_hotspot, "Réviser", study_modifiers))
+	jacket_hotspot.mouse_entered.connect(_show_activity_card.bind(jacket_hotspot, "Sortir", socialize_modifiers))
+	bed_hotspot.mouse_entered.connect(_show_activity_card.bind(bed_hotspot, "Se reposer", rest_modifiers))
+	computer_hotspot.mouse_entered.connect(_show_info_card.bind(computer_hotspot, "Boutique", "Acheter des objets qui t'aident pour tes stats."))
+	board_hotspot.mouse_entered.connect(_show_info_card.bind(board_hotspot, "Mes résultats", "Voir ta scolarité, ton moral et toutes tes stats."))
+	# When the mouse leaves an object, its card is hidden
+	for hotspot in [books_hotspot, jacket_hotspot, bed_hotspot, computer_hotspot, board_hotspot]:
+		hotspot.mouse_exited.connect(_hide_card)
+
+	# When an object is clicked, we call its function written below
+	books_hotspot.pressed.connect(_on_activity_pressed.bind(study_modifiers))
+	jacket_hotspot.pressed.connect(_on_activity_pressed.bind(socialize_modifiers))
+	bed_hotspot.pressed.connect(_on_activity_pressed.bind(rest_modifiers))
+	computer_hotspot.pressed.connect(_on_shop_pressed)
+	board_hotspot.pressed.connect(_on_board_pressed)
 
 
-func update_summary() -> void:
-	var text: String = "Semaine %d / Année %d\nArgent : %d $\n" % [
-		GameManager.current_week,
-		GameManager.current_year,
-		GameManager.money
-	]
-	text += "Science : %d | Littérature : %d\n" % [
-		int(GameManager.stats.get(StatType.Type.SCIENTIFIC, 0)),
-		int(GameManager.stats.get(StatType.Type.LITERATURE, 0))
-	]
-	text += "Vie sociale : %d | Loisirs : %d\n" % [
-		int(GameManager.stats.get(StatType.Type.SOCIAL_LIFE, 0)),
-		int(GameManager.stats.get(StatType.Type.LEISURE, 0))
-	]
-	text += "Sommeil : x%.2f | Méthodologie : x%.2f | Assiduité : x%.2f" % [
-		GameManager.stats.get(StatType.Type.SLEEP, 1.0),
-		GameManager.stats.get(StatType.Type.METHODOLOGY, 1.0),
-		GameManager.stats.get(StatType.Type.ATTENDANCE, 1.0)
-	]
-	summary_label.text = text
-
-
-func apply_modifier(stat_type: StatType.Type, flat_bonus: int = 0, multiplier_bonus: float = 0.0) -> void:
+# Creates the effect of an activity on one stat
+func make_modifier(stat_type: StatType.Type, flat_bonus: int = 0, multiplier_bonus: float = 0.0) -> StatModifier:
 	var modifier: StatModifier = StatModifier.new()
 	modifier._stat_type = stat_type
 	modifier._flat_bonus = flat_bonus
 	modifier._multiplier_bonus = multiplier_bonus
-	GameManager.apply_stat_modifier(modifier)
+	return modifier
+
+
+# Card of an activity: what each stat wins or loses, then the two scores before and after
+func _show_activity_card(hotspot: RoomHotspot, title: String, modifiers: Array[StatModifier]) -> void:
+	_clear_card()
+	card_box.add_child(_make_label(title, 28, TEXT_COLOR))
+
+	# One line for each stat changed by the activity, green when it goes up and red when it goes down
+	for modifier in modifiers:
+		var type: StatType.Type = modifier.get_stat_type()
+		var change: float = modifier.get_flat_bonus()
+		var text: String = "%+d" % change
+		if StatType.is_multiplier(type):
+			change = modifier.get_multiplier_bonus()
+			text = ("%+.2f" % change).replace(".", ",")
+		var color: Color = GAIN_COLOR if change >= 0 else LOSS_COLOR
+		card_box.add_child(_make_row(StatType.display_name(type), text, color))
+
+	card_box.add_child(_make_line())
+
+	# The two scores, computed with the stats after the activity
+	var before: Dictionary = GameManager.stats
+	var after: Dictionary = _apply_modifiers(before, modifiers)
+	_add_score_row("Scolarité", GameManager.compute_academic_score(before), GameManager.compute_academic_score(after), GameManager.current_school_threshold)
+	_add_score_row("Moral", GameManager.compute_well_being_score(before), GameManager.compute_well_being_score(after), GameManager.DEPRESSION_THRESHOLD)
+
+	# The player must know that this choice ends the week-end
+	card_box.add_child(_make_label("Termine le week-end", 18, SOFT_TEXT_COLOR))
+	_place_card(hotspot)
+
+
+# Card of an object that is not an activity: a title and a short text
+func _show_info_card(hotspot: RoomHotspot, title: String, text: String) -> void:
+	_clear_card()
+	card_box.add_child(_make_label(title, 28, TEXT_COLOR))
+	var label: Label = _make_label(text, 20, TEXT_COLOR)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size.x = 300
+	card_box.add_child(label)
+	card_box.add_child(_make_label("Ne termine pas le week-end", 18, SOFT_TEXT_COLOR))
+	_place_card(hotspot)
+
+
+# Stats after the activity, with the same limits as in the game
+func _apply_modifiers(values: Dictionary, modifiers: Array[StatModifier]) -> Dictionary:
+	var result: Dictionary = values.duplicate()
+	for modifier in modifiers:
+		var type: StatType.Type = modifier.get_stat_type()
+		if StatType.is_multiplier(type):
+			result[type] = clampf(result[type] + modifier.get_multiplier_bonus(), MIN_MULTIPLIER, MAX_MULTIPLIER)
+		else:
+			result[type] = clampf(result[type] + modifier.get_flat_bonus(), 0.0, 100.0)
+	return result
+
+
+# Line "Scolarité   50 → 53", the new value is red when it is under the minimum
+func _add_score_row(title: String, before: float, after: float, limit: float) -> void:
+	var color: Color = TEXT_COLOR
+	if after < limit:
+		color = LOSS_COLOR
+	card_box.add_child(_make_row(title, "%d → %d" % [before, after], color))
+
+
+# Removes the lines of the old card
+func _clear_card() -> void:
+	for child in card_box.get_children():
+		child.queue_free()
+
+
+# Shows the card next to the object: on its left when the object is on the right of the screen, and the other way
+func _place_card(hotspot: RoomHotspot) -> void:
+	activity_card.visible = true
+	# The card takes the size of its new lines
+	activity_card.reset_size()
+	await get_tree().process_frame
+	activity_card.reset_size()
+	var card_size: Vector2 = activity_card.size
+	var object_rect: Rect2 = hotspot.get_global_rect()
+	var x: float = object_rect.end.x + CARD_GAP
+	if object_rect.get_center().x > size.x / 2.0:
+		x = object_rect.position.x - card_size.x - CARD_GAP
+	var y: float = object_rect.get_center().y - card_size.y / 2.0
+	y = clampf(y, CARD_TOP_LIMIT, size.y - card_size.y - CARD_BOTTOM_MARGIN)
+	activity_card.position = Vector2(x, y)
+
+
+func _hide_card() -> void:
+	activity_card.visible = false
+
+
+# Label written on the card
+func _make_label(text: String, font_size: int, color: Color) -> Label:
+	var label: Label = Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+
+# Row with a name on the left and a value on the right
+func _make_row(text: String, value: String, color: Color) -> HBoxContainer:
+	var row: HBoxContainer = HBoxContainer.new()
+	var name_label: Label = _make_label(text, 20, TEXT_COLOR)
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(name_label)
+	row.add_child(_make_label(value, 20, color))
+	return row
+
+
+# Thin light line between the stats and the scores
+func _make_line() -> ColorRect:
+	var line: ColorRect = ColorRect.new()
+	line.color = Color(TEXT_COLOR, 0.3)
+	line.custom_minimum_size.y = 2
+	return line
 
 
 func _on_shop_pressed() -> void:
+	AudioManager.play_click()
 	get_tree().change_scene_to_file(SHOP_PATH)
 
 
-func _on_study_pressed() -> void:
-	apply_modifier(StatType.Type.SCIENTIFIC, 5)
-	apply_modifier(StatType.Type.METHODOLOGY, 0, 0.05)
-	if not GameManager.is_game_over:
-		GameManager.start_next_week()
+# The board opens the same results window as the button of the other screens
+func _on_board_pressed() -> void:
+	AudioManager.play_click()
+	_hide_card()
+	scores_button.open_window()
 
 
-func _on_socialize_pressed() -> void:
-	apply_modifier(StatType.Type.SOCIAL_LIFE, 8)
-	apply_modifier(StatType.Type.LEISURE, 3)
-	if not GameManager.is_game_over:
-		GameManager.start_next_week()
-
-
-func _on_rest_pressed() -> void:
-	apply_modifier(StatType.Type.SLEEP, 0, 0.10)
+# Applies the effects of the chosen activity, then starts the next week
+func _on_activity_pressed(modifiers: Array[StatModifier]) -> void:
+	AudioManager.play_click()
+	for modifier in modifiers:
+		GameManager.apply_stat_modifier(modifier)
 	if not GameManager.is_game_over:
 		GameManager.start_next_week()

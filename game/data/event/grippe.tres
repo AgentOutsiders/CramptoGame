@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/event/choice_placeholder.png" id="99"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+
+[sub_resource type="Resource" id="Mod_0_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = 0.03
+
+[sub_resource type="Resource" id="Mod_0_1"]
+script = ExtResource("1")
+_stat_type = 3
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Te soigner et rattraper"
+_description = "Tu fournis un certificat et tu rattrapes le TP plus tard."
+_money_impact = -20
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0"), SubResource("Mod_0_1")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = 0.05
+
+[sub_resource type="Resource" id="Mod_1_1"]
+script = ExtResource("1")
+_stat_type = 3
+_multiplier_bonus = -0.05
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Rester au lit"
+_description = "Tu dors deux jours entiers."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_2_0"]
+script = ExtResource("1")
+_stat_type = 3
+_multiplier_bonus = 0.03
+
+[sub_resource type="Resource" id="Mod_2_1"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.06
+
+[sub_resource type="Resource" id="Mod_2_2"]
+script = ExtResource("1")
+_stat_type = 5
+_flat_bonus = -2
+
+[sub_resource type="Resource" id="Choice_2"]
+script = ExtResource("2")
+_name = "Aller au TP malade"
+_description = "Tu tiens debout, mais tout le monde s'écarte de toi."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0"), SubResource("Mod_2_1"), SubResource("Mod_2_2")])
+_image = ExtResource("99")
+
+[resource]
+script = ExtResource("3")
+_title = "Grippe"
+_description = "Une forte fièvre te cloue au lit la veille d'un TP noté."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])

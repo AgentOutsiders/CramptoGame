@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/event/choice_placeholder.png" id="99"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+[ext_resource type="Resource" path="res://data/item/laptop.tres" id="item_0"]
+
+[sub_resource type="Resource" id="Mod_0_0"]
+script = ExtResource("1")
+_stat_type = 2
+_multiplier_bonus = 0.03
+
+[sub_resource type="Resource" id="Mod_0_1"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -2
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Le remplir ce soir"
+_description = "Sur ton ordinateur, tout est envoyé en une soirée."
+_money_impact = 60
+_required_item = ExtResource("item_0")
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0"), SubResource("Mod_0_1")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 3
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Demander de l'aide"
+_description = "Le secrétariat t'aide à remplir le dossier."
+_money_impact = 40
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_2_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = 1
+
+[sub_resource type="Resource" id="Choice_2"]
+script = ExtResource("2")
+_name = "Remettre à plus tard"
+_description = "Tu oublies la date limite."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0")])
+_image = ExtResource("99")
+
+[resource]
+script = ExtResource("3")
+_title = "Dossier de bourse"
+_description = "Le dossier de bourse doit être déposé avant la fin du mois."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])

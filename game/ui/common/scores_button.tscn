@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/common/scores_button.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/nav_back.png" id="2_paper"]
+[ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/nav_back_highlight.png" id="3_highlight"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_paper"]
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_paper")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_paper_pressed"]
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_paper")
+modulate_color = Color(0.85, 0.85, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_highlight"]
+texture = ExtResource("3_highlight")
+
+[node name="ScoresButton" type="Button"]
+custom_minimum_size = Vector2(320, 88)
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_focus_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/focus = SubResource("StyleBoxTexture_highlight")
+theme_override_styles/hover = SubResource("StyleBoxTexture_paper")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_paper_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_paper_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_paper")
+script = ExtResource("1_script")
+text = "Mes résultats"

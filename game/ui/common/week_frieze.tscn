@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/common/week_frieze.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/week_strip.png" id="2_strip"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_week_strip"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 16.0
+texture = ExtResource("2_strip")
+
+[node name="WeekFrieze" type="PanelContainer"]
+custom_minimum_size = Vector2(840, 100)
+theme_override_styles/panel = SubResource("StyleBoxTexture_week_strip")
+script = ExtResource("1_script")
+
+[node name="DaysHBoxContainer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1

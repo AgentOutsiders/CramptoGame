@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/event/choice_placeholder.png" id="99"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+
+[sub_resource type="Resource" id="Mod_0_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = 1
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Faire réparer"
+_description = "Comme neuf, mais pas gratuit."
+_money_impact = -70
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -1
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Téléphone d'occasion"
+_description = "Un modèle plus ancien, mais qui marche."
+_money_impact = -50
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_2_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -3
+
+[sub_resource type="Resource" id="Choice_2"]
+script = ExtResource("2")
+_name = "Garder l'écran cassé"
+_description = "Tu lis tes messages à travers les fissures."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0")])
+_image = ExtResource("99")
+
+[resource]
+script = ExtResource("3")
+_title = "Écran brisé"
+_description = "L'écran de ton téléphone se brise en tombant dans l'escalier."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])

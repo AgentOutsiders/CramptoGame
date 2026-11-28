@@ -18,8 +18,11 @@ const START_PAUSE: float = 1.5
 const SECTIONS: Array = [
 	{"title": "Équipe", "lines": ["Alexis Danrée", "Yanis Herlin", "Maxime Peignier", "Lucas Treiber-Lustig"]},
 	{"title": "Projet", "lines": ["Projet T3 - BUT Informatique", "IUT Robert Schuman"]},
-	{"title": "Police d'écriture", "lines": ["Pixel Operator 8"]},
-	{"title": "Moteur de jeu", "lines": ["Godot Engine"]},
+	{"title": "Licence du jeu", "lines": ["PolyForm Noncommercial 1.0.0"]},
+	{"title": "Police d'écriture", "lines": ["Pixel Operator 8", "par Jayvee Enaguas", "licence CC0 1.0"]},
+	{"title": "Moteur de jeu", "lines": ["Godot Engine", "licence MIT"]},
+	{"title": "Effets sonores", "lines": ["\"Button Press\" et", "\"Cash Register Kaching\"", "par DRAGON-STUDIO, via Pixabay", "Pixabay Content License"]},
+	{"title": "Images", "lines": ["Créées par l'équipe avec des scripts", "Python écrits avec Claude Code,", "ou générées avec Gemini", "puis pixélisées"]},
 	{"title": "Merci d'avoir joué !", "lines": []},
 ]
 

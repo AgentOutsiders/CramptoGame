@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/event/choice_placeholder.png" id="99"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+[ext_resource type="Resource" path="res://data/item/laptop.tres" id="item_0"]
+
+[sub_resource type="Resource" id="Mod_0_0"]
+script = ExtResource("1")
+_stat_type = 2
+_multiplier_bonus = 0.04
+
+[sub_resource type="Resource" id="Mod_0_1"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -2
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Montrer tes sources"
+_description = "Tu prouves que tu as bien cité tes sources, l'affaire est close."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0"), SubResource("Mod_0_1")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 1
+_flat_bonus = 4
+
+[sub_resource type="Resource" id="Mod_1_1"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Réécrire les passages"
+_description = "Tu reformules tout sur ton ordinateur pendant la soirée."
+_money_impact = 0
+_required_item = ExtResource("item_0")
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
+_image = ExtResource("99")
+
+[sub_resource type="Resource" id="Mod_2_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -4
+
+[sub_resource type="Resource" id="Mod_2_1"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Choice_2"]
+script = ExtResource("2")
+_name = "Attendre la convocation"
+_description = "Tu stresses toute la semaine en attendant."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0"), SubResource("Mod_2_1")])
+_image = ExtResource("99")
+
+[resource]
+script = ExtResource("3")
+_title = "Plagiat soupçonné"
+_description = "Le logiciel anti-plagiat signale ton rapport à 40 % de similarité."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])

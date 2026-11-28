@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/common/money_tag.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/money_tag.png" id="2_tag"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_money_tag"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+texture = ExtResource("2_tag")
+
+[node name="MoneyTag" type="PanelContainer"]
+custom_minimum_size = Vector2(440, 100)
+mouse_default_cursor_shape = 16
+theme_override_styles/panel = SubResource("StyleBoxTexture_money_tag")
+script = ExtResource("1_script")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/GridContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = "Porte-monnaie :"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="AmountLabel" type="Label" parent="CenterContainer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.55, 0.25, 1)
+theme_override_font_sizes/font_size = 22
+text = "1000 €"
+vertical_alignment = 1
+
+[node name="MonthlyTitleLabel" type="Label" parent="CenterContainer/GridContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = "Par mois :"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MonthlyLabel" type="Label" parent="CenterContainer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 22
+text = "-500 €"
+vertical_alignment = 1

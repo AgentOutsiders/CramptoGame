@@ -18,6 +18,9 @@ const SCHOOL_PASS_THRESHOLD: float = 50.0
 const INFINITE_SCHOOL_THRESHOLD_INCREASE_FACTOR: float = 1.15
 const STARTING_MONEY: int = 1000
 const SHOP_ITEMS_PER_WEEK: int = 6
+# Each week, the gauges lose a bit: the player forgets lessons and sees friends less
+const WEEKLY_STAT_DECAY: float = 0.5
+const DECAYING_STATS: Array = [StatType.Type.SCIENTIFIC, StatType.Type.LITERATURE, StatType.Type.SOCIAL_LIFE, StatType.Type.LEISURE]
 
 # Alternate names kept explicit for balancing and testability.
 const YEAR_DURATION_WEEKS: int = WEEKS_PER_YEAR
@@ -39,6 +42,8 @@ var current_year: int = 1
 var money: int = STARTING_MONEY
 var inventory: Dictionary = {}
 var events_remaining_this_week: int = 0
+# Days of the week with an event, from 0 for Monday to 4 for Friday
+var event_days: Array[int] = []
 var current_shop_items: Array[Item] = []
 var stats: Dictionary = {}
 var current_school_threshold: float = SCHOOL_PASS_THRESHOLD
@@ -67,13 +72,7 @@ func start_new_run(character: CharacterData, mode: int = -1) -> void:
 
 	stats.clear()
 	if character != null:
-		stats[StatType.Type.SCIENTIFIC] = float(character.scientific)
-		stats[StatType.Type.LITERATURE] = float(character.literature)
-		stats[StatType.Type.METHODOLOGY] = clampf(character.methodology, 0.5, 2.0)
-		stats[StatType.Type.ATTENDANCE] = clampf(character.attendance, 0.5, 2.0)
-		stats[StatType.Type.SLEEP] = clampf(character.sleep, 0.5, 2.0)
-		stats[StatType.Type.SOCIAL_LIFE] = float(character.social_life)
-		stats[StatType.Type.LEISURE] = float(character.hobby)
+		stats = make_start_stats(character)
 
 	if not check_depression():
 		return
@@ -143,13 +142,41 @@ func start_next_week() -> void:
 	else:
 		current_week += 1
 
+	apply_weekly_decay()
+	if not check_depression():
+		return
+
 	renew_shop_items()
 	start_week_events()
 	get_tree().change_scene_to_file(EVENT_SCENE_PATH)
 
 
+# Lowers each gauge a bit at the start of a new week
+func apply_weekly_decay() -> void:
+	for stat_type in DECAYING_STATS:
+		stats[stat_type] = clampf(float(stats.get(stat_type, 0.0)) - WEEKLY_STAT_DECAY, 0.0, 100.0)
+	stats_updated.emit()
+
+
 func start_week_events() -> void:
 	events_remaining_this_week = randi_range(1, 2)
+
+	# We choose on which days of the week the events happen, from Monday to Friday
+	event_days.clear()
+	var days: Array[int] = [0, 1, 2, 3, 4]
+	days.shuffle()
+	for index in range(events_remaining_this_week):
+		event_days.append(days[index])
+	# The days are sorted so the events follow the order of the week
+	event_days.sort()
+
+
+# Returns the day of the current event, from 0 for Monday to 4 for Friday
+func get_current_event_day() -> int:
+	var index: int = event_days.size() - events_remaining_this_week
+	if index < 0 or index >= event_days.size():
+		return -1
+	return event_days[index]
 
 
 func renew_shop_items() -> void:
@@ -173,15 +200,42 @@ func renew_shop_items() -> void:
 		current_shop_items.append(available_items[index])
 
 
+# Every 4 weeks, the player pays the rent and the subscriptions, and gets the money they earn
 func pay_rent() -> bool:
 	if current_week % RENT_FREQUENCY_WEEKS != 0:
 		return true
-	if money < RENT_AMOUNT:
+	var balance: int = get_monthly_balance()
+	if money + balance < 0:
 		end_run(false, DEFEAT_RENT)
 		return false
-	money -= RENT_AMOUNT
+	money += balance
 	money_updated.emit(money)
 	return true
+
+
+# What the player earns and pays every 4 weeks: an array of [name, amount]
+# A negative amount is paid, a positive one is earned, the rent is always first
+func get_monthly_lines() -> Array:
+	var lines: Array = [["Loyer", -RENT_AMOUNT]]
+	# Each subscription bought in the shop is paid once for each copy owned
+	for item in inventory:
+		var count: int = int(inventory[item])
+		if count > 0 and item.get_monthly_price() > 0:
+			lines.append([item.get_item_name(), -int(item.get_monthly_price()) * count])
+	return lines
+
+
+# Total of the monthly lines, negative when the player pays more than they earn
+func get_monthly_balance() -> int:
+	var balance: int = 0
+	for line in get_monthly_lines():
+		balance += line[1]
+	return balance
+
+
+# Week at the end of which the next payment is made
+func get_next_payment_week() -> int:
+	return current_week + (RENT_FREQUENCY_WEEKS - current_week % RENT_FREQUENCY_WEEKS) % RENT_FREQUENCY_WEEKS
 
 
 func validate_current_year() -> bool:
@@ -198,24 +252,48 @@ func check_depression() -> bool:
 	return true
 
 
+# Stats of a character at the start of a game
+func make_start_stats(character: CharacterData) -> Dictionary:
+	return {
+		StatType.Type.SCIENTIFIC: float(character.scientific),
+		StatType.Type.LITERATURE: float(character.literature),
+		StatType.Type.METHODOLOGY: clampf(character.methodology, 0.5, 2.0),
+		StatType.Type.ATTENDANCE: clampf(character.attendance, 0.5, 2.0),
+		StatType.Type.SLEEP: clampf(character.sleep, 0.5, 2.0),
+		StatType.Type.SOCIAL_LIFE: float(character.social_life),
+		StatType.Type.LEISURE: float(character.hobby),
+	}
+
+
 func get_academic_score() -> float:
+	return compute_academic_score(stats)
+
+
+func get_well_being_score() -> float:
+	return compute_well_being_score(stats)
+
+
+# School results of any stats: mean of science and literature,
+# multiplied by the mean of methodology and attendance
+func compute_academic_score(values: Dictionary) -> float:
 	var academic_base: float = (
-		float(stats.get(StatType.Type.SCIENTIFIC, 0.0))
-		+ float(stats.get(StatType.Type.LITERATURE, 0.0))
+		float(values.get(StatType.Type.SCIENTIFIC, 0.0))
+		+ float(values.get(StatType.Type.LITERATURE, 0.0))
 	) * 0.5
 	var academic_multipliers: float = (
-		float(stats.get(StatType.Type.METHODOLOGY, 1.0))
-		+ float(stats.get(StatType.Type.ATTENDANCE, 1.0))
+		float(values.get(StatType.Type.METHODOLOGY, 1.0))
+		+ float(values.get(StatType.Type.ATTENDANCE, 1.0))
 	) * 0.5
 	return clampf(academic_base * academic_multipliers, 0.0, 100.0)
 
 
-func get_well_being_score() -> float:
+# Mood of any stats: mean of social life and leisure, multiplied by the sleep
+func compute_well_being_score(values: Dictionary) -> float:
 	var well_being_base: float = (
-		float(stats.get(StatType.Type.SOCIAL_LIFE, 0.0))
-		+ float(stats.get(StatType.Type.LEISURE, 0.0))
+		float(values.get(StatType.Type.SOCIAL_LIFE, 0.0))
+		+ float(values.get(StatType.Type.LEISURE, 0.0))
 	) * 0.5
-	var sleep_multiplier: float = float(stats.get(StatType.Type.SLEEP, 1.0))
+	var sleep_multiplier: float = float(values.get(StatType.Type.SLEEP, 1.0))
 	return clampf(well_being_base * sleep_multiplier, 0.0, 100.0)
 
 

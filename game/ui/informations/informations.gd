@@ -6,8 +6,9 @@ const MIN_MULTIPLIER: float = 0.5
 const MAX_MULTIPLIER: float = 2.0
 # duration of one way (or the way back) of the preview blinking
 const PREVIEW_BLINK_DURATION: float = 0.5
-# color of the part of a gauge that will be lost (sale preview)
-const PREVIEW_LOSS_COLOR: Color = Color(0.9, 0.2, 0.2)
+# all the gauges and values are blue, and orange when the item changes them
+const STAT_COLOR: Color = Color(0.2, 0.55, 0.95)
+const CHANGE_COLOR: Color = Color(1, 0.65, 0.2)
 
 @export var _bar_animation_duration: float = 0.4
 # Minimum width of the value labels (0 = no minimum).
@@ -41,6 +42,10 @@ var _preview_tweens: Array[Tween] = []
 var _preview_bars: Array[ProgressBar] = []
 
 func _ready() -> void:
+	# each gauge gets its own copy of its fill, so changing its color does not change the gauges of the other panels
+	for type in _bars:
+		var fill: StyleBoxFlat = _bars[type].get_theme_stylebox("fill").duplicate()
+		_bars[type].add_theme_stylebox_override("fill", fill)
 	for type in _labels:
 		if StatType.is_multiplier(type):
 			_labels[type].custom_minimum_size.x = _multiplier_label_min_width
@@ -131,6 +136,8 @@ func _preview_bar(type: StatType.Type, amount: float) -> void:
 
 	var bar: ProgressBar = _bars[type]
 	bar.value = min(current, target)
+	# the gauge changed by the item becomes orange
+	_color_stat(type, CHANGE_COLOR)
 
 	var preview_bar: ProgressBar = ProgressBar.new()
 	preview_bar.value = max(current, target)
@@ -139,10 +146,8 @@ func _preview_bar(type: StatType.Type, amount: float) -> void:
 	preview_bar.show_behind_parent = true
 	# no background, otherwise it would hide the real gauge
 	preview_bar.add_theme_stylebox_override("background", StyleBoxEmpty.new())
-	# same fill as the real gauge (copied with duplicate), red if it is a loss
+	# same fill as the real gauge (copied with duplicate), so the difference is orange too
 	var fill: StyleBoxFlat = bar.get_theme_stylebox("fill").duplicate()
-	if target < current:
-		fill.bg_color = PREVIEW_LOSS_COLOR
 	preview_bar.add_theme_stylebox_override("fill", fill)
 	bar.add_child(preview_bar)
 	# the 2nd gauge takes exactly the size of the real one
@@ -162,6 +167,8 @@ func _preview_multiplier(type: StatType.Type, amount: float) -> void:
 	if target == current:
 		return
 	_labels[type].text = "%s → %s" % [_format_multiplier(current), _format_multiplier(target)]
+	# the value changed by the item becomes orange
+	_color_stat(type, CHANGE_COLOR)
 
 	# modulate:a = opacity of the label, it goes from 1 to 0.2 then back to 1, in a loop
 	var tween: Tween = create_tween().set_loops()
@@ -174,13 +181,24 @@ func _update_bars() -> void:
 	for type in _bars:
 		_bars[type].value = _values[type]
 		_labels[type].text = "%d" % _values[type]
+		# no item changes the gauge, so it is blue
+		_color_stat(type, STAT_COLOR)
 
 # shows the value of each multiplier
 func _update_multipliers() -> void:
 	for type in [StatType.Type.METHODOLOGY, StatType.Type.ATTENDANCE, StatType.Type.SLEEP]:
 		_labels[type].text = _format_multiplier(_values[type])
 		_labels[type].modulate.a = 1.0
+		# no item changes the multiplier, so it is blue
+		_color_stat(type, STAT_COLOR)
 
 # e.g. 1.2 -> "x1,20" (%.2f writes a dot, replaced by a comma for the French display)
 func _format_multiplier(value: float) -> String:
 	return ("x%.2f" % value).replace(".", ",")
+
+# gives a color to the gauge (if the stat has one) and to the value of a stat
+func _color_stat(type: StatType.Type, color: Color) -> void:
+	if _bars.has(type):
+		var fill: StyleBoxFlat = _bars[type].get_theme_stylebox("fill") as StyleBoxFlat
+		fill.bg_color = color
+	_labels[type].add_theme_color_override("font_color", color)

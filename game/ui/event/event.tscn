@@ -1,132 +1,228 @@
 [gd_scene format=3 uid="uid://dp11w25iexrp7"]
 
 [ext_resource type="Script" uid="uid://f1hkndokk1ch" path="res://ui/event/event_ui.gd" id="1_lb3et"]
-[ext_resource type="Texture2D" uid="uid://dg7gx07jxqg82" path="res://assets/no_image.png" id="2_o74wx"]
-[ext_resource type="Texture2D" uid="uid://dq3v1q31n23df" path="res://assets/landscape/landscape1.jpg" id="2_s8tq2"]
+[ext_resource type="Texture2D" uid="uid://dg7gx07jxqg82" path="res://assets/event/no_image.png" id="2_o74wx"]
+[ext_resource type="Script" path="res://ui/common/season_background.gd" id="16_season"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/character_title.png" id="3_title"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/event_description.png" id="4_desc"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/hud_tag.png" id="5_tag"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/event_popup_left.png" id="6_left_page"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/character_photo.png" id="7_photo"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/nav_back.png" id="9_back"]
+[ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/nav_back_highlight.png" id="10_back_hl"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/nav_confirm.png" id="11_confirm"]
+[ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/nav_confirm_highlight.png" id="12_confirm_hl"]
+[ext_resource type="Script" path="res://ui/common/scores_panel.gd" id="13_scores"]
+[ext_resource type="PackedScene" path="res://ui/common/scores_button.tscn" id="16_scores_button"]
+[ext_resource type="PackedScene" path="res://ui/common/money_tag.tscn" id="15_money"]
+[ext_resource type="PackedScene" path="res://ui/common/week_frieze.tscn" id="14_frieze"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pth3o"]
-bg_color = Color(0, 0, 0, 0.33333334)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_title"]
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+texture = ExtResource("3_title")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6sq7"]
-bg_color = Color(0.3647059, 0.3647059, 0.3647059, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_desc"]
+content_margin_left = 96.0
+content_margin_top = 16.0
+content_margin_right = 48.0
+content_margin_bottom = 24.0
+texture = ExtResource("4_desc")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wq4b4"]
-bg_color = Color(0.25565878, 0.2556588, 0.2556587, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tag"]
+content_margin_left = 52.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_tag")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rnr7b"]
-bg_color = Color(1, 0, 0, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_left_page"]
+content_margin_left = 72.0
+content_margin_top = 40.0
+content_margin_right = 32.0
+content_margin_bottom = 48.0
+texture = ExtResource("6_left_page")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sb852"]
-bg_color = Color(0.5686275, 1, 0, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_right_panel"]
+content_margin_left = 48.0
+content_margin_top = 64.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+bg_color = Color(0.05, 0.08, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.25)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
-[node name="Event" type="Control" unique_id=411790498]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_photo"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 32.0
+texture = ExtResource("7_photo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_back"]
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+texture = ExtResource("9_back")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_back_pressed"]
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+texture = ExtResource("9_back")
+modulate_color = Color(0.85, 0.85, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_back_hl"]
+texture = ExtResource("10_back_hl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_confirm"]
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+texture = ExtResource("11_confirm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_confirm_pressed"]
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+texture = ExtResource("11_confirm")
+modulate_color = Color(0.85, 0.85, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_confirm_hl"]
+texture = ExtResource("12_confirm_hl")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_indent"]
+content_margin_left = 40.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_title"]
+
+[sub_resource type="Theme" id="Theme_paper"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/styles/normal = SubResource("StyleBoxEmpty_indent")
+
+[node name="Event" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_lb3et")
 no_image = ExtResource("2_o74wx")
 
-[node name="MainPanelContainer" type="PanelContainer" parent="." unique_id=1848077909]
+[node name="BackgroundTextureRect" type="TextureRect" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("16_season")
 
-[node name="BackgroundTextureRect" type="TextureRect" parent="MainPanelContainer" unique_id=523990091]
+[node name="TopHBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 160.0
+grow_horizontal = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="WeekTag" type="PanelContainer" parent="TopHBoxContainer"]
+custom_minimum_size = Vector2(440, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_tag")
+
+[node name="WeekLabel" type="Label" parent="TopHBoxContainer/WeekTag"]
 unique_name_in_owner = true
 layout_mode = 2
-texture = ExtResource("2_s8tq2")
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 22
+text = "Semaine 1
+Événement 1/2"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="MainVBoxContainer" type="VBoxContainer" parent="MainPanelContainer/BackgroundTextureRect" unique_id=1204196780]
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-theme_override_constants/separation = 0
-
-[node name="TitleLabel" type="Label" parent="MainPanelContainer/BackgroundTextureRect/MainVBoxContainer" unique_id=928483668]
+[node name="WeekFrieze" parent="TopHBoxContainer" instance=ExtResource("14_frieze")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-theme_override_font_sizes/font_size = 70
-theme_override_styles/normal = SubResource("StyleBoxFlat_pth3o")
+
+[node name="MoneyTag" parent="TopHBoxContainer" instance=ExtResource("15_money")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MainVBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 136.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitlePanel" type="PanelContainer" parent="MainVBoxContainer"]
+custom_minimum_size = Vector2(1200, 144)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_title")
+
+[node name="TitleLabel" type="Label" parent="MainVBoxContainer/TitlePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 52
 text = "Title"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="MainPanelContainer/BackgroundTextureRect/MainVBoxContainer" unique_id=1829337679]
-custom_minimum_size = Vector2(0, 285)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_pth3o")
-
-[node name="DescriptionVBoxContainer" type="VBoxContainer" parent="MainPanelContainer/BackgroundTextureRect/MainVBoxContainer/PanelContainer" unique_id=1584092518]
-layout_mode = 2
-
-[node name="DescriptionLabel" type="Label" parent="MainPanelContainer/BackgroundTextureRect/MainVBoxContainer/PanelContainer/DescriptionVBoxContainer" unique_id=1280043194]
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Description"
-horizontal_alignment = 1
-
-[node name="DescriptionRichTextLabel" type="RichTextLabel" parent="MainPanelContainer/BackgroundTextureRect/MainVBoxContainer/PanelContainer/DescriptionVBoxContainer" unique_id=1063690600]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(800, 150)
+[node name="DescriptionPanel" type="PanelContainer" parent="MainVBoxContainer"]
+custom_minimum_size = Vector2(1200, 196)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
-text = "blablabla
-blablabla
-blablabla
-blablabla
-blablabla
-blablabla
-blalablabla"
+theme_override_styles/panel = SubResource("StyleBoxTexture_desc")
 
-[node name="MarginContainer" type="MarginContainer" parent="MainPanelContainer/BackgroundTextureRect/MainVBoxContainer" unique_id=712661939]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 40
-
-[node name="ChoiceHBoxContainer" type="HBoxContainer" parent="MainPanelContainer/BackgroundTextureRect/MainVBoxContainer/MarginContainer" unique_id=309380133]
+[node name="DescriptionRichTextLabel" type="RichTextLabel" parent="MainVBoxContainer/DescriptionPanel"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_constants/line_separation = 10
+theme_override_font_sizes/normal_font_size = 26
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+text = "Description"
 
-[node name="FullInfoChoiceColorRect" type="ColorRect" parent="." unique_id=1043577603]
+[node name="ChoiceHBoxContainer" type="HBoxContainer" parent="MainVBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 480)
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="ScoresButton" parent="." instance=ExtResource("16_scores_button")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -118.0
+offset_right = 350.0
+offset_bottom = -30.0
+grow_vertical = 0
+
+[node name="FullInfoChoiceColorRect" type="ColorRect" parent="."]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -135,209 +231,183 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.45490196)
+color = Color(0.05, 0.07, 0.15, 0.55)
 
-[node name="MarginContainer" type="MarginContainer" parent="FullInfoChoiceColorRect" unique_id=438480359]
+[node name="CenterContainer" type="CenterContainer" parent="FullInfoChoiceColorRect"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 100
-theme_override_constants/margin_bottom = 100
 
-[node name="VBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/MarginContainer" unique_id=1035119213]
+[node name="VBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer"]
 layout_mode = 2
+theme_override_constants/separation = 28
 
-[node name="FullInfoChoicePanelContainer" type="PanelContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer" unique_id=517102095]
-custom_minimum_size = Vector2(1600, 750)
+[node name="PagesHBoxContainer" type="HBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_a6sq7")
+theme_override_constants/separation = 32
 
-[node name="MarginContainer" type="MarginContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer" unique_id=127883051]
+[node name="LeftPagePanel" type="PanelContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer"]
+custom_minimum_size = Vector2(480, 820)
 layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
+theme_override_styles/panel = SubResource("StyleBoxTexture_left_page")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer" unique_id=1439750916]
+[node name="RightPagePanel" type="PanelContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer"]
+custom_minimum_size = Vector2(1000, 812)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_right_panel")
 
-[node name="TopHBoxContainer" type="HBoxContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer" unique_id=1149479063]
-custom_minimum_size = Vector2(0, 328)
+[node name="LeftVBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel"]
 layout_mode = 2
-size_flags_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
 
-[node name="LeftMarginContainer" type="MarginContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer" unique_id=182482962]
-layout_mode = 2
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_right = 60
-
-[node name="LeftVBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer/LeftMarginContainer" unique_id=1757830165]
-custom_minimum_size = Vector2(300, 300)
-layout_mode = 2
-size_flags_horizontal = 2
-theme_override_constants/separation = 20
-
-[node name="FullInfoChoiceLabel" type="Label" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer/LeftMarginContainer/LeftVBoxContainer" unique_id=718082891]
+[node name="FullInfoChoiceLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 32
 text = "NAME"
 horizontal_alignment = 1
+autowrap_mode = 2
 
-[node name="FullInfoChoiceTextureRect" type="TextureRect" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer/LeftMarginContainer/LeftVBoxContainer" unique_id=812483927]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(250, 250)
+[node name="PhotoFrame" type="PanelContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer"]
+custom_minimum_size = Vector2(292, 304)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_photo")
+
+[node name="FullInfoChoiceTextureRect" type="TextureRect" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer/PhotoFrame"]
+unique_name_in_owner = true
+layout_mode = 2
 texture = ExtResource("2_o74wx")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="RightMarginContainer" type="MarginContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer" unique_id=1442102316]
+[node name="ItemLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 20
-
-[node name="PanelContainer" type="PanelContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer/RightMarginContainer" unique_id=2101346882]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_wq4b4")
-
-[node name="RightVBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer/RightMarginContainer/PanelContainer" unique_id=1021972173]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="DescriptionLabel" type="Label" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer/RightMarginContainer/PanelContainer/RightVBoxContainer" unique_id=343302503]
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "Description"
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 28
+text = "Objet requis"
 horizontal_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer/RightMarginContainer/PanelContainer/RightVBoxContainer" unique_id=1160150046]
+[node name="ItemVBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_right = 10
+theme_override_constants/separation = 8
 
-[node name="FullInfoDescriptionRichTextLabel" type="RichTextLabel" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/TopHBoxContainer/RightMarginContainer/PanelContainer/RightVBoxContainer/MarginContainer" unique_id=931340392]
+[node name="FullInfoItemTextureRect" type="TextureRect" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer/ItemVBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(600, 200)
-layout_mode = 2
-theme_override_font_sizes/normal_font_size = 32
-theme_override_font_sizes/bold_font_size = 32
-theme_override_font_sizes/bold_italics_font_size = 32
-theme_override_font_sizes/italics_font_size = 32
-theme_override_font_sizes/mono_font_size = 32
-text = "blablablablabla
-blablablablabla
-blablablablabla
-blablablablabla"
-
-[node name="BottomHBoxContainer" type="HBoxContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer" unique_id=1436855780]
-custom_minimum_size = Vector2(0, 328)
-layout_mode = 2
-size_flags_vertical = 10
-
-[node name="RightMarginContainer" type="MarginContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer" unique_id=1158735540]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 15
-
-[node name="PanelContainer" type="PanelContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer/RightMarginContainer" unique_id=175303985]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_wq4b4")
-
-[node name="RightVBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer/RightMarginContainer/PanelContainer" unique_id=1793665184]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="StatLabel" type="Label" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer/RightMarginContainer/PanelContainer/RightVBoxContainer" unique_id=1173971772]
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "Stat"
-horizontal_alignment = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer/RightMarginContainer/PanelContainer/RightVBoxContainer" unique_id=682077141]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_right = 10
-
-[node name="FullInfoStatRichTextLabel" type="RichTextLabel" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer/RightMarginContainer/PanelContainer/RightVBoxContainer/MarginContainer" unique_id=1258169975]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(600, 200)
-layout_mode = 2
-theme_override_font_sizes/normal_font_size = 32
-theme_override_font_sizes/bold_font_size = 32
-theme_override_font_sizes/bold_italics_font_size = 32
-theme_override_font_sizes/italics_font_size = 32
-theme_override_font_sizes/mono_font_size = 32
-text = "Argent : + 0€
-Santé mental : + 0
-Note : + 0"
-
-[node name="RightMarginContainer2" type="MarginContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer" unique_id=322420648]
-layout_mode = 2
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_right = 60
-
-[node name="RightVBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer/RightMarginContainer2" unique_id=188504170]
-custom_minimum_size = Vector2(300, 300)
-layout_mode = 2
-size_flags_horizontal = 6
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer/RightMarginContainer2/RightVBoxContainer" unique_id=568879649]
-layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Objet prérequis"
-horizontal_alignment = 1
-
-[node name="FullInfoItemTextureRect" type="TextureRect" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer/RightMarginContainer2/RightVBoxContainer" unique_id=2055172679]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(249, 250)
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
 texture = ExtResource("2_o74wx")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="FullInfoItemNameLabel" type="Label" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/FullInfoChoicePanelContainer/MarginContainer/VBoxContainer/BottomHBoxContainer/RightMarginContainer2/RightVBoxContainer" unique_id=1421033509]
+[node name="FullInfoItemNameLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer/ItemVBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.25, 0.27, 0.4, 1)
+theme_override_font_sizes/font_size = 22
 text = "Item Name"
 horizontal_alignment = 1
 
-[node name="ButtonHBoxContainer" type="HBoxContainer" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer" unique_id=627201791]
+[node name="RightVBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel"]
 layout_mode = 2
-size_flags_vertical = 10
+theme_override_constants/separation = 32
+alignment = 1
 
-[node name="CancelButton" type="Button" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/ButtonHBoxContainer" unique_id=1297529532]
-custom_minimum_size = Vector2(300, 100)
+[node name="DescriptionLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 60
-theme_override_styles/normal = SubResource("StyleBoxFlat_rnr7b")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Description"
+
+[node name="DescriptionMarginContainer" type="MarginContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+
+[node name="FullInfoDescriptionRichTextLabel" type="RichTextLabel" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer/DescriptionMarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0.82, 0.86, 0.95, 1)
+theme_override_constants/line_separation = 10
+theme_override_font_sizes/normal_font_size = 24
+fit_content = true
+scroll_active = false
+text = "blablabla"
+
+[node name="MoneyHBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MoneyTitleLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer/MoneyHBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Porte-monnaie"
+
+[node name="FullInfoMoneyLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer/MoneyHBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_indent")
+text = "1000 € → 1000 €"
+
+[node name="FullInfoScoresPanel" type="VBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("13_scores")
+score_font_size = 28
+stat_font_size = 24
+bar_width = 280.0
+value_width = 260.0
+
+[node name="ButtonHBoxContainer" type="HBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 120
+alignment = 1
+
+[node name="CancelButton" type="Button" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/ButtonHBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 88)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_focus_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxTexture_back_hl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_back")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_back_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_back_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_back")
 text = "Annuler"
 
-[node name="ConfirButton" type="Button" parent="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/ButtonHBoxContainer" unique_id=1337626238]
-custom_minimum_size = Vector2(300, 100)
+[node name="ConfirButton" type="Button" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/ButtonHBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 88)
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 60
-theme_override_styles/normal = SubResource("StyleBoxFlat_sb852")
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_focus_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxTexture_confirm_hl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_confirm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_confirm_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_confirm_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_confirm")
 text = "Valider"
 
-[connection signal="pressed" from="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/ButtonHBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
-[connection signal="pressed" from="FullInfoChoiceColorRect/MarginContainer/VBoxContainer/ButtonHBoxContainer/ConfirButton" to="." method="_on_confir_button_pressed"]
+[connection signal="pressed" from="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/ButtonHBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="pressed" from="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/ButtonHBoxContainer/ConfirButton" to="." method="_on_confir_button_pressed"]
+
+[editable path="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer/FullInfoInformations"]

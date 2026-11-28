@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bfcefuuvitwoa"]
 
+[ext_resource type="Script" path="res://ui/common/season_background.gd" id="90_menu_bg"]
+[ext_resource type="Texture2D" path="res://assets/background/menu/bus_stop.png" id="91_menu_sheet"]
 [ext_resource type="Script" uid="uid://dvbg3brv3cr8a" path="res://ui/character/character_select.gd" id="1_wvm3f"]
-[ext_resource type="Texture2D" uid="uid://dq3v1q31n23df" path="res://assets/landscape/landscape1.jpg" id="2_bg"]
+[ext_resource type="Script" path="res://ui/common/scores_panel.gd" id="5_scores"]
 [ext_resource type="FontFile" uid="uid://dbjl1e6kdxpl6" path="res://assets/font/PixelOperator8.ttf" id="3_6hupj"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/character_title.png" id="4_character_title"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/character_preview_page.png" id="4_character_preview_page"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/character_stats_page.png" id="4_character_stats_page"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/character_photo.png" id="4_character_photo"]
-[ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/tape.png" id="4_tape"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/nav_back.png" id="4_nav_back"]
 [ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/nav_back_highlight.png" id="4_nav_back_highlight"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/nav_confirm.png" id="4_nav_confirm"]
@@ -25,12 +25,21 @@ content_margin_right = 68.0
 content_margin_bottom = 44.0
 texture = ExtResource("4_character_preview_page")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_stats"]
-content_margin_left = 60.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stats"]
+content_margin_left = 48.0
 content_margin_top = 36.0
-content_margin_right = 68.0
-content_margin_bottom = 44.0
-texture = ExtResource("4_character_stats_page")
+content_margin_right = 48.0
+content_margin_bottom = 36.0
+bg_color = Color(0.05, 0.08, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.25)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_back"]
 content_margin_right = 8.0
@@ -83,16 +92,17 @@ grow_vertical = 2
 script = ExtResource("1_wvm3f")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1791231909]
-texture_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_bg")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 0
+texture_filter = 1
+script = ExtResource("90_menu_bg")
+sheet = ExtResource("91_menu_sheet")
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=1915276317]
 layout_mode = 1
@@ -153,16 +163,6 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 3
 
-[node name="Tape" type="TextureRect" parent="MainMargin/MainContainer/TopSection/PreviewPanel/PreviewContainer/PortraitFrame/CharacterPreview" unique_id=1772093544]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = -52.0
-offset_top = -52.0
-offset_right = 56.0
-offset_bottom = 56.0
-mouse_filter = 2
-texture = ExtResource("4_tape")
-
 [node name="NameFrame" type="PanelContainer" parent="MainMargin/MainContainer/TopSection/PreviewPanel/PreviewContainer" unique_id=1187402231]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -195,29 +195,37 @@ autowrap_mode = 3
 [node name="StatsPanel" type="PanelContainer" parent="MainMargin/MainContainer/TopSection" unique_id=324492813]
 custom_minimum_size = Vector2(1080, 620)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_stats")
+theme_override_styles/panel = SubResource("StyleBoxFlat_stats")
 
 [node name="StatsContainer" type="VBoxContainer" parent="MainMargin/MainContainer/TopSection/StatsPanel" unique_id=2074126291]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 24
 
 [node name="StatsTitle" type="Label" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer" unique_id=1886218330]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_6hupj")
 theme_override_font_sizes/font_size = 40
 text = "Statistiques"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StatsGrid" type="GridContainer" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer" unique_id=2127156533]
+[node name="ScoresPanel" type="VBoxContainer" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/h_separation = 30
-theme_override_constants/v_separation = 24
-columns = 3
+script = ExtResource("5_scores")
+stat_font_size = 26
+bar_width = 280.0
+value_width = 160.0
+score_bar_height = 30.0
+stat_indent = 64
+stat_bar_ratio = 0.85
+stat_bar_height = 20.0
+row_spacing = 14
+section_spacing = 30
+animate_bars = true
 
 [node name="BottomSpacer" type="Control" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer" unique_id=904417532]
 layout_mode = 2

@@ -27,6 +27,7 @@ var _money_change_tween: Tween
 @onready var _money_change_label: Label = $MoneyPanel/MoneyGrid/MoneyChangeLabel
 @onready var _owned_items_grid: GridContainer = $OwnedItemsMargin/OwnedItemsPanel/OwnedItemsVBox/OwnedItemsScroll/OwnedItemsGrid
 @onready var _stats_informations: Informations = $StatsMargin/StatsPanel/StatsInformations
+@onready var _back_button: Button = $BackButton
 
 
 # PackedScene = the Godot type for "a .tscn file loaded in memory, ready to be duplicated (instantiated)"
@@ -51,12 +52,8 @@ func _ready() -> void:
 	item_purchased.connect(_on_item_purchased)
 	item_sold.connect(_on_item_sold)
 
-	var back_button: Button = Button.new()
-	back_button.text = "Retour au week-end"
-	back_button.position = Vector2(1232, 1040)
-	back_button.size = Vector2(668, 40)
-	back_button.pressed.connect(_on_back_pressed)
-	add_child(back_button)
+	# When the button at the bottom right is pressed, we go back to the week-end
+	_back_button.pressed.connect(_on_back_pressed)
 
 # Gives the player's data to the shop, to call when the shop opens.
 # money: the player's money
@@ -105,6 +102,11 @@ func _on_purchase_confirmed(item: Item, quantity: int) -> void:
 	if not GameManager.buy_item(item, quantity):
 		_notification_label.add_theme_color_override("font_color", Color(0.962, 0.0, 0.0, 1.0))
 		_show_notification("Impossible d'en avoir plus !")
+		return
+
+	# Buying can end the game, for example by depression when the sleep goes down
+	# The end screen is then already loading, so the shop must stop here
+	if GameManager.is_game_over:
 		return
 
 	var added_quantity: int = int(GameManager.inventory.get(item, 0)) - current_amount
@@ -162,6 +164,9 @@ func _on_owned_slot_clicked(item: Item) -> void:
 func _on_sell_confirmed(item: Item, quantity: int) -> void:
 	# a sold item only gives back part of its price (see Item.get_sell_price())
 	GameManager.sell_item(item, quantity)
+	# Selling can also end the game, then the shop must stop here
+	if GameManager.is_game_over:
+		return
 	_current_money = GameManager.money
 	_change_money_to_global()
 	AudioManager.play_cash()
@@ -265,7 +270,3 @@ func _show_notification(message : String) -> void:
 func _on_notification_timeout() -> void:
 	_notification_label.visible = false
 
-
-
-func back_on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://ui/weekend/weekend.tscn")

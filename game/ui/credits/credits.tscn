@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://dq3v1q31n23df" path="res://assets/landscape/landscape1.jpg" id="1_bg"]
+[ext_resource type="Script" path="res://ui/common/season_background.gd" id="90_menu_bg"]
+[ext_resource type="Texture2D" path="res://assets/background/menu/bus_stop.png" id="91_menu_sheet"]
 [ext_resource type="FontFile" uid="uid://dbjl1e6kdxpl6" path="res://assets/font/PixelOperator8.ttf" id="2_font"]
 [ext_resource type="Script" path="res://ui/credits/credits.gd" id="3_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/settings_title.png" id="4_title"]
@@ -45,16 +46,17 @@ grow_vertical = 2
 script = ExtResource("3_script")
 
 [node name="Background" type="TextureRect" parent="."]
-texture_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_bg")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 0
+texture_filter = 1
+script = ExtResource("90_menu_bg")
+sheet = ExtResource("91_menu_sheet")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1

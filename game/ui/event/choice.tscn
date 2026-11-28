@@ -1,65 +1,101 @@
 [gd_scene format=3 uid="uid://dk7wgsp0f75we"]
 
 [ext_resource type="Script" uid="uid://cfavor3653gsf" path="res://ui/event/choice_ui.gd" id="1_uhwml"]
-[ext_resource type="Texture2D" uid="uid://dg7gx07jxqg82" path="res://assets/no_image.png" id="2_roh1e"]
+[ext_resource type="Texture2D" uid="uid://dg7gx07jxqg82" path="res://assets/event/no_image.png" id="2_roh1e"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/choice_card.png" id="3_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/choice_card_highlight.png" id="4_card_hl"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/choice_photo.png" id="5_photo"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lpra6"]
-bg_color = Color(0.3647059, 0.3647059, 0.3647059, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card"]
+texture = ExtResource("3_card")
 
-[node name="Choice" type="PanelContainer" unique_id=1378505442]
-custom_minimum_size = Vector2(400, 600)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_pressed"]
+texture = ExtResource("3_card")
+modulate_color = Color(0.85, 0.85, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_hl"]
+texture = ExtResource("4_card_hl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_photo"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 32.0
+texture = ExtResource("5_photo")
+
+[node name="Choice" type="Button"]
+custom_minimum_size = Vector2(380, 480)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/focus = SubResource("StyleBoxTexture_card_hl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_card")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_card_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_card_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_card")
+script = ExtResource("1_uhwml")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -1520.0
-offset_bottom = -480.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 6
-theme_override_styles/panel = SubResource("StyleBoxFlat_lpra6")
-script = ExtResource("1_uhwml")
+mouse_filter = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 58
+theme_override_constants/margin_bottom = 36
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=724995661]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+mouse_filter = 2
+theme_override_constants/separation = 14
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=955496941]
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
-theme_override_constants/separation = 30
-
-[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1009947869]
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_constants/line_spacing = 4
+theme_override_font_sizes/font_size = 26
 text = "Name"
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=581930413]
-custom_minimum_size = Vector2(250, 250)
+[node name="PhotoFrame" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(228, 236)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_photo")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PhotoFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("2_roh1e")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="CostGainLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=223319694]
+[node name="PriceBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Cost/Gain"
-horizontal_alignment = 1
+size_flags_vertical = 6
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 16
 
-[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1539459290]
+[node name="CostGainLabel" type="Label" parent="MarginContainer/VBoxContainer/PriceBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "0€"
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = "Coût :"
+
+[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/PriceBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+text = "0 €"

@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://dbjl1e6kdxpl6" path="res://assets/font/PixelOperator8.ttf" id="2_3uonw"]
 
 [node name="ItemButton" type="Button" unique_id=1940370657]
-custom_minimum_size = Vector2(360, 390)
+custom_minimum_size = Vector2(360, 415)
 script = ExtResource("1_sm061")
 
 [node name="ContentVBox" type="VBoxContainer" parent="." unique_id=1513457712]

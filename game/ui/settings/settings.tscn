@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bu45ty0t5dnf8"]
 
-[ext_resource type="Texture2D" uid="uid://dq3v1q31n23df" path="res://assets/landscape/landscape1.jpg" id="1_bg"]
+[ext_resource type="Script" path="res://ui/common/season_background.gd" id="90_menu_bg"]
+[ext_resource type="Texture2D" path="res://assets/background/menu/bus_stop.png" id="91_menu_sheet"]
 [ext_resource type="FontFile" uid="uid://dbjl1e6kdxpl6" path="res://assets/font/PixelOperator8.ttf" id="2_hrs25"]
 [ext_resource type="Script" uid="uid://iupxkhk4qmub" path="res://ui/settings/settings.gd" id="3_set01"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/settings_title.png" id="4_title"]
@@ -97,16 +98,17 @@ theme = ExtResource("5_theme")
 script = ExtResource("3_set01")
 
 [node name="Background" type="TextureRect" parent="." unique_id=845654148]
-texture_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_bg")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 0
+texture_filter = 1
+script = ExtResource("90_menu_bg")
+sheet = ExtResource("91_menu_sheet")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1746931545]
 layout_mode = 1
@@ -186,74 +188,6 @@ text = "90%"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="MusicRow" type="HBoxContainer" parent="CenterContainer/MainContainer/Panel/VBoxContainer" unique_id=749906674]
-layout_mode = 2
-theme_override_constants/separation = 40
-
-[node name="Name" type="Label" parent="CenterContainer/MainContainer/Panel/VBoxContainer/MusicRow" unique_id=32105278]
-custom_minimum_size = Vector2(380, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_fonts/font = ExtResource("2_hrs25")
-theme_override_font_sizes/font_size = 32
-text = "Musique"
-vertical_alignment = 1
-
-[node name="MusicSlider" type="HSlider" parent="CenterContainer/MainContainer/Panel/VBoxContainer/MusicRow" unique_id=1876093019]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-mouse_default_cursor_shape = 2
-theme_override_icons/grabber = ExtResource("4_grabber")
-theme_override_icons/grabber_highlight = ExtResource("4_grabber_hl")
-theme_override_styles/slider = SubResource("StyleBoxFlat_track")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill_hl")
-
-[node name="MusicValue" type="Label" parent="CenterContainer/MainContainer/Panel/VBoxContainer/MusicRow" unique_id=2015897493]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_fonts/font = ExtResource("2_hrs25")
-theme_override_font_sizes/font_size = 32
-text = "80%"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="TrackRow" type="HBoxContainer" parent="CenterContainer/MainContainer/Panel/VBoxContainer" unique_id=1700000021]
-layout_mode = 2
-theme_override_constants/separation = 40
-
-[node name="Name" type="Label" parent="CenterContainer/MainContainer/Panel/VBoxContainer/TrackRow" unique_id=1700000022]
-custom_minimum_size = Vector2(380, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_fonts/font = ExtResource("2_hrs25")
-theme_override_font_sizes/font_size = 32
-text = "Piste"
-vertical_alignment = 1
-
-[node name="TrackOption" type="OptionButton" parent="CenterContainer/MainContainer/Panel/VBoxContainer/TrackRow" unique_id=1700000023]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(520, 88)
-layout_mode = 2
-size_flags_horizontal = 0
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_colors/font_hover_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_colors/font_pressed_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_colors/font_focus_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_fonts/font = ExtResource("2_hrs25")
-theme_override_font_sizes/font_size = 28
-theme_override_styles/focus = SubResource("StyleBoxTexture_option_hl")
-theme_override_styles/normal = SubResource("StyleBoxTexture_option")
-theme_override_styles/hover = SubResource("StyleBoxTexture_option")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_option_pressed")
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_option_pressed")
-
 [node name="HighlighterRow" type="HBoxContainer" parent="CenterContainer/MainContainer/Panel/VBoxContainer" unique_id=1700000031]
 layout_mode = 2
 theme_override_constants/separation = 40
@@ -300,6 +234,40 @@ text = "Crédits"
 vertical_alignment = 1
 
 [node name="CreditsButton" type="Button" parent="CenterContainer/MainContainer/Panel/VBoxContainer/CreditsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 88)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_focus_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_fonts/font = ExtResource("2_hrs25")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxTexture_option_hl")
+theme_override_styles/normal = SubResource("StyleBoxTexture_option")
+theme_override_styles/hover = SubResource("StyleBoxTexture_option")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_option_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_option_pressed")
+text = "Voir"
+alignment = 0
+
+[node name="TermsRow" type="HBoxContainer" parent="CenterContainer/MainContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Name" type="Label" parent="CenterContainer/MainContainer/Panel/VBoxContainer/TermsRow"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_fonts/font = ExtResource("2_hrs25")
+theme_override_font_sizes/font_size = 32
+text = "Conditions"
+vertical_alignment = 1
+
+[node name="TermsButton" type="Button" parent="CenterContainer/MainContainer/Panel/VBoxContainer/TermsRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(520, 88)
 layout_mode = 2
