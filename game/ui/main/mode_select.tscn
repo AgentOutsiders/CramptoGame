@@ -17,11 +17,11 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_finite"]
 atlas = ExtResource("2_obj2")
-region = Rect2(86, 120, 410, 237)
+region = Rect2(0, 0, 454, 233)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_infinite"]
 atlas = ExtResource("2_obj3")
-region = Rect2(42, 12, 490, 464)
+region = Rect2(0, 0, 382, 313)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_title"]
 content_margin_right = 8.0
