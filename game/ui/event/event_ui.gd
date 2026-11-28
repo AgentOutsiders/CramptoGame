@@ -27,9 +27,6 @@ class_name EventUI
 # Frieze with the days of the week at the top of the screen
 @onready var week_frieze: WeekFrieze = %WeekFrieze
 
-#Variable modifiable depuis l'inspecteur
-@export var no_image: Texture2D		#c'est pour quand le choix n'a pas d'objet prérequis 
-
 var selected_choice: Choice = null
 
 # Colors of the money in the dark block: green for a gain, red for a loss

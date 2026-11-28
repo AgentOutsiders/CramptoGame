@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dk7wgsp0f75we"]
 
 [ext_resource type="Script" uid="uid://cfavor3653gsf" path="res://ui/event/choice_ui.gd" id="1_uhwml"]
-[ext_resource type="Texture2D" uid="uid://dg7gx07jxqg82" path="res://assets/event/no_image.png" id="2_roh1e"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/choice_card.png" id="3_card"]
 [ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/choice_card_highlight.png" id="4_card_hl"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/choice_photo.png" id="5_photo"]
@@ -75,7 +74,6 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_photo")
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_roh1e")
 expand_mode = 1
 stretch_mode = 5
 
