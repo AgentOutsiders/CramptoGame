@@ -1,80 +1,207 @@
-# CramptoGame
+<!-- |-------------------------------------------------------------------------------------------| -->
+<!-- |                                         LANGUAGE                                          | -->
+<!-- |-------------------------------------------------------------------------------------------| -->
+<div align="right">
+  <a href="README.md">
+    <img src="https://img.shields.io/badge/🇫🇷 Français-1e3a5f?style=for-the-badge" alt="Français"/>
+  </a>
+  <a href="README.en.md">
+    <img src="https://img.shields.io/badge/🇬🇧 English-555555?style=for-the-badge" alt="English"/>
+  </a>
+</div>
 
-Projet réalisé dans le cadre du T3, en reprise du sujet PET-H.
+<!-- |-------------------------------------------------------------------------------------------| -->
+<!-- |                                          HEADER                                           | -->
+<!-- |-------------------------------------------------------------------------------------------| -->
+<h1 align="left">🎓 CramptoGame</h1>
 
-Dépôt de référence : [sonic-team](https://git.unistra.fr/erdal-salmane-boudraa-roche/sonic-team)
+<p align="justify">
+CramptoGame est un jeu de gestion en pixel art dans lequel on incarne un étudiant pendant une année scolaire. Semaine après semaine, le joueur fait des choix qui influencent ses résultats, son moral et son porte-monnaie, avec un seul but : passer l'année sans craquer. Le projet est réalisé dans le cadre du T3 du BUT Informatique à l'IUT Robert Schuman, en reprise du sujet PET-H (dépôt de référence : <a href="https://git.unistra.fr/erdal-salmane-boudraa-roche/sonic-team">sonic-team</a>).
+</p>
 
-## Objectif pédagogique
+> **Ce projet est en cours de développement et n'est pas terminé.** Certaines parties du jeu, comme la boutique, n'ont pas encore leur style final.
 
-La santé mentale dépend de nombreux facteurs.
+<!-- |-------------------------------------------------------------------------------------------| -->
+<!-- |                                       À PROPOS                                            | -->
+<!-- |-------------------------------------------------------------------------------------------| -->
+## 🧠 À propos du projet
 
-Même si le stress et l'anxiété sont des problèmes communs, le milieu et les déterminants sociaux influencent grandement la santé mentale et la possibilité de trouble de celle-ci. Ces déterminants incluent notamment les revenus, le mode de cohabitation, le sexe ou le genre, ainsi que le statut migratoire, qu'il soit régularisé, irrégularisé ou lié à une situation de réfugié politique.
+<p align="justify">
+La santé mentale dépend de nombreux facteurs. Même si le stress et l'anxiété sont des problèmes communs, le milieu et les déterminants sociaux influencent grandement la santé mentale et la possibilité de trouble de celle-ci. Ces déterminants incluent notamment les revenus, le mode de cohabitation, le sexe ou le genre, ainsi que le statut migratoire. Le jeu fait vivre ces différences à travers quatre personnages aux situations différentes.
+</p>
 
-## Concept du jeu
+Déroulement d'une partie :
 
-But du jeu : garder un certain équilibre entre argent, stress et bons résultats dans les études.
+- **Le choix du personnage** : quatre étudiants, chacun avec son histoire, ses statistiques de départ et ses revenus.
+- **La semaine** : des événements arrivent pendant la semaine, et le joueur choisit comment y réagir. Chaque choix modifie ses statistiques et son argent, et certains demandent un objet.
+- **Le week-end** : le joueur gère son temps dans sa chambre (réviser, se reposer, sortir) et peut faire des achats à la boutique.
+- **Le bilan** : à tout moment, le joueur consulte ses résultats et ajuste ses choix pour garder ses jauges à l'équilibre.
 
-Fin du jeu : passer l'année. Si le temps le permet, un mode infini pourra être ajouté.
+<br>
 
-Déroulement :
-- Le joueur fait des choix, environ deux à trois par semaine, durant la semaine.
-- Il gère son temps le week end et peut également effectuer des achats à ce moment là.
-- Ces choix impactent ses niveaux d'argent, de stress et de résultats scolaires.
-- À la fin de chaque semaine, le joueur consulte son bilan et doit ajuster ses choix pour maintenir ses jauges à l'équilibre.
+Les statistiques du jeu :
 
-Les trois branches de statistiques se divisent chacune en plusieurs sous statistiques, détaillées ci dessous.
+- **Scolarité** : science, littérature, méthodologie et assiduité. Il faut garder au moins 50 pour passer l'année.
+- **Moral** : vie sociale, loisirs et sommeil.
+- **Porte-monnaie** : l'argent disponible et ce qui entre ou sort chaque mois (job, aide des parents, bourse…).
 
-Moteur de jeu : Godot, en GDScript.
+<br>
 
-## Statistiques
+Deux modes de jeu :
 
-### Académique
-- Scientifique
-- Littéraire
-- Méthodologie
-- Assiduité
+- **Mode fini** : passer son année, de septembre à juin.
+- **Mode infini** : enchaîner les années, avec un minimum à avoir qui monte chaque année.
 
-### Bien être
-- Sommeil
-- Vie sociale
-- Loisirs
-- Stabilité émotionnelle
+<br>
+<p align="justify">
+Le jeu est développé avec le moteur Godot, en GDScript. Les fonds animés changent avec les saisons de l'année scolaire, et la couleur du surligneur des menus se choisit dans les paramètres.
+</p>
 
-### Moyens financiers
-Cette statistique correspond à l'argent disponible additionné des revenus mensuels, dont sont soustraites les dépenses récurrentes.
-- Job à côté
-- Aide des parents
-- Aide de l'état ou bourse
+| Technologie | Usage |
+|:---:|---|
+| ![Godot](https://img.shields.io/badge/Godot_4-478CBF?logo=godotengine&logoColor=white&style=for-the-badge) | Moteur de jeu |
+| ![GDScript](https://img.shields.io/badge/GDScript-355570?logo=godotengine&logoColor=white&style=for-the-badge) | Logique du jeu et interfaces |
+| ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=for-the-badge) | Scripts de création de certaines images |
+| ![PlantUML](https://img.shields.io/badge/PlantUML-6DB33F?style=for-the-badge) | Diagramme UML du projet |
 
-## Objets
+<!-- |-------------------------------------------------------------------------------------------| -->
+<!-- |                                        APERÇU                                             | -->
+<!-- |-------------------------------------------------------------------------------------------| -->
+## 📸 Aperçu
 
-- Moyen de transport
-- Moyen de révision
-- Divertissement
+**Menu principal :**
+<div align="center">
+  <img src="docs/readme/main_menu.png" alt="Menu principal" width="700"/>
+</div>
+<br>
 
-## Organisation du dépôt
+**Choix du mode :**
+<div align="center">
+  <img src="docs/readme/mode_select.png" alt="Choix du mode" width="700"/>
+</div>
+<br>
 
-- `docs/` : diagramme UML (`uml.puml`) et règles de nommage (`naming_rules.md`)
-- `game/` : projet Godot
-  - `assets/` : images, sons et police
-    - `background/` : fonds animés (menu, saisons, chambre du week-end)
-    - `character/`, `item/`, `event/` : personnages, icônes des objets, images des choix
-    - `ui/` : morceaux de papier, surligneurs par couleur, icônes et thème du jeu
-  - `core/autoload/` : scripts globaux (GameManager, AudioManager, Highlighter)
-  - `models/` : classes de données (Event, Choice, Item, StatModifier, StatType)
-  - `data/` : ressources du jeu (personnages, événements, objets)
-  - `ui/` : un dossier par écran, `ui/common/` pour les éléments partagés
+**Choix du personnage :**
+<div align="center">
+  <img src="docs/readme/character_select.png" alt="Choix du personnage" width="700"/>
+</div>
+<br>
 
-## Licence et crédits
+**Un événement de la semaine :**
+<div align="center">
+  <img src="docs/readme/event.png" alt="Événement de la semaine" width="700"/>
+</div>
+<br>
 
-CramptoGame est distribué sous la licence **PolyForm Noncommercial 1.0.0** : usage non commercial uniquement. Le texte complet est dans le fichier [LICENSE](LICENSE) et sur [polyformproject.org](https://polyformproject.org/licenses/noncommercial/1.0.0).
+**Le détail d'un choix et ses effets sur les statistiques :**
+<div align="center">
+  <img src="docs/readme/event_choice.png" alt="Détail d'un choix" width="700"/>
+</div>
+<br>
+
+**La chambre pendant le week-end :**
+<div align="center">
+  <img src="docs/readme/weekend.png" alt="Week-end" width="700"/>
+</div>
+<br>
+
+**Les paramètres :**
+<div align="center">
+  <img src="docs/readme/settings.png" alt="Paramètres" width="700"/>
+</div>
+<br>
+
+<!-- |-------------------------------------------------------------------------------------------| -->
+<!-- |                                        UTILISATION                                        | -->
+<!-- |-------------------------------------------------------------------------------------------| -->
+## 🚀 Lancer le projet
+
+<p align="justify">
+Il faut <a href="https://godotengine.org/download">Godot 4</a> (version standard, pas la version .NET). Dans le gestionnaire de projets de Godot, cliquer sur <b>Importer</b> et choisir le fichier <code>game/project.godot</code>, puis lancer le jeu avec <b>F5</b>. Le jeu démarre sur le menu principal.
+</p>
+
+<!-- |-------------------------------------------------------------------------------------------| -->
+<!-- |                                    STRUCTURE DU PROJET                                    | -->
+<!-- |-------------------------------------------------------------------------------------------| -->
+## 📁 Structure du projet
+
+```text
+cramptogame/
+├── docs/
+│   ├── readme/                  # Images utilisées dans le README
+│   ├── naming_rules.md          # Règles de nommage du code
+│   └── uml.puml                 # Diagramme UML
+├── game/                        # Projet Godot
+│   ├── assets/
+│   │   ├── background/          # Fonds animés (menus, saisons, chambre du week-end)
+│   │   ├── character/           # Personnages
+│   │   ├── event/               # Images des choix
+│   │   ├── font/                # Police d'écriture
+│   │   ├── item/                # Icônes des objets
+│   │   ├── sounds/              # Effets sonores
+│   │   └── ui/                  # Morceaux de papier, surligneurs par couleur, icônes et thème
+│   ├── core/autoload/           # Scripts globaux (GameManager, AudioManager, Highlighter)
+│   ├── data/                    # Ressources du jeu (personnages, événements, objets)
+│   ├── models/                  # Classes de données (Event, Choice, Item, StatModifier, StatType)
+│   ├── ui/                      # Un dossier par écran, ui/common/ pour les éléments partagés
+│   └── project.godot            # Fichier du projet Godot
+├── LICENSE                      # Licence du jeu
+├── README.md                    # Documentation du projet
+└── README.en.md                 # Documentation du projet en anglais
+```
+
+<!-- |-------------------------------------------------------------------------------------------| -->
+<!-- |                                       À VENIR                                             | -->
+<!-- |-------------------------------------------------------------------------------------------| -->
+## 🛠️ Reste à faire
+
+<p align="justify">
+Le jeu est encore en cours de développement. Voici les principaux points restant à faire :
+</p>
+
+```
+- Terminer la boucle de jeu complète, de la première semaine jusqu'à la fin de l'année.
+- Mettre la boutique au même style que le reste du jeu.
+- Ajouter des images pour les choix des événements, qui affichent encore un point
+d'interrogation.
+
+- Finir le mode infini.
+```
+
+<!-- |-------------------------------------------------------------------------------------------| -->
+<!-- |                                    LICENCE ET CRÉDITS                                     | -->
+<!-- |-------------------------------------------------------------------------------------------| -->
+## 📜 Licence et crédits
+
+<p align="justify">
+CramptoGame est distribué sous la licence <b>PolyForm Noncommercial 1.0.0</b> : usage non commercial uniquement. Le texte complet est dans le fichier <a href="LICENSE">LICENSE</a> et sur <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">polyformproject.org</a>.
+</p>
 
 Required Notice: Copyright CramptoStudio, Maxime Peignier, Yanis Herlin, Lucas Treiber-Lustig, Alexis Danrée
 
-- **Équipe** : Alexis Danrée, Yanis Herlin, Maxime Peignier, Lucas Treiber-Lustig
-- **Police d'écriture** : Pixel Operator 8, par Jayvee Enaguas, licence CC0 1.0
-- **Moteur de jeu** : Godot Engine, licence MIT
-- **Effets sonores** : "Button Press" et "Cash Register Kaching" par DRAGON-STUDIO, via Pixabay, Pixabay Content License
-- **Images** : créées par l'équipe avec des scripts Python écrits avec Claude Code, ou générées avec Gemini puis pixélisées
+| Élément | Origine | Licence |
+|---|---|---|
+| Police d'écriture | Pixel Operator 8, par Jayvee Enaguas | CC0 1.0 |
+| Moteur de jeu | Godot Engine | MIT |
+| Effets sonores | "Button Press" par DRAGON-STUDIO et "Cashier "ka-ching" sound effect" par u_byub5wd934, via Pixabay | Pixabay Content License |
+| Images | Dessinées par l'équipe (icônes info, humeur et école), créées avec des scripts Python écrits avec Claude Code, ou générées par IA (Gemini) puis pixélisées (objets de la boutique, traits de surligneur, image des choix) | Créées pour le jeu |
 
-Dans le jeu, les crédits et les conditions d'utilisation sont accessibles depuis l'écran Réglages.
+<p align="justify">
+Le texte de la licence de Godot et la mention de FreeType sont affichés à la fin des crédits du jeu. Dans le jeu, les crédits et les conditions d'utilisation sont accessibles depuis l'écran Paramètres.
+</p>
+
+<!-- |-------------------------------------------------------------------------------------------| -->
+<!-- |                                       CONTRIBUTEURS                                       | -->
+<!-- |-------------------------------------------------------------------------------------------| -->
+## 👥 Contributeurs
+
+Travail réalisé en équipe dans le cadre du projet T3 du BUT Informatique, à l'IUT Robert Schuman.
+
+<div align="center">
+
+[![AgentOutsiders](https://img.shields.io/badge/Alexis_Danrée-AgentOutsiders-1e3a5f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AgentOutsiders)
+[![yherlin67](https://img.shields.io/badge/Yanis_Herlin-yherlin67-1e3a5f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yherlin67)
+[![rmax3iu](https://img.shields.io/badge/Maxime_Peignier-rmax3iu-1e3a5f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rmax3iu)
+[![lucastreiber](https://img.shields.io/badge/Lucas_Treiber--Lustig-lucastreiber-1e3a5f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/lucastreiber)
+
+</div>
