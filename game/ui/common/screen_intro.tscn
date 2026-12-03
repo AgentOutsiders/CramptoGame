@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/common/screen_intro.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/character_title.png" id="2_paper"]
+[ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/credits_highlight.png" id="3_stroke"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_paper"]
+content_margin_left = 40.0
+content_margin_top = 24.0
+content_margin_right = 48.0
+content_margin_bottom = 32.0
+texture = ExtResource("2_paper")
+
+[node name="ScreenIntro" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="DimRect" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.04, 0.1, 0.45)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="IntroPaper" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1000, 220)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_paper")
+
+[node name="IntroStroke" type="NinePatchRect" parent="CenterContainer/IntroPaper"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_stroke")
+patch_margin_left = 48
+patch_margin_right = 64
+
+[node name="IntroLabel" type="Label" parent="CenterContainer/IntroPaper"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 80
+text = "Semaine 1"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -16,7 +16,7 @@ const RENT_AMOUNT: int = 500
 const DEPRESSION_THRESHOLD: float = 20.0
 const SCHOOL_PASS_THRESHOLD: float = 50.0
 const INFINITE_SCHOOL_THRESHOLD_INCREASE_FACTOR: float = 1.15
-const STARTING_MONEY: int = 1000
+const STARTING_MONEY: int = 1500
 const SHOP_ITEMS_PER_WEEK: int = 6
 # Each week, the gauges lose a bit: the player forgets lessons and sees friends less
 const WEEKLY_STAT_DECAY: float = 0.5
@@ -50,6 +50,8 @@ var current_school_threshold: float = SCHOOL_PASS_THRESHOLD
 var is_game_over: bool = false
 var has_won: bool = false
 var end_reason: String = ""
+# True when the week-end screen must play its intro, false when we come back from the shop
+var show_weekend_intro: bool = false
 
 signal stats_updated()
 signal money_updated(current_money: int)
@@ -114,6 +116,7 @@ func advance_after_event() -> void:
 	if events_remaining_this_week > 0:
 		get_tree().change_scene_to_file(EVENT_SCENE_PATH)
 	else:
+		show_weekend_intro = true
 		get_tree().change_scene_to_file(WEEKEND_SCENE_PATH)
 
 

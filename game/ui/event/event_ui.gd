@@ -10,12 +10,18 @@ class_name EventUI
 
 #fenetre avec toute les infos sur le choix (description, state et objet prérequis)
 @onready var full_info_choice_label: Label = %FullInfoChoiceLabel
+# Price of the choice on the paper page: free, a cost or a gain
+@onready var full_info_price_label: Label = %FullInfoPriceLabel
 @onready var full_info_choice_texture_rect: TextureRect = %FullInfoChoiceTextureRect
 @onready var full_info_description_rich_text_label: RichTextLabel = %FullInfoDescriptionRichTextLabel
 @onready var full_info_money_label: Label = %FullInfoMoneyLabel
 # School results and mood with their stats, what the choice changes blinks
 @onready var full_info_scores_panel: ScoresPanel = %FullInfoScoresPanel
 @onready var full_info_item_texture_rect: TextureRect = %FullInfoItemTextureRect
+# Paper page on the left of the window, smaller when the choice needs no item
+@onready var left_page_panel: PanelContainer = %LeftPagePanel
+# Photo frame around the item picture
+@onready var full_info_item_frame: PanelContainer = %FullInfoItemFrame
 @onready var full_info_item_name_label: Label = %FullInfoItemNameLabel
 @onready var full_info_choice_color_rect: ColorRect = %FullInfoChoiceColorRect
 @onready var cancel_button: Button = %CancelButton
@@ -26,6 +32,8 @@ class_name EventUI
 @onready var money_tag: MoneyTag = %MoneyTag
 # Frieze with the days of the week at the top of the screen
 @onready var week_frieze: WeekFrieze = %WeekFrieze
+# Animation "Semaine X" played before the first event of the week
+@onready var screen_intro: ScreenIntro = %ScreenIntro
 
 var selected_choice: Choice = null
 
@@ -33,6 +41,15 @@ var selected_choice: Choice = null
 const GAIN_COLOR: Color = Color(0.3, 0.85, 0.4)
 const LOSS_COLOR: Color = Color(1, 0.35, 0.35)
 const NEUTRAL_COLOR: Color = Color(1, 1, 1)
+# Two papers for the left page: a tall one with room for the item picture, and a short one without it
+const LEFT_PAGE_PAPER: Texture2D = preload("res://assets/ui/menu/event_popup_left.png")
+const LEFT_PAGE_SMALL_PAPER: Texture2D = preload("res://assets/ui/menu/event_popup_left_small.png")
+const LEFT_PAGE_HEIGHT: float = 700.0
+const LEFT_PAGE_SMALL_HEIGHT: float = 500.0
+# Colors of the price on the paper page, darker so they can be read on the paper
+const PAPER_INK_COLOR: Color = Color(0.11, 0.14, 0.3)
+const PAPER_GAIN_COLOR: Color = Color(0.2, 0.55, 0.25)
+const PAPER_COST_COLOR: Color = Color(0.75, 0.2, 0.2)
 # Duration of one way of the money blinking, the same as the stats
 const MONEY_BLINK_DURATION: float = 0.5
 
@@ -58,6 +75,9 @@ func setup(event : Event) -> void :
 func full_info_choice_setup(choice : Choice) -> void :
 	selected_choice = choice
 	full_info_choice_label.text = choice.get_choice_name()
+	# The name of the choice gets a highlighter stroke behind it, in the chosen color
+	full_info_choice_label.add_theme_stylebox_override("normal", create_highlight_box())
+	show_price(choice.get_money_impact())
 	full_info_choice_texture_rect.texture = choice.get_image()
 	full_info_description_rich_text_label.text = choice.get_description()
 	show_money(choice.get_money_impact())
@@ -67,13 +87,52 @@ func full_info_choice_setup(choice : Choice) -> void :
 	if(choice.get_required_item() != null) :
 		full_info_item_name_label.text = choice.get_required_item().get_item_name()	
 		full_info_item_texture_rect.texture = choice.get_required_item().get_texture()
-		full_info_item_texture_rect.visible = true
+		full_info_item_frame.visible = true
+		set_left_page(LEFT_PAGE_PAPER, LEFT_PAGE_HEIGHT)
 	else :
 		# No required item: we hide the image and only write the text on two lines
 		full_info_item_name_label.text = "Aucun objet\nprérequis"
-		full_info_item_texture_rect.visible = false
+		full_info_item_frame.visible = false
+		set_left_page(LEFT_PAGE_SMALL_PAPER, LEFT_PAGE_SMALL_HEIGHT)
 	full_info_choice_color_rect.visible = true
 		
+
+# Puts the paper of the right size on the left page, so there is no empty paper at the top and the bottom
+func set_left_page(paper: Texture2D, height: float) -> void:
+	var page_box: StyleBoxTexture = left_page_panel.get_theme_stylebox("panel")
+	page_box.texture = paper
+	left_page_panel.custom_minimum_size.y = height
+
+
+# Writes the price of the choice on the paper page: free, a cost in red or a gain in green
+func show_price(amount: int) -> void:
+	if amount == 0:
+		full_info_price_label.text = "Gratuit"
+		full_info_price_label.add_theme_color_override("font_color", PAPER_INK_COLOR)
+	elif amount < 0:
+		full_info_price_label.text = "Coût : " + str(-amount) + " €"
+		full_info_price_label.add_theme_color_override("font_color", PAPER_COST_COLOR)
+	else:
+		full_info_price_label.text = "Gain : " + str(amount) + " €"
+		full_info_price_label.add_theme_color_override("font_color", PAPER_GAIN_COLOR)
+
+
+# Creates the highlighter stroke shown behind the name of the choice, like the titles of the credits
+func create_highlight_box() -> StyleBoxTexture:
+	var box: StyleBoxTexture = StyleBoxTexture.new()
+	box.texture = Highlighter.get_image("credits_highlight.png")
+
+	# The margins keep the ends of the stroke from being stretched
+	box.texture_margin_left = 48
+	box.texture_margin_right = 64
+
+	# Space between the stroke and the text
+	box.content_margin_left = 24
+	box.content_margin_right = 32
+	box.content_margin_top = 14
+	box.content_margin_bottom = 20
+	return box
+
 
 # Shows the money now and after the choice: green for a gain, red for a loss
 # Like the stats, the new value blinks
@@ -169,3 +228,8 @@ func _ready() -> void:
 		if event_resources.size() > 0:
 			event_resources.shuffle()
 			setup(event_resources[0])
+
+	# Before the first event of the week, we show "Semaine X" then the event appears
+	if event_number == 1:
+		var nodes_to_reveal: Array[Control] = [$MainVBoxContainer/TitlePanel, $MainVBoxContainer/DescriptionPanel, choice_container, $ScoresButton]
+		screen_intro.play("Semaine " + str(GameManager.current_week), nodes_to_reveal)

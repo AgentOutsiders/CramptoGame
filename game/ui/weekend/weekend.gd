@@ -34,6 +34,8 @@ const MAX_MULTIPLIER: float = 2.0
 @onready var card_box: VBoxContainer = %CardVBoxContainer
 # Hidden button of the other screens, used to open the results window from the board
 @onready var scores_button: ScoresButton = %ScoresButton
+# Animation "Week-end" played when the week-end starts
+@onready var screen_intro: ScreenIntro = %ScreenIntro
 
 # Effects of each activity on the stats
 var study_modifiers: Array[StatModifier] = []
@@ -72,6 +74,13 @@ func _ready() -> void:
 	bed_hotspot.pressed.connect(_on_activity_pressed.bind(rest_modifiers))
 	computer_hotspot.pressed.connect(_on_shop_pressed)
 	board_hotspot.pressed.connect(_on_board_pressed)
+
+	# When the week-end starts, we show "Week-end" then the objects of the room appear
+	# We don't show it again when the player comes back from the shop
+	if GameManager.show_weekend_intro:
+		GameManager.show_weekend_intro = false
+		var nodes_to_reveal: Array[Control] = [$RoomControl]
+		screen_intro.play("Week-end", nodes_to_reveal)
 
 
 # Creates the effect of an activity on one stat
