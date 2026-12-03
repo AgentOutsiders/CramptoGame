@@ -69,7 +69,7 @@ func _ready() -> void:
 # Shows the quantity and the total price, and updates the stats preview
 func _update_quantity() -> void:
 	_quantity_label.text = str(_quantity)
-	_total_label.text = "Total : %.0f $" % (_quantity * _item.get_price())
+	_total_label.text = "Total : %.0f €" % (_quantity * _item.get_price())
 	# - is greyed out at the minimum, + stays active so the limit can blink
 	_minus_button.disabled = _quantity <= min(1, _max_quantity)
 	_stats_informations.show_preview(_item.get_stat_modifiers(), _quantity)

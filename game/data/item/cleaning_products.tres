@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/item/item.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/item/cleaning_products_icon.png" id="3"]
+
+[sub_resource type="Resource" id="Mod_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = 0.05
+
+[resource]
+script = ExtResource("2")
+_name = "Produits ménagers"
+_price = 10.0
+_texture = ExtResource("3")
+_stat_modifiers = Array[ExtResource("1")]([SubResource("Mod_0")])
+_description = "Des produits ménagers."
+_max_owned = 3
+_can_be_used_in_events = true

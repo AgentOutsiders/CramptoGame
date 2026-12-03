@@ -248,7 +248,7 @@ func _set_displayed_money(value: float) -> void:
 	_displayed_money = int(round(value))
 	_money_label.text = _format_money(_displayed_money)
 
-# Puts a space every 3 digits to read it easily, like 100 000 $
+# Puts a space every 3 digits to read it easily, like 100 000 €
 func _format_money(value: int) -> String:
 	var digits: String = str(abs(value))
 	var formatted: String = ""
@@ -260,7 +260,7 @@ func _format_money(value: int) -> String:
 		count += 1
 	if value < 0:
 		formatted = "-" + formatted
-	return formatted + " $"
+	return formatted + " €"
 
 func _show_notification(message : String) -> void:
 	_notification_label.text = message

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/item/item.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/item/bike_repair_kit_icon.png" id="3"]
+
+[resource]
+script = ExtResource("2")
+_name = "Kit de réparation vélo"
+_price = 15.0
+_texture = ExtResource("3")
+_stat_modifiers = Array[ExtResource("1")]([])
+_description = "Un kit de réparation pour vélo."
+_max_owned = 1
+_can_be_used_in_events = true

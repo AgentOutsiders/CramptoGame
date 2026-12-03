@@ -15,9 +15,9 @@ func setup(item : Item) -> void:
 	_item = item
 	# The name on the first line and the price on the line below
 	_name_label.text = item.get_item_name()
-	# works like a printf, e.g. 100 $
+	# works like a printf, e.g. 100 €
 	# .0f = float with 0 digits after the decimal point
-	_price_label.text = "%.0f $" % item.get_price()
+	_price_label.text = "%.0f €" % item.get_price()
 	_icon_texture_rect.texture = item.get_texture()
 	
 

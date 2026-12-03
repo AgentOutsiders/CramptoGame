@@ -66,7 +66,7 @@ func _update_quantity() -> void:
 	_quantity_label.text = str(_quantity)
 	# money given back for the chosen quantity (same calculation as in the shop)
 	var sell_total: int = _quantity * int(_item.get_sell_price())
-	_total_label.text = "Revente : %d $" % sell_total
+	_total_label.text = "Revente : %d €" % sell_total
 	# the buttons are greyed out when the quantity can not go further
 	_minus_button.disabled = _quantity <= min(1, _owned_amount)
 	_plus_button.disabled = _quantity >= _owned_amount
