@@ -23,6 +23,7 @@ const SECTIONS: Array = [
 	{"title": "Moteur de jeu", "lines": ["Godot Engine", "licence MIT"]},
 	{"title": "Effets sonores", "lines": ["\"Button Press\"", "par DRAGON-STUDIO", "\"Cashier ka-ching sound effect\"", "par u_byub5wd934", "via Pixabay, Pixabay Content License"]},
 	{"title": "Images", "lines": ["Dessinées par l'équipe,", "créées avec des scripts Python", "écrits avec Claude Code,", "ou générées par IA (Gemini)", "puis pixélisées"]},
+	{"title": "Dinosaures", "lines": ["(photo de profil du projet)", "par Arks, @ArksDigital", "arks.itch.io/dino-characters", "licence CC BY 4.0"]},
 ]
 
 # Font size of the license texts at the end of the credits, small so the long lines fit on the paper

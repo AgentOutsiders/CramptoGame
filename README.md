@@ -185,6 +185,7 @@ Required Notice: Copyright CramptoStudio, Maxime Peignier, Yanis Herlin, Lucas T
 | Moteur de jeu | Godot Engine | MIT |
 | Effets sonores | "Button Press" par DRAGON-STUDIO et "Cashier "ka-ching" sound effect" par u_byub5wd934, via Pixabay | Pixabay Content License |
 | Images | Dessinées par l'équipe (icônes info, humeur et école), créées avec des scripts Python écrits avec Claude Code, ou générées par IA (Gemini) puis pixélisées (objets de la boutique, traits de surligneur, image des choix) | Créées pour le jeu |
+| Dinosaures (photo de profil du projet) | Arks, [arks.itch.io/dino-characters](https://arks.itch.io/dino-characters), @ArksDigital | Licence Creative Commons Attribution 4.0 International |
 
 <p align="justify">
 Le texte de la licence de Godot et la mention de FreeType sont affichés à la fin des crédits du jeu. Dans le jeu, les crédits et les conditions d'utilisation sont accessibles depuis l'écran Paramètres.
