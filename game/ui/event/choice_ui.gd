@@ -35,10 +35,12 @@ func setup(newChoice : Choice) -> void :
 	name_label.text = newChoice.get_choice_name()
 	texture_rect.texture = newChoice.get_image()
 	# When the choice is free, we only write "Gratuit"
+	# The "Coût :" label is hidden, otherwise its empty space pushes "Gratuit" to the right
 	if newChoice.get_money_impact() == 0 :
-		cost_gain_label.text = ""
+		cost_gain_label.visible = false
 		money_label.text = "Gratuit"
 		return
+	cost_gain_label.visible = true
 	if newChoice.get_money_impact() < 0 :
 		cost_gain_label.text = "Coût :"
 		money_label.add_theme_color_override("font_color", COST_COLOR)

@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="Event" format=3]
 
 [ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/event/choice_placeholder.png" id="99"]
 [ext_resource type="Script" path="res://models/choice.gd" id="2"]
 [ext_resource type="Script" path="res://models/event.gd" id="3"]
 
@@ -26,7 +25,6 @@ _name = "Y aller"
 _description = "Un samedi matin en amphi, mais tu as tout le cours."
 _money_impact = 0
 _stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0"), SubResource("Mod_0_1"), SubResource("Mod_0_2")])
-_image = ExtResource("99")
 
 [sub_resource type="Resource" id="Mod_1_0"]
 script = ExtResource("1")
@@ -44,7 +42,6 @@ _name = "Récupérer le cours d'un ami"
 _description = "Tu recopies ses notes en buvant un café."
 _money_impact = 0
 _stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
-_image = ExtResource("99")
 
 [sub_resource type="Resource" id="Mod_2_0"]
 script = ExtResource("1")
@@ -62,7 +59,6 @@ _name = "Profiter du week-end"
 _description = "Le week-end, c'est fait pour se reposer."
 _money_impact = 0
 _stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0"), SubResource("Mod_2_1")])
-_image = ExtResource("99")
 
 [resource]
 script = ExtResource("3")

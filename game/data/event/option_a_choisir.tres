@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="Event" format=3]
 
 [ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/event/choice_placeholder.png" id="99"]
 [ext_resource type="Script" path="res://models/choice.gd" id="2"]
 [ext_resource type="Script" path="res://models/event.gd" id="3"]
 
@@ -21,7 +20,6 @@ _name = "Option utile"
 _description = "Une option exigeante, mais utile pour ton futur métier."
 _money_impact = 0
 _stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0"), SubResource("Mod_0_1")])
-_image = ExtResource("99")
 
 [sub_resource type="Resource" id="Mod_1_0"]
 script = ExtResource("1")
@@ -39,7 +37,6 @@ _name = "Option facile"
 _description = "Des points faciles, sans trop d'efforts."
 _money_impact = 0
 _stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
-_image = ExtResource("99")
 
 [sub_resource type="Resource" id="Mod_2_0"]
 script = ExtResource("1")
@@ -52,7 +49,6 @@ _name = "Suivre tes amis"
 _description = "Tu prends la même option que tes amis."
 _money_impact = 0
 _stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0")])
-_image = ExtResource("99")
 
 [resource]
 script = ExtResource("3")

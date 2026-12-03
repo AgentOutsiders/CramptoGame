@@ -23,7 +23,7 @@ content_margin_bottom = 32.0
 texture = ExtResource("5_photo")
 
 [node name="Choice" type="Button"]
-custom_minimum_size = Vector2(380, 480)
+custom_minimum_size = Vector2(380, 240)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/focus = SubResource("StyleBoxTexture_card_hl")
@@ -64,6 +64,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="PhotoFrame" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+visible = false
 custom_minimum_size = Vector2(228, 236)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -77,9 +78,13 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="PriceSpacer" type="Control" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
 [node name="PriceBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 6
 mouse_filter = 2
 alignment = 1
 theme_override_constants/separation = 16
@@ -88,7 +93,7 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 text = "Coût :"
 
 [node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/PriceBox"]
