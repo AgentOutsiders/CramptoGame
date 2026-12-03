@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" uid="uid://d1eoo223wl4qx" path="res://data/character/character_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/character/character6.png" id="2_portrait"]
+[ext_resource type="Texture2D" path="res://assets/character/character6_idle.png" id="3_idle"]
+
+[resource]
+script = ExtResource("1_script")
+character_name = "Linh"
+mobility = 2
+portrait = ExtResource("2_portrait")
+idle_sheet = ExtResource("3_idle")
+description = "Linh est venue du Vietnam après le bac avec une bourse. Forte en sciences, elle se sent seule et doit garder de bonnes notes."
+scientific = 75
+literature = 35
+methodology = 1.2
+attendance = 1.4
+sleep = 1.0
+social_life = 20
+hobby = 35
+metadata/_custom_type_script = "uid://d1eoo223wl4qx"

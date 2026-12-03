@@ -6,6 +6,10 @@ class_name CharacterData
 # Name and description shown in the character select screen
 @export var character_name: String = ""
 
+# Main profile of the character: where they did their school before the university
+# 0 = native, 1 = arrived in France before the bac, 2 = arrived after the bac
+@export_enum("Natif", "Mobilité pré-bac", "Mobilité post-bac") var mobility: int = 0
+
 # Small picture used in the character select thumbnails
 @export var portrait: Texture2D
 

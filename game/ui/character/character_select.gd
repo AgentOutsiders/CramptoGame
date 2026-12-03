@@ -1,5 +1,5 @@
-# Character select screen: thumbnails at the bottom, big animated preview,
-# name, description and scores of the selected character
+# Character select screen: thumbnails at the bottom grouped by mobility, big animated preview,
+# name, mobility, description and scores of the selected character
 extends Control
 
 # Paths of the previous and the next screens
@@ -21,6 +21,15 @@ const PREVIEW_ZOOM: int = 6
 # Number of different paper images for the thumbnails
 const THUMBNAIL_COUNT: int = 3
 
+# Number of characters, their files are character1.tres to character6.tres
+const CHARACTER_COUNT: int = 6
+
+# Extra space between two groups of thumbnails with a different mobility
+const GROUP_GAP: float = 40.0
+
+# Names of the three mobility profiles, in the same order as in CharacterData
+const MOBILITY_NAMES: Array[String] = ["Natif", "Mobilité pré-bac", "Mobilité post-bac"]
+
 # Colors of the thumbnail paper when selected and when hovered
 const SELECTED_PAPER_COLOR: Color = Color(0.82, 0.82, 0.82)
 const HOVERED_PAPER_COLOR: Color = Color(0.92, 0.92, 0.9)
@@ -28,6 +37,7 @@ const HOVERED_PAPER_COLOR: Color = Color(0.92, 0.92, 0.9)
 # Nodes of the scene, found with their unique name thanks to the % sign
 @onready var character_preview: TextureRect = %CharacterPreview
 @onready var character_name_label: Label = %CharacterNameLabel
+@onready var mobility_label: Label = %MobilityLabel
 @onready var character_description: Label = %CharacterDescription
 @onready var scores_panel: ScoresPanel = %ScoresPanel
 @onready var thumbnail_row: HBoxContainer = %ThumbnailRow
@@ -102,12 +112,10 @@ func _process(delta: float) -> void:
 	character_preview.texture = idle_frames[frame]
 
 
-# Loads the four characters from their .tres files
+# Loads the characters from their .tres files, they are sorted by mobility
 func load_characters() -> void:
-	characters.append(load("res://data/character/character1.tres"))
-	characters.append(load("res://data/character/character2.tres"))
-	characters.append(load("res://data/character/character3.tres"))
-	characters.append(load("res://data/character/character4.tres"))
+	for i in range(1, CHARACTER_COUNT + 1):
+		characters.append(load("res://data/character/character" + str(i) + ".tres"))
 
 
 # Creates one thumbnail button for each character
@@ -118,6 +126,12 @@ func build_thumbnails() -> void:
 	for i in range(characters.size()):
 		var character: CharacterData = characters[i]
 
+		# When the mobility changes, we add an empty space so the groups are easy to see
+		if i > 0 and character.mobility != characters[i - 1].mobility:
+			var gap: Control = Control.new()
+			gap.custom_minimum_size = Vector2(GROUP_GAP, 0)
+			thumbnail_row.add_child(gap)
+
 		# The button stays pressed when clicked and shows the portrait made bigger
 		var button: Button = Button.new()
 		button.toggle_mode = true
@@ -126,6 +140,9 @@ func build_thumbnails() -> void:
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.custom_minimum_size = THUMBNAIL_SIZE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+		# The name and the mobility appear in a bubble when the mouse stays on the thumbnail
+		button.tooltip_text = character.character_name + " : " + MOBILITY_NAMES[character.mobility]
 
 		# We use the 3 paper images one after the other so the thumbnails are not all the same
 		var paper_number: int = i % THUMBNAIL_COUNT + 1
@@ -154,7 +171,7 @@ func build_thumbnails() -> void:
 		thumbnails.append(button)
 
 
-# Shows the character number index: preview, name, description and stats
+# Shows the character number index: preview, name, mobility, description and stats
 func select_character(index: int) -> void:
 	var character: CharacterData = characters[index]
 
@@ -169,6 +186,7 @@ func select_character(index: int) -> void:
 	# We update the preview, the texts and the stats
 	set_idle_frames(character.idle_sheet)
 	character_name_label.text = character.character_name
+	mobility_label.text = "Profil : " + MOBILITY_NAMES[character.mobility]
 	character_description.text = character.description
 	animate_preview()
 

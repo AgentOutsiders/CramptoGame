@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://rb7aqn1bdnyq"]
+[gd_resource type="Resource" script_class="CharacterData" format=3]
 
-[ext_resource type="Texture2D" uid="uid://btxwow6vgyldp" path="res://assets/character/character1.png" id="1_6i5oh"]
-[ext_resource type="Script" uid="uid://d1eoo223wl4qx" path="res://data/character/character_data.gd" id="1_33tge"]
-[ext_resource type="Texture2D" uid="uid://di1avc41l48iy" path="res://assets/character/character1_idle.png" id="2_idle"]
+[ext_resource type="Script" uid="uid://d1eoo223wl4qx" path="res://data/character/character_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/character/character1.png" id="2_portrait"]
+[ext_resource type="Texture2D" path="res://assets/character/character1_idle.png" id="3_idle"]
 
 [resource]
-script = ExtResource("1_33tge")
+script = ExtResource("1_script")
 character_name = "Antoine"
-portrait = ExtResource("1_6i5oh")
-idle_sheet = ExtResource("2_idle")
-description = "Antoine est boursier. Il habite au CROUS et a un job le soir. S'il manque trop de cours, il perd sa bourse."
+mobility = 0
+portrait = ExtResource("2_portrait")
+idle_sheet = ExtResource("3_idle")
+description = "Antoine a grandi en France et il est boursier. Il vit au CROUS et travaille le soir. S'il manque trop de cours, il perd sa bourse."
 scientific = 60
 literature = 55
 methodology = 1.3
