@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d36h638loxc7a"
-path="res://.godot/imported/bedroom.png-48d7cff99be5d56d4be730861e05bb2a.ctex"
+uid="uid://depnsonia3i5e"
+path="res://.godot/imported/11_may_rainbow_window.png-307fbc0837690c6d378ca25840aaec90.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/background/weekend/bedroom.png"
-dest_files=["res://.godot/imported/bedroom.png-48d7cff99be5d56d4be730861e05bb2a.ctex"]
+source_file="res://assets/background/weekend/bedroom/11_may_rainbow_window.png"
+dest_files=["res://.godot/imported/11_may_rainbow_window.png-307fbc0837690c6d378ca25840aaec90.ctex"]
 
 [params]
 
