@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+[ext_resource type="Script" path="res://data/character/character_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/character/character5.tres" id="char_0"]
+
+[sub_resource type="Resource" id="Mod_0_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -2
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Réduire tes dépenses"
+_description = "Plus de resto U, que des pâtes."
+_money_impact = -30
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0")])
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Mod_1_1"]
+script = ExtResource("1")
+_stat_type = 3
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Chercher un job"
+_description = "Tu trouves des heures dans une cuisine."
+_money_impact = 40
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
+
+[sub_resource type="Resource" id="Mod_2_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Choice_2"]
+script = ExtResource("2")
+_name = "Ne rien dire à tes parents"
+_description = "Tu puises dans ton épargne pour ne pas les inquiéter."
+_money_impact = -60
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0")])
+
+[resource]
+script = ExtResource("3")
+_title = "Chute du peso"
+_description = "Le peso a baissé et l'argent envoyé par tes parents vaut moins ce mois-ci."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])
+_characters = Array[ExtResource("4")]([ExtResource("char_0")])

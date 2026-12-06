@@ -44,11 +44,16 @@ func _ready() -> void:
 	var index: int = floori((GameManager.current_week - 1) / float(WEEKS_PER_BACKGROUND))
 	index = clampi(index, 0, FILES.size() - 1)
 
-	atlas = AtlasTexture.new()
 	if sheet != null:
-		atlas.atlas = sheet
+		use_sheet(sheet)
 	else:
-		atlas.atlas = load(FOLDER + FILES[index])
+		use_sheet(load(FOLDER + FILES[index]))
+
+
+# Shows another sprite sheet, used for example by the end screen to show the background of the defeat
+func use_sheet(new_sheet: Texture2D) -> void:
+	atlas = AtlasTexture.new()
+	atlas.atlas = new_sheet
 	# The sheets do not all have the same number of frames, so we count the rows of the sheet
 	frame_count = COLUMNS * floori(atlas.atlas.get_height() / float(FRAME_HEIGHT))
 	# The first frame depends on the time since the game was launched,
@@ -56,6 +61,12 @@ func _ready() -> void:
 	frame = floori(Time.get_ticks_msec() / (FRAME_TIME * 1000.0)) % frame_count
 	show_frame(frame)
 	texture = atlas
+
+
+# Shows a still picture instead of an animation, at its full size
+func use_picture(picture: Texture2D) -> void:
+	texture = picture
+	set_process(false)
 
 
 # Called every frame, goes to the next picture of the animation every FRAME_TIME seconds

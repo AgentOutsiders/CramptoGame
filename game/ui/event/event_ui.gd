@@ -212,22 +212,10 @@ func _ready() -> void:
 	money_tag.show_money(GameManager.money)
 
 	if not GameManager.is_game_over:
-		var event_resources: Array[Event] = []
-		var event_directory: DirAccess = DirAccess.open("res://data/event")
-		if event_directory != null:
-			event_directory.list_dir_begin()
-			var file_name: String = event_directory.get_next()
-			while file_name != "":
-				if not event_directory.current_is_dir() and file_name.ends_with(".tres"):
-					var event_resource: Resource = load("res://data/event/" + file_name)
-					if event_resource is Event:
-						event_resources.append(event_resource)
-				file_name = event_directory.get_next()
-			event_directory.list_dir_end()
-
-		if event_resources.size() > 0:
-			event_resources.shuffle()
-			setup(event_resources[0])
+		# The game manager chooses the event, sometimes one written for the chosen character
+		var event: Event = GameManager.pick_event()
+		if event != null:
+			setup(event)
 
 	# Before the first event of the week, we show "Semaine X" then the event appears
 	if event_number == 1:

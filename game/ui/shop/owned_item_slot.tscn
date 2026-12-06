@@ -9,9 +9,9 @@
 propagate_maximum_size = false
 offset_right = 84.0
 offset_bottom = 110.0
-theme_override_constants/separation = 2
 tooltip_text = "Salut"
 mouse_filter = 0
+theme_override_constants/separation = 2
 script = ExtResource("1_epnlt")
 
 [node name="IconPanel" type="PanelContainer" parent="." unique_id=1329955766]
@@ -41,4 +41,3 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 
 [node name="SellConfirmationPopup" parent="." unique_id=693528474 instance=ExtResource("4_y4wd8")]
-visible = false

@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+[ext_resource type="Script" path="res://data/character/character_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/character/character4.tres" id="char_0"]
+
+[sub_resource type="Resource" id="Mod_0_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.05
+
+[sub_resource type="Resource" id="Mod_0_1"]
+script = ExtResource("1")
+_stat_type = 2
+_multiplier_bonus = 0.02
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Te connecter à 6 h"
+_description = "Chaque matin, tu guettes un créneau sur le site."
+_money_impact = -75
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0"), SubResource("Mod_0_1")])
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 5
+_flat_bonus = 2
+
+[sub_resource type="Resource" id="Mod_1_1"]
+script = ExtResource("1")
+_stat_type = 3
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Demander à une association"
+_description = "Des bénévoles t'aident à monter ton dossier."
+_money_impact = -75
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
+
+[sub_resource type="Resource" id="Mod_2_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = 2
+
+[sub_resource type="Resource" id="Mod_2_1"]
+script = ExtResource("1")
+_stat_type = 2
+_multiplier_bonus = -0.04
+
+[sub_resource type="Resource" id="Mod_2_2"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Choice_2"]
+script = ExtResource("2")
+_name = "Attendre un peu"
+_description = "Tu réessaieras plus tard, mais ça t'angoisse."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0"), SubResource("Mod_2_1"), SubResource("Mod_2_2")])
+
+[resource]
+script = ExtResource("3")
+_title = "Titre de séjour à renouveler"
+_description = "Ton titre de séjour expire dans deux mois. Il faut un rendez-vous en préfecture, qui partent en quelques minutes, et un timbre fiscal de 75 €."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])
+_characters = Array[ExtResource("4")]([ExtResource("char_0")])

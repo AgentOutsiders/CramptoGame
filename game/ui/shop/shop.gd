@@ -269,4 +269,3 @@ func _show_notification(message : String) -> void:
 	
 func _on_notification_timeout() -> void:
 	_notification_label.visible = false
-

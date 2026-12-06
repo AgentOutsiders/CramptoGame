@@ -29,6 +29,9 @@ const SCHOOL_THRESHOLD: float = SCHOOL_PASS_THRESHOLD
 const INFINITE_THRESHOLD_INCREASE_FACTOR: float = INFINITE_SCHOOL_THRESHOLD_INCREASE_FACTOR
 
 const EVENT_SCENE_PATH: String = "res://ui/event/event.tscn"
+# Events that can happen to everyone, and events written for one character and their mobility
+const EVENT_FOLDER: String = "res://data/event/"
+const CHARACTER_EVENT_FOLDER: String = "res://data/event/character/"
 const WEEKEND_SCENE_PATH: String = "res://ui/weekend/weekend.tscn"
 const END_SCENE_PATH: String = "res://ui/end/end_game.tscn"
 const MAIN_MENU_PATH: String = "res://ui/main/main_menu.tscn"
@@ -52,6 +55,11 @@ var has_won: bool = false
 var end_reason: String = ""
 # True when the week-end screen must play its intro, false when we come back from the shop
 var show_weekend_intro: bool = false
+# Paths of the character events already seen this year, so each one comes only once a year
+var seen_character_events: Array[String] = []
+# Weeks of the year with a character event: the year is cut in equal parts,
+# one part for each character event, and each one gets a random week of its part
+var character_event_weeks: Array[int] = []
 
 signal stats_updated()
 signal money_updated(current_money: int)
@@ -71,6 +79,8 @@ func start_new_run(character: CharacterData, mode: int = -1) -> void:
 	is_game_over = false
 	has_won = false
 	end_reason = ""
+	seen_character_events.clear()
+	plan_character_events()
 
 	stats.clear()
 	if character != null:
@@ -136,6 +146,9 @@ func start_next_week() -> void:
 			return
 
 		current_year += 1
+		# A new school year: the character events can happen again
+		seen_character_events.clear()
+		plan_character_events()
 		current_school_threshold = clampf(
 			current_school_threshold * INFINITE_SCHOOL_THRESHOLD_INCREASE_FACTOR,
 			SCHOOL_PASS_THRESHOLD,
@@ -172,6 +185,69 @@ func start_week_events() -> void:
 		event_days.append(days[index])
 	# The days are sorted so the events follow the order of the week
 	event_days.sort()
+
+
+# Returns the events written for the chosen character
+func get_character_events() -> Array[Event]:
+	var character_events: Array[Event] = []
+	for event in load_events(CHARACTER_EVENT_FOLDER):
+		if event.is_for_character(selected_character):
+			character_events.append(event)
+	return character_events
+
+
+# Chooses the weeks of the year with a character event, one in each part of the year
+# With 4 events, there is one in each quarter
+func plan_character_events() -> void:
+	character_event_weeks.clear()
+	var event_count: int = get_character_events().size()
+	for part in range(event_count):
+		var first_week: int = 1 + floori(part * WEEKS_PER_YEAR / float(event_count))
+		var last_week: int = floori((part + 1) * WEEKS_PER_YEAR / float(event_count))
+		character_event_weeks.append(randi_range(first_week, last_week))
+
+
+# Chooses the next event: one written for the chosen character on its planned week, otherwise a common one
+func pick_event() -> Event:
+	if character_event_weeks.has(current_week):
+		var character_events: Array[Event] = []
+		for event in get_character_events():
+			if not seen_character_events.has(event.resource_path):
+				character_events.append(event)
+		if not character_events.is_empty():
+			# The week is used, so a second event this week will be a common one
+			character_event_weeks.erase(current_week)
+			var character_event: Event = character_events.pick_random()
+			seen_character_events.append(character_event.resource_path)
+			return character_event
+
+	var common_events: Array[Event] = []
+	for event in load_events(EVENT_FOLDER):
+		if event.is_for_character(selected_character):
+			common_events.append(event)
+	if common_events.is_empty():
+		return null
+	return common_events.pick_random()
+
+
+# Loads all the events of a folder, without its sub folders
+func load_events(folder: String) -> Array[Event]:
+	var events: Array[Event] = []
+	var directory: DirAccess = DirAccess.open(folder)
+	if directory == null:
+		return events
+	directory.list_dir_begin()
+	var file_name: String = directory.get_next()
+	while file_name != "":
+		# In the exported game the files end with .remap, we load them with their first name
+		file_name = file_name.trim_suffix(".remap")
+		if not directory.current_is_dir() and file_name.ends_with(".tres"):
+			var resource: Resource = load(folder + file_name)
+			if resource is Event:
+				events.append(resource)
+		file_name = directory.get_next()
+	directory.list_dir_end()
+	return events
 
 
 # Returns the day of the current event, from 0 for Monday to 4 for Friday
