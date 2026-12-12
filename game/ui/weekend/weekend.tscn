@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/computer_outline.png" id="13_computer_outline"]
 [ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/computer_mask.png" id="14_computer_mask"]
 [ext_resource type="PackedScene" path="res://ui/common/money_tag.tscn" id="15_money"]
+[ext_resource type="PackedScene" path="res://ui/common/situation_tag.tscn" id="90_situation"]
 [ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/board_outline.png" id="16_board_outline"]
 [ext_resource type="Texture2D" path="res://assets/background/weekend/hotspots/board_mask.png" id="17_board_mask"]
 [ext_resource type="PackedScene" path="res://ui/common/scores_button.tscn" id="18_scores_button"]
@@ -147,6 +148,10 @@ layout_mode = 2
 [node name="MoneyTag" parent="TopHBoxContainer" instance=ExtResource("15_money")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="SituationTag" parent="." instance=ExtResource("90_situation")]
+unique_name_in_owner = true
+layout_mode = 0
 
 [node name="ActivityCard" type="PanelContainer" parent="."]
 unique_name_in_owner = true

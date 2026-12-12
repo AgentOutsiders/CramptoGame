@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+[ext_resource type="Resource" path="res://data/item/earplugs.tres" id="4"]
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Te protéger du bruit"
+_description = "Plus un bruit, tu dors enfin."
+_money_impact = 0
+_required_item = ExtResource("4")
+_is_item_used_up = true
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 4
+_multiplier_bonus = -0.06
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Supporter le bruit"
+_description = "Tu dors mal toute la semaine."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
+
+[resource]
+script = ExtResource("3")
+_title = "Voisins bruyants"
+_description = "Les voisins font du bruit tard tous les jours de la semaine."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

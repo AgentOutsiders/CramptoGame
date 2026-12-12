@@ -4,54 +4,31 @@
 [ext_resource type="Script" path="res://models/choice.gd" id="2"]
 [ext_resource type="Script" path="res://models/event.gd" id="3"]
 
-[sub_resource type="Resource" id="Mod_0_0"]
-script = ExtResource("1")
-_stat_type = 4
-_multiplier_bonus = 0.03
-
 [sub_resource type="Resource" id="Choice_0"]
 script = ExtResource("2")
-_name = "Faire des étirements"
-_description = "Dix minutes chaque matin, et ça va mieux."
-_money_impact = 0
-_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0")])
+_name = "Payer un médecin"
+_description = "Il te donne les bons exercices, mais il faut avancer les frais."
+_money_impact = -30
 
 [sub_resource type="Resource" id="Mod_1_0"]
 script = ExtResource("1")
 _stat_type = 4
-_multiplier_bonus = 0.04
+_multiplier_bonus = -0.04
 
 [sub_resource type="Resource" id="Mod_1_1"]
 script = ExtResource("1")
-_stat_type = 3
+_stat_type = 2
 _multiplier_bonus = -0.02
 
 [sub_resource type="Resource" id="Choice_1"]
 script = ExtResource("2")
-_name = "Aller chez le médecin"
-_description = "Il te conseille du repos et quelques séances."
-_money_impact = -25
-_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
-
-[sub_resource type="Resource" id="Mod_2_0"]
-script = ExtResource("1")
-_stat_type = 4
-_multiplier_bonus = -0.04
-
-[sub_resource type="Resource" id="Mod_2_1"]
-script = ExtResource("1")
-_stat_type = 6
-_flat_bonus = -2
-
-[sub_resource type="Resource" id="Choice_2"]
-script = ExtResource("2")
-_name = "Continuer comme avant"
-_description = "Le dos tire de plus en plus."
+_name = "Attendre"
+_description = "Le mal de dos te gêne pour dormir et pour travailler."
 _money_impact = 0
-_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0"), SubResource("Mod_2_1")])
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
 
 [resource]
 script = ExtResource("3")
 _title = "Mal de dos"
-_description = "Des heures passées sur une mauvaise chaise te donnent mal au dos."
-_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])
+_description = "Une douleur au dos ne passe pas depuis plusieurs jours."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

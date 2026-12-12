@@ -2,31 +2,53 @@
 
 [ext_resource type="Script" uid="uid://cfavor3653gsf" path="res://ui/event/choice_ui.gd" id="1_uhwml"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/choice_card.png" id="3_card"]
-[ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/choice_card_highlight.png" id="4_card_hl"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/choice_photo.png" id="5_photo"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card"]
 texture = ExtResource("3_card")
+texture_margin_left = 56.0
+texture_margin_top = 32.0
+texture_margin_right = 16.0
+texture_margin_bottom = 40.0
+axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_pressed"]
 texture = ExtResource("3_card")
+texture_margin_left = 56.0
+texture_margin_top = 32.0
+texture_margin_right = 16.0
+texture_margin_bottom = 40.0
+axis_stretch_vertical = 1
 modulate_color = Color(0.85, 0.85, 0.82, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_hl"]
-texture = ExtResource("4_card_hl")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_disabled"]
+texture = ExtResource("3_card")
+texture_margin_left = 56.0
+texture_margin_top = 32.0
+texture_margin_right = 16.0
+texture_margin_bottom = 40.0
+axis_stretch_vertical = 1
+modulate_color = Color(0.78, 0.78, 0.76, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_photo"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 20.0
-content_margin_bottom = 32.0
-texture = ExtResource("5_photo")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamp"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72, 0.13, 0.13, 0.9)
 
 [node name="Choice" type="Button"]
-custom_minimum_size = Vector2(380, 240)
+custom_minimum_size = Vector2(360, 240)
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_styles/focus = SubResource("StyleBoxTexture_card_hl")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_card_disabled")
 theme_override_styles/hover = SubResource("StyleBoxTexture_card")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_card_pressed")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_card_pressed")
@@ -41,64 +63,82 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 50
-theme_override_constants/margin_top = 36
-theme_override_constants/margin_right = 58
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 36
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="CategoryHBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 76)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_constants/line_spacing = 4
-theme_override_font_sizes/font_size = 26
-text = "Name"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="PhotoFrame" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
-visible = false
-custom_minimum_size = Vector2(228, 236)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_photo")
+theme_override_constants/separation = 8
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PhotoFrame"]
+[node name="CategoryTextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/CategoryHBoxContainer"]
 unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PriceSpacer" type="Control" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 16)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="PriceBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-mouse_filter = 2
-alignment = 1
-theme_override_constants/separation = 16
-
-[node name="CostGainLabel" type="Label" parent="MarginContainer/VBoxContainer/PriceBox"]
+[node name="CategoryLabel" type="Label" parent="MarginContainer/VBoxContainer/CategoryHBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_font_sizes/font_size = 24
-text = "Coût :"
+theme_override_font_sizes/font_size = 16
+text = "Catégorie"
+vertical_alignment = 1
 
-[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/PriceBox"]
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_constants/line_spacing = 4
 theme_override_font_sizes/font_size = 24
-text = "0 €"
+text = "Name"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="CostLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.13, 0.13, 1)
+theme_override_font_sizes/font_size = 20
+text = "Prix"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LockStampLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.72, 0.13, 0.13, 0.9)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_stamp")
+text = "Indisponible"
+
+[node name="LockReasonLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.13, 0.13, 1)
+theme_override_constants/line_spacing = 2
+theme_override_font_sizes/font_size = 16
+text = "Raison"
+horizontal_alignment = 1
+autowrap_mode = 2

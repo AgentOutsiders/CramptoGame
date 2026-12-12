@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+[ext_resource type="Resource" path="res://data/item/headphones.tres" id="4"]
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Mettre ton casque audio"
+_description = "Avec ton casque, tu travailles au calme."
+_money_impact = 0
+_required_item = ExtResource("4")
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 2
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Faire avec"
+_description = "Tu relis trois fois la même page sans rien retenir."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
+
+[resource]
+script = ExtResource("3")
+_title = "Travaux à la BU"
+_description = "Des travaux bruyants rendent la BU impossible pour travailler."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

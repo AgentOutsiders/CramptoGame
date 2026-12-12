@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="Choice" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1_w7jm7"]
+[ext_resource type="Script" path="res://models/choice_variant.gd" id="2_tqwfp"]
+[ext_resource type="Script" path="res://models/choice.gd" id="3_rner2"]
+
+[sub_resource type="Resource" id="Resource_wuhbh"]
+script = ExtResource("1_w7jm7")
+_stat_type = 4
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Resource_setf4"]
+script = ExtResource("1_w7jm7")
+_stat_type = 6
+_flat_bonus = -1
+
+[sub_resource type="Resource" id="Resource_l1y5a"]
+script = ExtResource("2_tqwfp")
+_condition = 4
+_explanation = "Ton loyer, c'est toi qui le paies : chaque livraison compte."
+
+[sub_resource type="Resource" id="Resource_itv4n"]
+script = ExtResource("2_tqwfp")
+_condition = 5
+_explanation = "Tes parents paient ton loyer : travailler est un choix, pas une obligation."
+
+[sub_resource type="Resource" id="Resource_ho4mk"]
+script = ExtResource("2_tqwfp")
+_condition = 6
+_explanation = "Tu vis chez tes parents : cet argent est un plus, pas une obligation."
+
+[resource]
+script = ExtResource("3_rner2")
+_name = "Livrer des repas"
+_description = "Quelques heures à vélo pour une plateforme de livraison."
+_money_impact = 35
+_stats_modifiers = Array[ExtResource("1_w7jm7")]([SubResource("Resource_wuhbh"), SubResource("Resource_setf4")])
+_category = 3
+_moments = 3
+_order = 15
+_conditions = Array[int]([14])
+_explanation = "Un peu d'argent en plus, au prix de ta fatigue."
+_variants = Array[ExtResource("2_tqwfp")]([SubResource("Resource_l1y5a"), SubResource("Resource_itv4n"), SubResource("Resource_ho4mk")])

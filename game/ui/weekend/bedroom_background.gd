@@ -24,8 +24,8 @@ var time: float = 0.0
 
 
 func _ready() -> void:
-	# Same choice as SeasonBackground: one room for every 4 weeks
-	var index: int = floori((GameManager.current_week - 1) / float(SeasonBackground.WEEKS_PER_BACKGROUND))
+	# Same choice as SeasonBackground: the room follows the calendar of the semester
+	var index: int = GameManager.get_season_index()
 	index = clampi(index, 0, SeasonBackground.FILES.size() - 1)
 	var file: String = SeasonBackground.FILES[index].get_basename()
 	texture = load(FOLDER + file + ".png")

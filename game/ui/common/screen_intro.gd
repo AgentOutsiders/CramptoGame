@@ -34,6 +34,8 @@ const STROKE_EXTRA_WIDTH: float = 90.0
 func play(text: String, nodes_to_reveal: Array[Control]) -> void:
 	# The intro is visible and stops the clicks on the screen behind it
 	visible = true
+	# The dark veil disappears at the end of the animation, so we show it again in case the intro is played twice
+	dim_rect.modulate.a = 1.0
 	intro_label.text = text
 
 	# The stroke takes the chosen highlighter color, and is as wide as the text

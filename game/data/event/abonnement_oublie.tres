@@ -4,44 +4,26 @@
 [ext_resource type="Script" path="res://models/choice.gd" id="2"]
 [ext_resource type="Script" path="res://models/event.gd" id="3"]
 
-[sub_resource type="Resource" id="Mod_0_0"]
-script = ExtResource("1")
-_stat_type = 2
-_multiplier_bonus = 0.02
-
 [sub_resource type="Resource" id="Choice_0"]
 script = ExtResource("2")
-_name = "Résilier tout de suite"
-_description = "Tu résilies avant le prochain prélèvement."
-_money_impact = -10
-_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0")])
+_name = "Payer et résilier"
+_description = "Tu payes le mois et tu résilies, c'est fini."
+_money_impact = -15
 
 [sub_resource type="Resource" id="Mod_1_0"]
 script = ExtResource("1")
 _stat_type = 6
-_flat_bonus = -2
+_flat_bonus = -3
 
 [sub_resource type="Resource" id="Choice_1"]
 script = ExtResource("2")
-_name = "Demander un remboursement"
-_description = "Après trois mails, tu récupères ton argent."
+_name = "Réclamer un remboursement"
+_description = "Mails, formulaires, relances : tu y passes des heures."
 _money_impact = 0
 _stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
-
-[sub_resource type="Resource" id="Mod_2_0"]
-script = ExtResource("1")
-_stat_type = 6
-_flat_bonus = 4
-
-[sub_resource type="Resource" id="Choice_2"]
-script = ExtResource("2")
-_name = "Le garder un mois"
-_description = "Autant en profiter tant que c'est payé."
-_money_impact = -15
-_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0")])
 
 [resource]
 script = ExtResource("3")
 _title = "Abonnement oublié"
-_description = "Un essai gratuit vient de se transformer en abonnement payant."
-_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])
+_description = "Un essai gratuit s'est transformé en abonnement payant sans que tu le voies."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+[ext_resource type="Resource" path="res://data/item/tablet.tres" id="4"]
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Travailler sur la tablette"
+_description = "Ta tablette prend le relais le temps d'en commander un autre."
+_money_impact = 0
+_required_item = ExtResource("4")
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 2
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Mod_1_1"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -1
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "T'en passer"
+_description = "Sans ordinateur, plus de travail ni de séries pendant des jours."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
+
+[resource]
+script = ExtResource("3")
+_title = "Chargeur cassé"
+_description = "Le câble de ton chargeur d'ordinateur est coupé, l'ordinateur ne charge plus."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

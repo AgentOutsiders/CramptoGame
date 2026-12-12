@@ -4,49 +4,31 @@
 [ext_resource type="Script" path="res://models/choice.gd" id="2"]
 [ext_resource type="Script" path="res://models/event.gd" id="3"]
 
-[sub_resource type="Resource" id="Mod_0_0"]
-script = ExtResource("1")
-_stat_type = 6
-_flat_bonus = -1
-
 [sub_resource type="Resource" id="Choice_0"]
 script = ExtResource("2")
-_name = "Appeler un serrurier"
-_description = "Il arrive vite, mais la facture fait mal."
+_name = "Payer un serrurier"
+_description = "Le serrurier t'ouvre en cinq minutes, mais la facture est salée."
 _money_impact = -80
-_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_0_0")])
 
 [sub_resource type="Resource" id="Mod_1_0"]
 script = ExtResource("1")
-_stat_type = 5
+_stat_type = 4
+_multiplier_bonus = -0.04
+
+[sub_resource type="Resource" id="Mod_1_1"]
+script = ExtResource("1")
+_stat_type = 6
 _flat_bonus = -2
 
 [sub_resource type="Resource" id="Choice_1"]
 script = ExtResource("2")
-_name = "Appeler le coloc"
-_description = "Ton coloc rentre plus tôt pour t'ouvrir, il te le rappellera."
+_name = "Attendre qu'on t'ouvre"
+_description = "Des heures dans l'escalier, puis une nuit sur le canapé d'un ami."
 _money_impact = 0
-_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
-
-[sub_resource type="Resource" id="Mod_2_0"]
-script = ExtResource("1")
-_stat_type = 5
-_flat_bonus = 3
-
-[sub_resource type="Resource" id="Mod_2_1"]
-script = ExtResource("1")
-_stat_type = 4
-_multiplier_bonus = -0.03
-
-[sub_resource type="Resource" id="Choice_2"]
-script = ExtResource("2")
-_name = "Dormir chez un ami"
-_description = "Une soirée improvisée chez un ami, en attendant."
-_money_impact = 0
-_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_2_0"), SubResource("Mod_2_1")])
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
 
 [resource]
 script = ExtResource("3")
 _title = "Porte claquée"
-_description = "La porte claque derrière toi, et les clés sont restées sur la table."
-_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])
+_description = "La porte claque derrière toi, et tes clés sont restées à l'intérieur."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

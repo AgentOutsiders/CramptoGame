@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CramptoGame · Découvrir le jeu</title>
+  <link rel="icon" href="assets/characters/character1.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated pixel background: it changes with the section, like the seasons of the game.
+       Two layers, so a new season fades in over the old one -->
+  <canvas class="background" id="background-a" width="480" height="270"></canvas>
+  <canvas class="background" id="background-b" width="480" height="270"></canvas>
+  <div class="veil"></div>
+
+  <header class="top-bar">
+    <a class="logo paper-tag" href="#accueil">CramptoGame</a>
+    <nav class="frieze paper-tag" id="nav">
+      <a href="#principe">Principe</a>
+      <a href="#semaine">Semaine</a>
+      <a href="#personnages">Personnages</a>
+      <a href="#essai">Essayer</a>
+      <a href="#comparer">Comparer</a>
+      <a href="#controle">Contrôle</a>
+      <a href="#imprevus">Imprévus</a>
+      <a href="#weekend">Week-end</a>
+      <a href="#sejour">Séjour</a>
+      <a href="#fins">Fins</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero, like the main menu of the game -->
+    <section class="hero" id="accueil" data-season="bus_stop">
+      <h1 class="hero-title paper-wide">CramptoGame</h1>
+      <p class="hero-text paper">Un semestre de 16 semaines dans la peau d'un étudiant. Chaque matin, chaque soir, tu choisis : cours, révisions, job, amis, sommeil, démarches… Garde l'équilibre entre tes études, ton moral et ton argent.</p>
+      <div class="hero-buttons">
+        <a class="button" href="#principe"><span>Découvrir le jeu</span></a>
+        <a class="button" href="#essai"><span>Essayer une semaine</span></a>
+        <a class="button" href="../documentation.pdf"><span>Lire la documentation</span></a>
+      </div>
+    </section>
+
+    <!-- Principle and goals -->
+    <section id="principe" data-season="01_september_back_to_school">
+      <h2 class="section-title paper-wide">Le principe</h2>
+      <div class="panel">
+        <p class="lead">CramptoGame est un jeu de gestion sur la <span class="tip">santé mentale des étudiants</span>. Le stress touche tout le monde, mais l'argent, le logement, la famille, la langue ou le statut migratoire rendent le semestre plus ou moins dur. Le jeu ne fait pas la morale : il <span class="tip">montre les règles</span>. Chaque choix dit pourquoi il a ces effets, et un choix impossible reste visible, grisé, avec sa raison.</p>
+        <h3 style="margin-top:22px">Pour gagner, tiens les quatre équilibres jusqu'à la semaine 16</h3>
+        <div class="grid grid-4" style="margin-top:16px">
+          <div class="goal paper" style="--tilt:-1.5deg">
+            <h3>Études</h3>
+            <span class="big">≥ 10/20</span>
+            <p>de moyenne aux contrôles du vendredi, à la fin du semestre.</p>
+            <p class="defeat">Sinon : échec scolaire</p>
+          </div>
+          <div class="goal paper" style="--tilt:1deg">
+            <h3>Moral</h3>
+            <span class="big">≥ 20</span>
+            <p>à tout moment. Le moral vient de la vie sociale, des loisirs et du sommeil.</p>
+            <p class="defeat">Sinon : dépression, tout de suite</p>
+          </div>
+          <div class="goal paper" style="--tilt:-0.5deg">
+            <h3>Argent</h3>
+            <span class="big">4 sem.</span>
+            <p>Toutes les 4 semaines, on paie le loyer et on reçoit bourse et virements.</p>
+            <p class="defeat">Sinon : défaite « loyer »</p>
+          </div>
+          <div class="goal paper" style="--tilt:1.5deg">
+            <h3>Titre de séjour</h3>
+            <span class="big">2 étapes</span>
+            <p>Pour les étudiants hors UE : dossier en ligne, puis préfecture, avant la date limite.</p>
+            <p class="defeat">Sinon : OQTF</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Six personnages, trois profils de mobilité</h3>
+        <p class="soft">Dans chaque profil, deux situations très différentes : le profil ne suffit pas, la nationalité, l'argent de la famille, le logement et la langue changent tout. Clique sur un visage pour le découvrir.</p>
+        <div class="profiles" id="profiles"></div>
+      </div>
+    </section>
+
+    <!-- A week and a semester -->
+    <section id="semaine" data-season="01_september_back_to_school">
+      <h2 class="section-title paper-wide">Une semaine, un semestre</h2>
+      <div class="panel">
+        <p>Du lundi au vendredi, le joueur fait <span class="tip">un choix le matin et un choix le soir</span>. Deux <span class="tip">imprévus</span> tombent chaque semaine, à des moments au hasard. Le <span class="tip">vendredi après-midi</span>, un contrôle donne une note sur 20. Le <span class="tip">week-end</span>, une activité dans la chambre, et la boutique. Clique sur un jour.</p>
+        <div class="week-frieze paper-tag" id="week-frieze"></div>
+        <div id="day-detail" class="day-detail"></div>
+      </div>
+      <div class="panel">
+        <h3>Les 16 semaines d'un semestre</h3>
+        <p class="soft">Ce qui tombe chaque semaine dépend du personnage. Choisis-en un :</p>
+        <div class="tabs" id="semester-tabs"></div>
+        <div class="semester" id="semester"></div>
+        <div class="legend">
+          <span><span class="mark pay">€</span> paiement des 4 semaines</span>
+          <span><span class="mark merit">12/20</span> contrôle de la bourse au mérite</span>
+          <span><span class="mark permit">titre</span> date limite du titre de séjour</span>
+          <span><span class="mark final">≥10</span> moyenne exigée à la fin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Characters, like the character select and the briefing -->
+    <section id="personnages" data-season="04_october_halloween_night">
+      <h2 class="section-title paper-wide">Choisis ton personnage</h2>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="character-layout">
+        <div class="preview paper" id="preview"></div>
+        <div>
+          <div class="panel" id="character-scores"></div>
+          <div class="panel" id="character-situation"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Ses cartes, le lundi de la semaine 1</h3>
+        <p class="soft">Les cartes grisées sont impossibles pour ce personnage, avec la raison. Le badge <span class="tip">« sa version »</span> marque une version du choix propre à sa situation. Clique sur une carte pour voir ses effets.</p>
+        <div class="moment-label paper-tag">Matin</div>
+        <div class="board" id="morning-board"></div>
+        <div class="moment-label paper-tag">Soir</div>
+        <div class="board" id="evening-board"></div>
+      </div>
+    </section>
+
+    <!-- Trial week -->
+    <section id="essai" data-season="04_october_halloween_night">
+      <h2 class="section-title paper-wide">Essaie une semaine</h2>
+      <div class="panel">
+        <p>Joue avec <span class="tip" id="trial-name">le personnage choisi</span> en suivant les vraies règles du jeu : effets des choix, absences, limite de travail, imprévus, contrôle du vendredi, week-end, paiements… <span class="soft">Démo simplifiée : pas de boutique, donc pas d'objets pour les imprévus.</span></p>
+        <div class="tabs" id="trial-tabs"></div>
+      </div>
+      <div class="panel" id="trial"></div>
+    </section>
+
+    <!-- Compare -->
+    <section id="comparer" data-season="06_december_first_snow">
+      <h2 class="section-title paper-wide">Même situation, six vécus</h2>
+      <div class="panel">
+        <p>Choisis une situation et regarde ce qu'elle donne pour chacun.</p>
+        <div class="tabs" id="compare-tabs"></div>
+        <div class="compare-cards" id="compare-cards"></div>
+      </div>
+      <div class="panel stat-compare">
+        <h3>Les stats de départ</h3>
+        <div class="tabs" id="stat-tabs"></div>
+        <div id="stat-bars"></div>
+      </div>
+      <div class="panel">
+        <h3>Qui peut faire quoi ?</h3>
+        <div class="legend" style="margin:0 0 24px">
+          <span><span class="gain">✅</span> disponible, comme pour tout le monde</span>
+          <span><span class="tip">🔁</span> disponible, en version adaptée à sa situation (effets, nom ou explication)</span>
+          <span><span class="loss">⛔</span> impossible, avec la raison</span>
+          <span><span class="tip">3/sem.</span> 3 travaux au plus par semaine (hors UE)</span>
+          <span><span class="tip">1 soir / 2 soirs</span> soirs nécessaires pour le dossier en ligne</span>
+        </div>
+        <div class="table-wrap"><table class="data" id="choice-matrix"></table></div>
+      </div>
+    </section>
+
+    <!-- Friday test and mood -->
+    <section id="controle" data-season="06_december_first_snow">
+      <h2 class="section-title paper-wide">Le contrôle et le moral</h2>
+      <div class="grid grid-2">
+        <div class="panel">
+          <h3>La chance au contrôle du vendredi</h3>
+          <p class="soft">La note ne dépend que des stats de scolarité. Bouge les curseurs, puis passe le contrôle.</p>
+          <div id="test-sliders"></div>
+          <div class="formula" id="test-formula"></div>
+          <div class="chance-scale" id="chance-scale"></div>
+        </div>
+        <div>
+          <div class="copy paper" id="test-copy"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Le moral</h3>
+        <p class="soft">Moral = moyenne de la vie sociale et des loisirs, multipliée par le sommeil. Sous 20, c'est la dépression : la partie s'arrête tout de suite.</p>
+        <div class="grid grid-2">
+          <div id="mood-sliders"></div>
+          <div>
+            <div class="score" id="mood-result"></div>
+            <p class="soft" id="mood-text"></p>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Ce que le temps efface</h3>
+        <div class="grid grid-3">
+          <div class="column"><h3>Science, Littérature</h3><p>Chaque semaine, elles perdent <span class="tip">25 %</span> de ce qu'elles ont au-dessus de 30. Avec un cours chaque matin, la science tend vers 45 ; avec en plus une révision chaque soir, vers 60.</p></div>
+          <div class="column"><h3>Méthodologie, Assiduité</h3><p>Elles reviennent de <span class="tip">25 %</span> vers ×1,00 chaque semaine : les bonnes habitudes s'entretiennent. Une absence le matin coûte 0,04 d'assiduité.</p></div>
+          <div class="column"><h3>Vie sociale, Loisirs</h3><p>Elles perdent <span class="tip">0,5 point</span> par semaine. Le sommeil, lui, ne bouge qu'avec les choix.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Imprévus -->
+    <section id="imprevus" data-season="13_june_fireflies_night">
+      <h2 class="section-title paper-wide">Les imprévus</h2>
+      <div class="panel">
+        <p><span class="tip">Deux imprévus par semaine</span>, avant le choix du moment. Ils sont communs à tous : des tracas du quotidien. Chacun a deux réponses : <span class="tip">payer ou utiliser un objet</span> de la boutique, ou <span class="tip">perdre des stats</span>. Avec 32 imprévus, on voit chacun une fois par semestre.</p>
+        <div class="deck">
+          <button class="button" id="draw-event"><span>Tirer un imprévu</span></button>
+          <div id="event-card"></div>
+        </div>
+        <div class="tabs" id="event-tabs" style="margin-top:22px"></div>
+        <div class="event-list" id="event-list"></div>
+      </div>
+    </section>
+
+    <!-- Week-end and shop -->
+    <section id="weekend" data-season="13_june_fireflies_night">
+      <h2 class="section-title paper-wide">Le week-end</h2>
+      <div class="grid grid-2">
+        <figure><img class="screenshot" src="assets/shots/weekend_card.jpg" alt="La chambre le week-end"><figcaption>La chambre : au survol, chaque objet dit ce qu'il fait.</figcaption></figure>
+        <div class="panel" style="margin:0">
+          <p>Le week-end, on clique sur un objet de la chambre. Une activité <span class="tip">termine le week-end</span> ; l'ordinateur (boutique) et le tableau (résultats) non.</p>
+          <div class="activities" id="activities"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>La boutique</h3>
+        <p class="soft">6 objets au hasard chaque semaine, parmi 28. Un objet donne son bonus tant qu'on le garde ; on le revend 65 % de son prix. Les objets marqués servent dans un imprévu.</p>
+        <div class="tabs" id="shop-tabs"></div>
+        <div class="shop-grid" id="shop"></div>
+      </div>
+    </section>
+
+    <!-- Residence permit -->
+    <section id="sejour" data-season="13_june_fireflies_night">
+      <h2 class="section-title paper-wide">Le titre de séjour</h2>
+      <div class="panel">
+        <p>Les étudiants <span class="tip">hors UE</span> doivent renouveler leur titre de séjour avant une date limite. <span class="test-color">1.</span> Un soir : préparer le dossier en ligne sur l'ANEF (deux soirs pour Diego, qui apprend le français). <span class="tip">2.</span> Un matin, au moins une semaine après : la préfecture, 75 € de timbre fiscal, et c'est une absence. Trop tard : <span class="loss">OQTF</span>, obligation de quitter le territoire français.</p>
+        <div id="permit-timeline"></div>
+        <div class="legend">
+          <span><span class="mark" style="background:var(--test)">dossier</span> dernière semaine pour finir le dossier</span>
+          <span><span class="mark permit">préf.</span> dernière semaine pour la préfecture : le titre expire à la fin</span>
+        </div>
+        <p class="soft" style="margin-top:14px">Elena est italienne : citoyenne de l'UE, elle n'a pas de titre de séjour à renouveler. Antoine et Inès sont français.</p>
+      </div>
+    </section>
+
+    <!-- Ends -->
+    <section id="fins" data-season="bus_stop">
+      <h2 class="section-title paper-wide">Les fins de partie</h2>
+      <p style="text-align:center;color:#fff;text-shadow:0 2px 0 #000">Une victoire, quatre défaites. Clique sur une carte pour lire le conseil du jeu.</p>
+      <div class="ends" id="ends"></div>
+    </section>
+
+    <section id="docs" data-season="bus_stop">
+      <div class="panel" style="text-align:center">
+        <h3>Pour tout savoir</h3>
+        <p>La documentation complète détaille chaque règle, chaque choix, chaque imprévu et chaque objet, avec une annexe technique pour modifier le jeu.</p>
+        <div class="doc-links">
+          <a class="button" href="../documentation.pdf"><span>Documentation (PDF)</span></a>
+          <a class="button" href="../documentation.md"><span>Documentation (Markdown)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>CramptoGame · BUT Informatique, 2ᵉ année · Projet réalisé avec Godot 4 · Les images et la police viennent du jeu.</footer>
+
+  <!-- Window of the details of a choice -->
+  <div class="modal" id="modal"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

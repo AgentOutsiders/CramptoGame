@@ -15,12 +15,11 @@ const LOSS_COLOR: Color = Color(1, 0.45, 0.45)
 const CARD_GAP: float = 24.0
 const CARD_TOP_LIMIT: float = 180.0
 const CARD_BOTTOM_MARGIN: float = 20.0
-# Multipliers go from 0.5 to 2, like in the scores panel
-const MIN_MULTIPLIER: float = 0.5
-const MAX_MULTIPLIER: float = 2.0
 
 @onready var week_label: Label = %WeekLabel
 @onready var money_tag: MoneyTag = %MoneyTag
+# Deadline of the residence permit, under the money tag, only for the characters who must renew it
+@onready var situation_tag: SituationTag = %SituationTag
 @onready var week_frieze: WeekFrieze = %WeekFrieze
 
 @onready var bed_hotspot: RoomHotspot = %BedHotspot
@@ -46,16 +45,19 @@ var rest_modifiers: Array[StatModifier] = []
 func _ready() -> void:
 	# We create the effects of each activity
 	# Each activity also costs a little, so the player has to balance them
-	study_modifiers = [make_modifier(StatType.Type.SCIENTIFIC, 3), make_modifier(StatType.Type.LITERATURE, 2), make_modifier(StatType.Type.METHODOLOGY, 0, 0.03), make_modifier(StatType.Type.LEISURE, -2)]
+	# Studying at the week-end gives less than a revision during the week: no methodology
+	study_modifiers = [make_modifier(StatType.Type.SCIENTIFIC, 1), make_modifier(StatType.Type.LITERATURE, 1), make_modifier(StatType.Type.LEISURE, -2)]
 	socialize_modifiers = [make_modifier(StatType.Type.SOCIAL_LIFE, 5), make_modifier(StatType.Type.LEISURE, 2), make_modifier(StatType.Type.SLEEP, 0, -0.03)]
 	rest_modifiers = [make_modifier(StatType.Type.SLEEP, 0, 0.05), make_modifier(StatType.Type.LEISURE, 1)]
 
 	# We show the week and the money of the player
-	week_label.text = "Semaine " + str(GameManager.current_week) + "\nWeek-end"
+	week_label.text = GameManager.get_week_text() + "\nWeek-end"
 	# The money is green, orange or red depending on how much the player has
 	money_tag.show_money(GameManager.money)
-	# Saturday and Sunday are highlighted in the frieze
-	week_frieze.show_week([5, 6])
+	situation_tag.show_situation()
+	situation_tag.place_under(money_tag)
+	# Saturday and Sunday are highlighted in the frieze, the five school days are finished
+	week_frieze.show_week([5, 6], GameManager.SCHOOL_DAYS_PER_WEEK)
 
 	# When the mouse goes on an object, its card shows what it does
 	# bind gives the object and the text of its card to the function when it is called
@@ -92,7 +94,7 @@ func make_modifier(stat_type: StatType.Type, flat_bonus: int = 0, multiplier_bon
 	return modifier
 
 
-# Card of an activity: what each stat wins or loses, then the two scores before and after
+# Card of an activity: what each stat wins or loses, then the mood and the chance at the next test, before and after
 func _show_activity_card(hotspot: RoomHotspot, title: String, modifiers: Array[StatModifier]) -> void:
 	_clear_card()
 	card_box.add_child(_make_label(title, 28, TEXT_COLOR))
@@ -110,11 +112,21 @@ func _show_activity_card(hotspot: RoomHotspot, title: String, modifiers: Array[S
 
 	card_box.add_child(_make_line())
 
-	# The two scores, computed with the stats after the activity
+	# The mood, computed with the stats after the activity
 	var before: Dictionary = GameManager.stats
-	var after: Dictionary = _apply_modifiers(before, modifiers)
-	_add_score_row("Scolarité", GameManager.compute_academic_score(before), GameManager.compute_academic_score(after), GameManager.current_school_threshold)
+	var after: Dictionary = GameManager.get_stats_after(modifiers)
 	_add_score_row("Moral", GameManager.compute_well_being_score(before), GameManager.compute_well_being_score(after), GameManager.DEPRESSION_THRESHOLD)
+	# The chance to get 10/20 at the test of next week
+	if GameManager.current_week < GameManager.SEMESTER_DURATION_WEEKS:
+		var chance_before: float = FridayTest.get_current_chance()
+		var chance_after: float = FridayTest.get_chance_after(modifiers)
+		var chance_text: String = FridayTest.format_chance(chance_before) + " → " + FridayTest.format_chance(chance_after)
+		var color: Color = TEXT_COLOR
+		if chance_after > chance_before:
+			color = GAIN_COLOR
+		elif chance_after < chance_before:
+			color = LOSS_COLOR
+		card_box.add_child(_make_row("Prochain contrôle", chance_text, color))
 
 	# The player must know that this choice ends the week-end
 	card_box.add_child(_make_label("Termine le week-end", 18, SOFT_TEXT_COLOR))
@@ -131,18 +143,6 @@ func _show_info_card(hotspot: RoomHotspot, title: String, text: String) -> void:
 	card_box.add_child(label)
 	card_box.add_child(_make_label("Ne termine pas le week-end", 18, SOFT_TEXT_COLOR))
 	_place_card(hotspot)
-
-
-# Stats after the activity, with the same limits as in the game
-func _apply_modifiers(values: Dictionary, modifiers: Array[StatModifier]) -> Dictionary:
-	var result: Dictionary = values.duplicate()
-	for modifier in modifiers:
-		var type: StatType.Type = modifier.get_stat_type()
-		if StatType.is_multiplier(type):
-			result[type] = clampf(result[type] + modifier.get_multiplier_bonus(), MIN_MULTIPLIER, MAX_MULTIPLIER)
-		else:
-			result[type] = clampf(result[type] + modifier.get_flat_bonus(), 0.0, 100.0)
-	return result
 
 
 # Line "Scolarité   50 → 53", the new value is red when it is under the minimum

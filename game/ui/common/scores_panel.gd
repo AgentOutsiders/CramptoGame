@@ -1,5 +1,6 @@
 # Panel that shows the two scores that decide the game: school results and mood
-# Under each score, it shows the stats used to compute it
+# The school results are the average of the Friday tests, out of 20: the stats under it give the chances at each test
+# The mood is computed from the stats under it
 # It can also show what a choice would change, so the player sees why the game could be lost
 extends VBoxContainer
 class_name ScoresPanel
@@ -44,8 +45,9 @@ const CLOSE_COLOR: Color = Color(1, 0.65, 0.2)
 const DANGER_COLOR: Color = Color(1, 0.35, 0.35)
 # Time taken by the bars to move to a new value when animate_bars is true
 const BAR_ANIMATION_TIME: float = 0.25
-# Under this distance from the limit, a score is shown in orange
+# Under this distance from the limit, a score is shown in orange: 10 points of mood, 2 points of average
 const CLOSE_MARGIN: float = 10.0
+const SCHOOL_CLOSE_MARGIN: float = 2.0
 # Color of the part of a bar that will be lost in a preview
 const LOSS_COLOR: Color = Color(0.9, 0.2, 0.2)
 const BLINK_DURATION: float = 0.5
@@ -158,20 +160,15 @@ func show_preview(modifiers: Array[StatModifier], count: int) -> void:
 	for type in STAT_TYPES:
 		_preview_row(type, _values[type], new_values[type])
 
-	# Then the two scores, computed with the new stats
-	var school_after: float = GameManager.compute_academic_score(new_values)
+	# Then the mood, computed with the new stats
+	# The average does not change with a choice: only the Friday tests change it
 	var mood_after: float = GameManager.compute_well_being_score(new_values)
-	_preview_row(SCHOOL, GameManager.compute_academic_score(_values), school_after)
 	_preview_row(MOOD, GameManager.compute_well_being_score(_values), mood_after)
-	_color_score(SCHOOL, school_after, GameManager.current_school_threshold)
-	_color_score(MOOD, mood_after, GameManager.DEPRESSION_THRESHOLD)
+	_color_score(MOOD, mood_after, GameManager.DEPRESSION_THRESHOLD, CLOSE_MARGIN)
 
 	# We explain in words when the choice makes the player lose
 	if mood_after < GameManager.DEPRESSION_THRESHOLD:
 		_warning_label.text = "Attention : ton moral passerait sous %d, c'est la dépression et la partie s'arrête !" % GameManager.DEPRESSION_THRESHOLD
-		_warning_label.visible = true
-	elif school_after < GameManager.current_school_threshold and school_after < GameManager.compute_academic_score(_values):
-		_warning_label.text = "Attention : ta scolarité passerait sous le minimum de %d pour passer l'année." % GameManager.current_school_threshold
 		_warning_label.visible = true
 
 
@@ -284,6 +281,10 @@ func _add_section(grid: GridContainer, key: String, title: String, types: Array)
 	# The score row: bigger text and a thicker bar with a mark at the minimum
 	grid.add_child(_make_label(title, score_font_size, _title_color()))
 	var score_bar: ProgressBar = _make_bar(score_bar_height, _safe_color())
+	# The average goes from 0 to 20, the mood from 0 to 100
+	if key == SCHOOL:
+		score_bar.max_value = FridayTest.MAX_GRADE
+		score_bar.step = 0.1
 	grid.add_child(score_bar)
 	_add_limit_mark(score_bar, key)
 	var score_label: Label = _make_label("", score_font_size, _safe_color())
@@ -341,10 +342,11 @@ func _add_limit_mark(bar: ProgressBar, key: String) -> void:
 	_marks[key] = mark
 
 
-# Moves the mark of a score to its limit, the bar goes from 0 to 100
+# Moves the mark of a score to its limit: 10 on a bar from 0 to 20, 20 on a bar from 0 to 100
 func _place_limit_mark(key: String, limit: float) -> void:
-	_marks[key].anchor_left = limit / 100.0
-	_marks[key].anchor_right = limit / 100.0
+	var ratio: float = limit / _bars[key].max_value
+	_marks[key].anchor_left = ratio
+	_marks[key].anchor_right = ratio
 
 
 # Writes the real value of each row in its bar and label
@@ -362,22 +364,32 @@ func _update_rows() -> void:
 		_labels[type].modulate.a = 1.0
 		# The stat is not changed by a choice, so its bar and its value are blue
 		_color_stat(type, STAT_COLOR)
-	var school: float = GameManager.compute_academic_score(_values)
 	var mood: float = GameManager.compute_well_being_score(_values)
-	_set_bar(_bars[SCHOOL], school)
 	_set_bar(_bars[MOOD], mood)
-	# The minimum is written in grey after the value
-	_headers[SCHOOL].text = " / %d" % GameManager.current_school_threshold
+	# The minimum of the mood is written in grey after the value: "80 / 20"
 	_headers[MOOD].text = " / %d" % GameManager.DEPRESSION_THRESHOLD
-	_labels[SCHOOL].text = "%d" % school
 	_labels[MOOD].text = "%d" % mood
-	_labels[SCHOOL].modulate.a = 1.0
 	_labels[MOOD].modulate.a = 1.0
-	_color_score(SCHOOL, school, GameManager.current_school_threshold)
-	_color_score(MOOD, mood, GameManager.DEPRESSION_THRESHOLD)
-	# The minimum to pass grows each year in the infinite mode, so the mark is placed each time
-	_place_limit_mark(SCHOOL, GameManager.current_school_threshold)
+	_color_score(MOOD, mood, GameManager.DEPRESSION_THRESHOLD, CLOSE_MARGIN)
+	_update_school_row()
 	_place_limit_mark(MOOD, GameManager.DEPRESSION_THRESHOLD)
+
+
+# Writes the average of the Friday tests: "12,5/20", or "-/20" before the first test
+# The white mark is at 10, the minimum to validate the semester
+func _update_school_row() -> void:
+	_headers[SCHOOL].text = "/%d" % FridayTest.MAX_GRADE
+	_labels[SCHOOL].modulate.a = 1.0
+	_place_limit_mark(SCHOOL, GameManager.SEMESTER_PASS_AVERAGE)
+	if not GameManager.has_test_grades():
+		_set_bar(_bars[SCHOOL], 0.0)
+		_labels[SCHOOL].text = "-"
+		_labels[SCHOOL].add_theme_color_override("font_color", _title_color())
+		return
+	var average: float = GameManager.get_semester_average()
+	_set_bar(_bars[SCHOOL], average)
+	_labels[SCHOOL].text = GameManager.format_average(average)
+	_color_score(SCHOOL, average, GameManager.SEMESTER_PASS_AVERAGE, SCHOOL_CLOSE_MARGIN)
 
 
 # Puts a value in a bar, with a smooth move when animate_bars is true
@@ -436,11 +448,11 @@ func _color_stat(type: StatType.Type, color: Color) -> void:
 
 
 # Puts a score in green, orange or red depending on how far it is from its limit
-func _color_score(key: String, score: float, limit: float) -> void:
+func _color_score(key: String, score: float, limit: float, close_margin: float) -> void:
 	var color: Color = _safe_color()
 	if score < limit:
 		color = _danger_color()
-	elif score < limit + CLOSE_MARGIN:
+	elif score < limit + close_margin:
 		color = _close_color()
 	_labels[key].add_theme_color_override("font_color", color)
 	var fill: StyleBoxFlat = _bars[key].get_theme_stylebox("fill") as StyleBoxFlat

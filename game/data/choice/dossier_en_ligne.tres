@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="Choice" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1_pba2m"]
+[ext_resource type="Script" path="res://models/choice_variant.gd" id="2_t1jh7"]
+[ext_resource type="Script" path="res://models/choice.gd" id="3_v4yq4"]
+
+[sub_resource type="Resource" id="Resource_vh68q"]
+script = ExtResource("1_pba2m")
+_stat_type = 6
+_flat_bonus = -1
+
+[sub_resource type="Resource" id="Resource_5ilkg"]
+script = ExtResource("1_pba2m")
+_stat_type = 6
+_flat_bonus = -2
+
+[sub_resource type="Resource" id="Resource_n7ljf"]
+script = ExtResource("1_pba2m")
+_stat_type = 4
+_multiplier_bonus = -0.01
+
+[sub_resource type="Resource" id="Resource_yhqjd"]
+script = ExtResource("2_t1jh7")
+_condition = 10
+_explanation = "C'est la première étape pour renouveler ton titre de séjour. En français, les formulaires te prennent deux soirées au lieu d'une."
+_has_own_effects = true
+_stats_modifiers = Array[ExtResource("1_pba2m")]([SubResource("Resource_5ilkg"), SubResource("Resource_n7ljf")])
+
+[resource]
+script = ExtResource("3_v4yq4")
+_name = "Préparer ton dossier en ligne"
+_description = "Formulaires et justificatifs sur le site de l'ANEF : certificat de scolarité, ressources, logement."
+_stats_modifiers = Array[ExtResource("1_pba2m")]([SubResource("Resource_vh68q")])
+_category = 4
+_moments = 2
+_order = 16
+_conditions = Array[int]([1])
+_explanation = "C'est la première étape pour renouveler ton titre de séjour. Le rendez-vous à la préfecture vient au moins une semaine après."
+_permit_step = 1
+_variants = Array[ExtResource("2_t1jh7")]([SubResource("Resource_yhqjd")])

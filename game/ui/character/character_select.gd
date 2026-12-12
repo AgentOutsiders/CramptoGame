@@ -65,8 +65,8 @@ func _ready() -> void:
 	load_characters()
 	build_thumbnails()
 
-	# The game is not started yet, so the minimum to pass is the one of the first year
-	GameManager.current_school_threshold = GameManager.SCHOOL_PASS_THRESHOLD
+	# The game is not started yet: the grades of an old game are removed, so the average shows "-"
+	GameManager.test_grades.clear()
 
 	# When a button is pressed, we call its function written below
 	back_button.pressed.connect(_on_back_pressed)

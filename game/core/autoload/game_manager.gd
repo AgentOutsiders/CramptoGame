@@ -1,37 +1,82 @@
 # Autoload that keeps the player choices between the scenes
 extends Node
 
-# The two game modes: STORY has an end, INFINITE never ends
-enum GameMode { STORY, INFINITE }
+# The two game modes: SEMESTER is one semester, YEAR chains the two semesters of a school year
+enum GameMode { SEMESTER, YEAR }
+
+# The two moments of a school day where the player makes a choice
+enum DaySlot { MORNING, EVENING }
 
 # Mode chosen in the mode select screen
-var selected_mode: GameMode = GameMode.STORY
+var selected_mode: GameMode = GameMode.SEMESTER
 
 # Character chosen in the character select screen
 var selected_character: CharacterData = null
 
-const WEEKS_PER_YEAR: int = 52
+# One semester lasts 16 weeks: from September to Christmas, or from January to May
+const SEMESTER_DURATION_WEEKS: int = 16
+# Number of semesters in the year mode
+const SEMESTERS_PER_YEAR: int = 2
+# School days of a week, from Monday (0) to Friday (4), each one has a morning and an evening
+const SCHOOL_DAYS_PER_WEEK: int = 5
+const SLOTS_PER_DAY: int = 2
+# Number of "Imprévus" in a week, each one on a random moment of the week
+const IMPREVUS_PER_WEEK: int = 2
+# Full names of the days, used in the titles of the day screen
+const DAY_NAMES: Array[String] = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
+# Students from outside the European Union can only work a limited number of hours:
+# in the game, it is a number of work moments in a week
+# TODO à vérifier : 964 heures par an (60 % de la durée légale), soit environ 20 h par semaine pour un titre de séjour étudiant
+const MAX_WORK_SLOTS_PER_WEEK: int = 3
+
+# The rent, the grants and the money of the parents come every 4 weeks, their amounts are in the character data
 const RENT_FREQUENCY_WEEKS: int = 4
-const RENT_AMOUNT: int = 500
+# CROUS grant: from this number of classes skipped in a semester, the grant is suspended until the end of the semester
+# TODO à vérifier : le boursier CROUS doit être assidu aux cours et aux examens, sinon le versement peut être suspendu
+# et le CROUS peut demander le remboursement. Le nombre de 4 absences est un choix de jeu
+const CROUS_MAX_ABSENCES: int = 4
+# Merit grant: at the end of this week, the average of the Friday tests must be at least MERIT_MIN_AVERAGE,
+# otherwise the grant is cut by half until the end of the semester
+# TODO à vérifier : les bourses d'excellence (gouvernement du pays d'origine, bourses des universités) demandent
+# souvent une moyenne minimale. Le seuil de 12 et la baisse de moitié sont des choix de jeu
+const MERIT_REVIEW_WEEK: int = 8
+const MERIT_MIN_AVERAGE: float = 12.0
+const MERIT_REDUCED_RATE: float = 0.5
+# Number of evenings needed to finish the online file of the residence permit
+# The characters who are still learning French need one more evening for the forms
+const PERMIT_FILE_EVENINGS: int = 1
+const PERMIT_FILE_EVENINGS_LEARNING_FRENCH: int = 2
 const DEPRESSION_THRESHOLD: float = 20.0
-const SCHOOL_PASS_THRESHOLD: float = 50.0
-const INFINITE_SCHOOL_THRESHOLD_INCREASE_FACTOR: float = 1.15
-const STARTING_MONEY: int = 1500
+# A semester is validated when the average of its Friday tests is at least 10/20
+# TODO à vérifier : à l'université, un semestre se valide avec 10/20 de moyenne (avec compensation entre les matières)
+const SEMESTER_PASS_AVERAGE: float = 10.0
+# The test is on Friday (day 4), after the choice of the morning
+const TEST_DAY: int = 4
+# Money at the start when no character is chosen (a scene started alone for a test)
+const STARTING_MONEY: int = 500
 const SHOP_ITEMS_PER_WEEK: int = 6
-# Each week, the gauges lose a bit: the player forgets lessons and sees friends less
+# Each week, the social life and the leisure lose a bit: the player sees friends less
 const WEEKLY_STAT_DECAY: float = 0.5
-const DECAYING_STATS: Array = [StatType.Type.SCIENTIFIC, StatType.Type.LITERATURE, StatType.Type.SOCIAL_LIFE, StatType.Type.LEISURE]
+const DECAYING_STATS: Array = [StatType.Type.SOCIAL_LIFE, StatType.Type.LEISURE]
+# Each week, the player forgets a part of what they learned: science and literature lose
+# this part of what they have above the base level. Without work, they go down to the base level
+const KNOWLEDGE_STATS: Array = [StatType.Type.SCIENTIFIC, StatType.Type.LITERATURE]
+const KNOWLEDGE_BASE: float = 30.0
+const KNOWLEDGE_FORGET_RATE: float = 0.25
+# Each week, the methodology and the attendance go back a bit to normal (x1): good habits must be kept
+const HABIT_STATS: Array = [StatType.Type.METHODOLOGY, StatType.Type.ATTENDANCE]
+const HABIT_NORMAL: float = 1.0
+const HABIT_RETURN_RATE: float = 0.25
+# A morning choice that is not a class is an absence: the attendance goes down
+const ABSENCE_ATTENDANCE_LOSS: float = -0.04
 
-# Alternate names kept explicit for balancing and testability.
-const YEAR_DURATION_WEEKS: int = WEEKS_PER_YEAR
-const RENT_FREQUENCY: int = RENT_FREQUENCY_WEEKS
-const SCHOOL_THRESHOLD: float = SCHOOL_PASS_THRESHOLD
-const INFINITE_THRESHOLD_INCREASE_FACTOR: float = INFINITE_SCHOOL_THRESHOLD_INCREASE_FACTOR
-
-const EVENT_SCENE_PATH: String = "res://ui/event/event.tscn"
-# Events that can happen to everyone, and events written for one character and their mobility
+# Screen of the school days: it shows the choices of the morning and the evening, and the "Imprévus"
+const DAY_SCENE_PATH: String = "res://ui/event/event.tscn"
+# Choices of the mornings and the evenings
+const CHOICE_FOLDER: String = "res://data/choice/"
+# "Imprévus": everyday problems that can happen to everyone
 const EVENT_FOLDER: String = "res://data/event/"
-const CHARACTER_EVENT_FOLDER: String = "res://data/event/character/"
+const TEST_SCENE_PATH: String = "res://ui/test/friday_test.tscn"
 const WEEKEND_SCENE_PATH: String = "res://ui/weekend/weekend.tscn"
 const END_SCENE_PATH: String = "res://ui/end/end_game.tscn"
 const MAIN_MENU_PATH: String = "res://ui/main/main_menu.tscn"
@@ -39,27 +84,60 @@ const MAIN_MENU_PATH: String = "res://ui/main/main_menu.tscn"
 const DEFEAT_RENT: String = "loyer"
 const DEFEAT_DEPRESSION: String = "depression"
 const DEFEAT_SCHOOL: String = "echec_scolaire"
+const DEFEAT_OQTF: String = "oqtf"
 
+# Residence permit: the online file must be sent at least this number of weeks before the appointment at the prefecture
+# TODO à vérifier : le délai pour obtenir un rendez-vous en préfecture après le dépôt en ligne (ANEF) varie selon les préfectures
+const PERMIT_APPOINTMENT_DELAY_WEEKS: int = 1
+# The price of the appointment (75 €) is the _money_impact of data/choice/aller_a_la_prefecture.tres
+# TODO à vérifier : taxe de 75 € (50 € de taxe + 25 € de droit de timbre) pour le renouvellement d'un titre de séjour étudiant
+
+# Week of the current semester, from 1 to SEMESTER_DURATION_WEEKS
 var current_week: int = 1
-var current_year: int = 1
+# Semester of the school year, 1 or 2
+var current_semester: int = 1
+# Day of the week, from 0 for Monday to 4 for Friday
+var current_day: int = 0
+var current_slot: DaySlot = DaySlot.MORNING
+# True once a week has been started, false when the day screen is launched alone for a test
+var is_week_started: bool = false
+# Moments of the week with an "Imprévu", each one is day * SLOTS_PER_DAY + slot
+# An "Imprévu" is removed from the list once the player has answered it
+var imprevu_slots: Array[int] = []
+# What the player did this week: number of choices of each category (ChoiceCategory.Type)
+var week_category_counts: Dictionary = {}
+# Classes followed and skipped this week, and skipped since the start of the semester
+# Every morning choice that is not "Cours" is a skipped class
+var classes_attended_this_week: int = 0
+var classes_skipped_this_week: int = 0
+var classes_skipped_this_semester: int = 0
+# Moments of work this week, limited for the students from outside the European Union
+var work_slots_this_week: int = 0
+# True once the test of this week is done
+var is_test_done_this_week: bool = false
+# Grades of the Friday tests of the current semester, and the averages of the finished semesters
+var test_grades: Array[int] = []
+var semester_averages: Array[float] = []
 var money: int = STARTING_MONEY
 var inventory: Dictionary = {}
-var events_remaining_this_week: int = 0
-# Days of the week with an event, from 0 for Monday to 4 for Friday
-var event_days: Array[int] = []
 var current_shop_items: Array[Item] = []
 var stats: Dictionary = {}
-var current_school_threshold: float = SCHOOL_PASS_THRESHOLD
 var is_game_over: bool = false
 var has_won: bool = false
 var end_reason: String = ""
 # True when the week-end screen must play its intro, false when we come back from the shop
 var show_weekend_intro: bool = false
-# Paths of the character events already seen this year, so each one comes only once a year
-var seen_character_events: Array[String] = []
-# Weeks of the year with a character event: the year is cut in equal parts,
-# one part for each character event, and each one gets a random week of its part
-var character_event_weeks: Array[int] = []
+# Paths of the "Imprévus" already seen, so the same one does not come back before the others
+var seen_imprevus: Array[String] = []
+# Residence permit: week where the online file was sent (0 when it is not sent yet), and true once it is renewed
+# Number of evenings already spent on the online file, it is sent when they reach get_permit_file_evenings()
+var permit_file_evenings: int = 0
+var permit_file_week: int = 0
+var is_permit_renewed: bool = false
+# Grants: the CROUS grant is suspended after too many classes skipped, the merit grant is cut when the average is too low
+# Both come back at the start of the next semester
+var is_scholarship_suspended: bool = false
+var is_scholarship_reduced: bool = false
 
 signal stats_updated()
 signal money_updated(current_money: int)
@@ -70,17 +148,22 @@ func start_new_run(character: CharacterData, mode: int = -1) -> void:
 	if mode >= 0:
 		selected_mode = mode as GameMode
 	current_week = 1
-	current_year = 1
-	money = STARTING_MONEY
+	current_semester = 1
+	classes_skipped_this_semester = 0
+	test_grades.clear()
+	semester_averages.clear()
+	money = character.starting_money if character != null else STARTING_MONEY
 	inventory.clear()
-	events_remaining_this_week = 0
 	current_shop_items.clear()
-	current_school_threshold = SCHOOL_PASS_THRESHOLD
 	is_game_over = false
 	has_won = false
 	end_reason = ""
-	seen_character_events.clear()
-	plan_character_events()
+	permit_file_evenings = 0
+	permit_file_week = 0
+	is_permit_renewed = false
+	seen_imprevus.clear()
+	is_scholarship_suspended = false
+	is_scholarship_reduced = false
 
 	stats.clear()
 	if character != null:
@@ -90,10 +173,10 @@ func start_new_run(character: CharacterData, mode: int = -1) -> void:
 		return
 
 	renew_shop_items()
-	start_week_events()
+	start_week()
 	stats_updated.emit()
 	money_updated.emit(money)
-	get_tree().change_scene_to_file(EVENT_SCENE_PATH)
+	get_tree().change_scene_to_file(DAY_SCENE_PATH)
 
 
 func apply_stat_modifier(modifier: StatModifier) -> void:
@@ -121,13 +204,126 @@ func apply_money_change(amount: int) -> void:
 	money_updated.emit(money)
 
 
-func advance_after_event() -> void:
-	events_remaining_this_week -= 1
-	if events_remaining_this_week > 0:
-		get_tree().change_scene_to_file(EVENT_SCENE_PATH)
-	else:
-		show_weekend_intro = true
-		get_tree().change_scene_to_file(WEEKEND_SCENE_PATH)
+# Starts a week on Monday morning and chooses the moments of the week with an "Imprévu"
+func start_week() -> void:
+	is_week_started = true
+	current_day = 0
+	current_slot = DaySlot.MORNING
+	week_category_counts.clear()
+	classes_attended_this_week = 0
+	classes_skipped_this_week = 0
+	work_slots_this_week = 0
+	is_test_done_this_week = false
+
+	imprevu_slots.clear()
+	var slots: Array[int] = []
+	for index in range(SCHOOL_DAYS_PER_WEEK * SLOTS_PER_DAY):
+		slots.append(index)
+	slots.shuffle()
+	for index in range(IMPREVUS_PER_WEEK):
+		imprevu_slots.append(slots[index])
+
+
+# Number of the current moment of the week, from 0 (Monday morning) to 9 (Friday evening)
+func get_slot_index() -> int:
+	return current_day * SLOTS_PER_DAY + current_slot
+
+
+# True when an "Imprévu" happens now, before the choices of this moment
+func has_imprevu_now() -> bool:
+	return imprevu_slots.has(get_slot_index())
+
+
+# Called when the player has answered the "Imprévu" of this moment
+func complete_imprevu() -> void:
+	imprevu_slots.erase(get_slot_index())
+
+
+# Choices of the current moment of the day, in the order of their cards
+# The unavailable choices are kept: they are shown in grey with the reason
+func get_slot_choices() -> Array[Choice]:
+	var choices: Array[Choice] = []
+	for resource in load_resources(CHOICE_FOLDER):
+		if resource is Choice and resource.is_for_slot(current_slot):
+			choices.append(resource)
+	choices.sort_custom(func(first: Choice, second: Choice) -> bool: return first.get_order() < second.get_order())
+	return choices
+
+
+# Counts what the player did with the choice of this moment: classes followed or skipped, work...
+func record_day_choice(choice: Choice) -> void:
+	var category: ChoiceCategory.Type = choice.get_category()
+	week_category_counts[category] = int(week_category_counts.get(category, 0)) + 1
+	if current_slot == DaySlot.MORNING:
+		if category == ChoiceCategory.Type.COURS:
+			classes_attended_this_week += 1
+		else:
+			classes_skipped_this_week += 1
+			classes_skipped_this_semester += 1
+			check_crous_scholarship()
+	if category == ChoiceCategory.Type.TRAVAIL:
+		work_slots_this_week += 1
+	# The steps of the residence permit renewal
+	match choice.get_permit_step():
+		Choice.PERMIT_STEP_FILE:
+			permit_file_evenings += 1
+			if permit_file_evenings >= get_permit_file_evenings():
+				permit_file_week = current_week
+		Choice.PERMIT_STEP_APPOINTMENT:
+			is_permit_renewed = true
+
+
+# Number of choices of a category made this week
+func get_week_count(category: ChoiceCategory.Type) -> int:
+	return int(week_category_counts.get(category, 0))
+
+
+# Goes to the next moment of the week, after the player has made the choice of this one
+# Returns false when the week is over: the week-end screen is then opened
+func complete_slot() -> bool:
+	if is_game_over:
+		return false
+	if current_slot == DaySlot.MORNING:
+		current_slot = DaySlot.EVENING
+		# On Friday, the test comes between the morning and the evening
+		if current_day == TEST_DAY and not is_test_done_this_week:
+			get_tree().change_scene_to_file(TEST_SCENE_PATH)
+			return false
+		return true
+
+	current_slot = DaySlot.MORNING
+	current_day += 1
+	if current_day < SCHOOL_DAYS_PER_WEEK:
+		return true
+
+	show_weekend_intro = true
+	get_tree().change_scene_to_file(WEEKEND_SCENE_PATH)
+	return false
+
+
+# Name of the current moment, like "Lundi matin" or "Vendredi soir"
+func get_slot_title() -> String:
+	var moment: String = "matin" if current_slot == DaySlot.MORNING else "soir"
+	return DAY_NAMES[current_day] + " " + moment
+
+
+# Text of the week tag: "Semaine 3/16", with the semester in the year mode
+func get_week_text() -> String:
+	var text: String = "Semaine %d/%d" % [current_week, SEMESTER_DURATION_WEEKS]
+	if selected_mode == GameMode.YEAR:
+		text = ("Semestre %d · " % current_semester) + text
+	return text
+
+
+# Number of the season background of the current week
+# The first semester goes from September to Christmas, the second one from January to June
+func get_season_index() -> int:
+	var progress: float = (current_week - 1) / float(SEMESTER_DURATION_WEEKS)
+	var first_count: int = SeasonBackground.FIRST_SEMESTER_BACKGROUNDS
+	if (current_semester - 1) % SEMESTERS_PER_YEAR == 0:
+		return floori(progress * first_count)
+	var second_count: int = SeasonBackground.FILES.size() - first_count
+	return first_count + floori(progress * second_count)
 
 
 func start_next_week() -> void:
@@ -136,24 +332,29 @@ func start_next_week() -> void:
 
 	if not pay_rent():
 		return
+	check_merit_scholarship()
 
-	if current_week >= WEEKS_PER_YEAR:
-		if not validate_current_year():
+	if not check_residence_permit():
+		return
+
+	if current_week >= SEMESTER_DURATION_WEEKS:
+		if not validate_current_semester():
 			return
 
-		if selected_mode == GameMode.STORY:
+		if selected_mode == GameMode.SEMESTER or current_semester >= SEMESTERS_PER_YEAR:
 			end_run(true)
 			return
 
-		current_year += 1
-		# A new school year: the character events can happen again
-		seen_character_events.clear()
-		plan_character_events()
-		current_school_threshold = clampf(
-			current_school_threshold * INFINITE_SCHOOL_THRESHOLD_INCREASE_FACTOR,
-			SCHOOL_PASS_THRESHOLD,
-			100.0
-		)
+		current_semester += 1
+		classes_skipped_this_semester = 0
+		# The grades of the finished semester are kept in its average, the new semester starts without grades
+		semester_averages.append(get_semester_average())
+		test_grades.clear()
+		# A new semester: all the "Imprévus" can happen again
+		seen_imprevus.clear()
+		# The grants are paid normally again
+		is_scholarship_suspended = false
+		is_scholarship_reduced = false
 		current_week = 1
 	else:
 		current_week += 1
@@ -163,79 +364,63 @@ func start_next_week() -> void:
 		return
 
 	renew_shop_items()
-	start_week_events()
-	get_tree().change_scene_to_file(EVENT_SCENE_PATH)
+	start_week()
+	get_tree().change_scene_to_file(DAY_SCENE_PATH)
 
 
 # Lowers each gauge a bit at the start of a new week
 func apply_weekly_decay() -> void:
 	for stat_type in DECAYING_STATS:
 		stats[stat_type] = clampf(float(stats.get(stat_type, 0.0)) - WEEKLY_STAT_DECAY, 0.0, 100.0)
+	# The objects of the shop keep their bonus: the base level and the normal habit include it
+	for stat_type in KNOWLEDGE_STATS:
+		var value: float = float(stats.get(stat_type, 0.0))
+		var base: float = KNOWLEDGE_BASE + get_item_bonus(stat_type)
+		if value > base:
+			stats[stat_type] = clampf(value - (value - base) * KNOWLEDGE_FORGET_RATE, 0.0, 100.0)
+	for stat_type in HABIT_STATS:
+		var value: float = float(stats.get(stat_type, HABIT_NORMAL))
+		var normal: float = HABIT_NORMAL + get_item_bonus(stat_type)
+		stats[stat_type] = clampf(value - (value - normal) * HABIT_RETURN_RATE, 0.5, 2.0)
 	stats_updated.emit()
 
 
-func start_week_events() -> void:
-	events_remaining_this_week = randi_range(1, 2)
-
-	# We choose on which days of the week the events happen, from Monday to Friday
-	event_days.clear()
-	var days: Array[int] = [0, 1, 2, 3, 4]
-	days.shuffle()
-	for index in range(events_remaining_this_week):
-		event_days.append(days[index])
-	# The days are sorted so the events follow the order of the week
-	event_days.sort()
-
-
-# Returns the events written for the chosen character
-func get_character_events() -> Array[Event]:
-	var character_events: Array[Event] = []
-	for event in load_events(CHARACTER_EVENT_FOLDER):
-		if event.is_for_character(selected_character):
-			character_events.append(event)
-	return character_events
-
-
-# Chooses the weeks of the year with a character event, one in each part of the year
-# With 4 events, there is one in each quarter
-func plan_character_events() -> void:
-	character_event_weeks.clear()
-	var event_count: int = get_character_events().size()
-	for part in range(event_count):
-		var first_week: int = 1 + floori(part * WEEKS_PER_YEAR / float(event_count))
-		var last_week: int = floori((part + 1) * WEEKS_PER_YEAR / float(event_count))
-		character_event_weeks.append(randi_range(first_week, last_week))
-
-
-# Chooses the next event: one written for the chosen character on its planned week, otherwise a common one
+# Chooses the next "Imprévu" among the ones that can happen to the chosen character
 func pick_event() -> Event:
-	if character_event_weeks.has(current_week):
-		var character_events: Array[Event] = []
-		for event in get_character_events():
-			if not seen_character_events.has(event.resource_path):
-				character_events.append(event)
-		if not character_events.is_empty():
-			# The week is used, so a second event this week will be a common one
-			character_event_weeks.erase(current_week)
-			var character_event: Event = character_events.pick_random()
-			seen_character_events.append(character_event.resource_path)
-			return character_event
-
 	var common_events: Array[Event] = []
 	for event in load_events(EVENT_FOLDER):
 		if event.is_for_character(selected_character):
 			common_events.append(event)
 	if common_events.is_empty():
 		return null
-	return common_events.pick_random()
+	# The events not seen yet come first: when all of them were seen, the list starts again
+	var new_events: Array[Event] = []
+	for event in common_events:
+		if not seen_imprevus.has(event.resource_path):
+			new_events.append(event)
+	if new_events.is_empty():
+		seen_imprevus.clear()
+		new_events = common_events
+	var picked_event: Event = new_events.pick_random()
+	seen_imprevus.append(picked_event.resource_path)
+	return picked_event
 
 
 # Loads all the events of a folder, without its sub folders
 func load_events(folder: String) -> Array[Event]:
 	var events: Array[Event] = []
+	for resource in load_resources(folder):
+		if resource is Event:
+			events.append(resource)
+	return events
+
+
+# Loads all the resources (.tres files) of a folder, without its sub folders
+func load_resources(folder: String) -> Array[Resource]:
+	var resources: Array[Resource] = []
 	var directory: DirAccess = DirAccess.open(folder)
 	if directory == null:
-		return events
+		return resources
 	directory.list_dir_begin()
 	var file_name: String = directory.get_next()
 	while file_name != "":
@@ -243,19 +428,11 @@ func load_events(folder: String) -> Array[Event]:
 		file_name = file_name.trim_suffix(".remap")
 		if not directory.current_is_dir() and file_name.ends_with(".tres"):
 			var resource: Resource = load(folder + file_name)
-			if resource is Event:
-				events.append(resource)
+			if resource != null:
+				resources.append(resource)
 		file_name = directory.get_next()
 	directory.list_dir_end()
-	return events
-
-
-# Returns the day of the current event, from 0 for Monday to 4 for Friday
-func get_current_event_day() -> int:
-	var index: int = event_days.size() - events_remaining_this_week
-	if index < 0 or index >= event_days.size():
-		return -1
-	return event_days[index]
+	return resources
 
 
 func renew_shop_items() -> void:
@@ -295,12 +472,39 @@ func pay_rent() -> bool:
 # What the player earns and pays every 4 weeks: an array of [name, amount]
 # A negative amount is paid, a positive one is earned, the rent is always first
 func get_monthly_lines() -> Array:
-	var lines: Array = [["Loyer", -RENT_AMOUNT]]
+	var lines: Array = get_situation_lines(selected_character, true)
 	# Each subscription bought in the shop is paid once for each copy owned
 	for item in inventory:
 		var count: int = int(inventory[item])
 		if count > 0 and item.get_monthly_price() > 0:
 			lines.append([item.get_item_name(), -int(item.get_monthly_price()) * count])
+	return lines
+
+
+# The lines of the monthly payments that come from the situation of a character: rent, grant, money of the parents
+# With is_game_state false, the grant is shown in full: used by the briefing, before the game starts
+func get_situation_lines(character: CharacterData, is_game_state: bool) -> Array:
+	var lines: Array = []
+	if character == null:
+		return lines
+	match character.rent_payer:
+		Situation.RENT_PAID_BY_SELF:
+			lines.append(["Loyer", -character.rent_amount])
+		Situation.RENT_PAID_BY_PARENTS_VALUE:
+			lines.append(["Loyer", -character.rent_amount])
+			lines.append(["Loyer payé par tes parents", character.rent_amount])
+		Situation.RENT_LIVES_WITH_PARENTS:
+			if character.rent_amount > 0:
+				lines.append(["Participation à la maison", -character.rent_amount])
+			else:
+				lines.append(["Loyer (chez tes parents)", 0])
+	if character.scholarship_amount > 0:
+		if is_game_state:
+			lines.append([get_scholarship_name(), get_scholarship_payment()])
+		else:
+			lines.append([get_scholarship_name_of(character), character.scholarship_amount])
+	if character.family_support > 0:
+		lines.append(["Virement de tes parents", character.family_support])
 	return lines
 
 
@@ -312,13 +516,94 @@ func get_monthly_balance() -> int:
 	return balance
 
 
+# Name of the grant of the chosen character, with its state, as written in the monthly lines
+func get_scholarship_name() -> String:
+	var name: String = get_scholarship_name_of(selected_character)
+	if is_scholarship_suspended:
+		return name + " (suspendue)"
+	if is_scholarship_reduced:
+		return name + " (réduite)"
+	return name
+
+
+# Name of the grant of a character, without its state
+func get_scholarship_name_of(character: CharacterData) -> String:
+	if character != null and character.scholarship == CharacterData.SCHOLARSHIP_CROUS:
+		return "Bourse CROUS"
+	if character != null and character.scholarship == CharacterData.SCHOLARSHIP_MERIT:
+		return "Bourse au mérite"
+	return "Bourse"
+
+
+# Money of the grant paid every 4 weeks, with its suspension or its cut
+func get_scholarship_payment() -> int:
+	if selected_character == null or is_scholarship_suspended:
+		return 0
+	if is_scholarship_reduced:
+		return roundi(selected_character.scholarship_amount * MERIT_REDUCED_RATE)
+	return selected_character.scholarship_amount
+
+
+func has_crous_scholarship() -> bool:
+	return selected_character != null and selected_character.scholarship == CharacterData.SCHOLARSHIP_CROUS
+
+
+func has_merit_scholarship() -> bool:
+	return selected_character != null and selected_character.scholarship == CharacterData.SCHOLARSHIP_MERIT
+
+
+# The CROUS grant is suspended once the player has skipped too many classes this semester
+func check_crous_scholarship() -> void:
+	if has_crous_scholarship() and classes_skipped_this_semester >= CROUS_MAX_ABSENCES:
+		is_scholarship_suspended = true
+
+
+# At the end of the review week, the merit grant is cut when the average of the semester is too low
+func check_merit_scholarship() -> void:
+	if has_merit_scholarship() and current_week == MERIT_REVIEW_WEEK and get_semester_average() < MERIT_MIN_AVERAGE:
+		is_scholarship_reduced = true
+
+
+# Number of evenings the chosen character needs to finish the online file of the residence permit
+func get_permit_file_evenings() -> int:
+	if selected_character != null and selected_character.is_learning_french:
+		return PERMIT_FILE_EVENINGS_LEARNING_FRENCH
+	return PERMIT_FILE_EVENINGS
+
+
 # Week at the end of which the next payment is made
 func get_next_payment_week() -> int:
 	return current_week + (RENT_FREQUENCY_WEEKS - current_week % RENT_FREQUENCY_WEEKS) % RENT_FREQUENCY_WEEKS
 
 
-func validate_current_year() -> bool:
-	if get_academic_score() < current_school_threshold:
+# Keeps the grade of the test of this week
+func record_test_grade(grade: int) -> void:
+	test_grades.append(grade)
+	is_test_done_this_week = true
+
+
+# True when the player has at least one grade this semester
+func has_test_grades() -> bool:
+	return not test_grades.is_empty()
+
+
+# Average of the grades of this semester, out of 20, 0 without any grade
+func get_semester_average() -> float:
+	if test_grades.is_empty():
+		return 0.0
+	var total: int = 0
+	for grade in test_grades:
+		total += grade
+	return total / float(test_grades.size())
+
+
+# Writes an average with a comma: "12,5"
+func format_average(average: float) -> String:
+	return ("%.1f" % average).replace(".", ",")
+
+
+func validate_current_semester() -> bool:
+	if get_semester_average() < SEMESTER_PASS_AVERAGE:
 		end_run(false, DEFEAT_SCHOOL)
 		return false
 	return true
@@ -344,26 +629,53 @@ func make_start_stats(character: CharacterData) -> Dictionary:
 	}
 
 
-func get_academic_score() -> float:
-	return compute_academic_score(stats)
+# Bonus given to a stat by the objects the player owns: flat points, or a multiplier bonus
+func get_item_bonus(stat_type: StatType.Type) -> float:
+	var bonus: float = 0.0
+	for item in inventory:
+		for modifier in item.get_stat_modifiers():
+			if modifier.get_stat_type() != stat_type:
+				continue
+			if StatType.is_multiplier(stat_type):
+				bonus += modifier.get_multiplier_bonus() * int(inventory[item])
+			else:
+				bonus += modifier.get_flat_bonus() * int(inventory[item])
+	return bonus
+
+
+# True when this choice of the day makes the player miss the class of the morning
+func is_absence(choice: Choice) -> bool:
+	var category: ChoiceCategory.Type = choice.get_category()
+	return current_slot == DaySlot.MORNING and category != ChoiceCategory.Type.COURS and category != ChoiceCategory.Type.NONE
+
+
+# All the effects of a choice on the stats: its own effects, and the loss of attendance of an absence
+# is_day_choice is false for the choices of an "Imprévu", which are never an absence
+func get_choice_effects(choice: Choice, is_day_choice: bool) -> Array[StatModifier]:
+	var effects: Array[StatModifier] = choice.get_stat_modifiers().duplicate()
+	if is_day_choice and is_absence(choice):
+		var absence: StatModifier = StatModifier.new()
+		absence._stat_type = StatType.Type.ATTENDANCE
+		absence._multiplier_bonus = ABSENCE_ATTENDANCE_LOSS
+		effects.append(absence)
+	return effects
+
+
+# Stats of the player after the given modifiers, without changing the real stats
+# Used to show what a choice or an activity would change
+func get_stats_after(modifiers: Array[StatModifier]) -> Dictionary:
+	var result: Dictionary = stats.duplicate()
+	for modifier in modifiers:
+		var type: StatType.Type = modifier.get_stat_type()
+		if StatType.is_multiplier(type):
+			result[type] = clampf(float(result.get(type, 1.0)) + modifier.get_multiplier_bonus(), 0.5, 2.0)
+		else:
+			result[type] = clampf(float(result.get(type, 0.0)) + modifier.get_flat_bonus(), 0.0, 100.0)
+	return result
 
 
 func get_well_being_score() -> float:
 	return compute_well_being_score(stats)
-
-
-# School results of any stats: mean of science and literature,
-# multiplied by the mean of methodology and attendance
-func compute_academic_score(values: Dictionary) -> float:
-	var academic_base: float = (
-		float(values.get(StatType.Type.SCIENTIFIC, 0.0))
-		+ float(values.get(StatType.Type.LITERATURE, 0.0))
-	) * 0.5
-	var academic_multipliers: float = (
-		float(values.get(StatType.Type.METHODOLOGY, 1.0))
-		+ float(values.get(StatType.Type.ATTENDANCE, 1.0))
-	) * 0.5
-	return clampf(academic_base * academic_multipliers, 0.0, 100.0)
 
 
 # Mood of any stats: mean of social life and leisure, multiplied by the sleep
@@ -423,3 +735,70 @@ func end_run(did_win: bool, reason: String = "") -> void:
 	has_won = did_win
 	end_reason = reason
 	get_tree().change_scene_to_file(END_SCENE_PATH)
+
+
+# Uses up one copy of an item during an "Imprévu": it leaves the inventory and its bonus goes away
+func use_item(item: Item) -> void:
+	var currently_owned: int = int(inventory.get(item, 0))
+	if item == null or currently_owned <= 0:
+		return
+	inventory[item] = currently_owned - 1
+	if inventory[item] <= 0:
+		inventory.erase(item)
+	for modifier in item.get_stat_modifiers():
+		var reversed_modifier: StatModifier = StatModifier.new()
+		reversed_modifier._stat_type = modifier.get_stat_type()
+		reversed_modifier._flat_bonus = -modifier.get_flat_bonus()
+		reversed_modifier._multiplier_bonus = -modifier.get_multiplier_bonus()
+		apply_stat_modifier(reversed_modifier)
+
+
+# True when the chosen character has a residence permit to renew this game
+func needs_residence_permit() -> bool:
+	return selected_character != null and selected_character.residence_permit_week > 0
+
+
+# Week of the first semester where the residence permit expires
+func get_permit_deadline_week() -> int:
+	if selected_character == null:
+		return 0
+	return selected_character.residence_permit_week
+
+
+# True when the residence permit still has to be renewed
+func is_permit_pending() -> bool:
+	return needs_residence_permit() and not is_permit_renewed
+
+
+# First week where the appointment at the prefecture can be made, 0 when the online file is not sent
+func get_permit_appointment_week() -> int:
+	if permit_file_week == 0:
+		return 0
+	return permit_file_week + PERMIT_APPOINTMENT_DELAY_WEEKS
+
+
+# Reason why a step of the residence permit cannot be done now, empty when it can
+func get_permit_locked_reason(step: int) -> String:
+	if not needs_residence_permit():
+		return ""
+	if is_permit_renewed:
+		return "Ton titre de séjour est déjà renouvelé."
+	if step == Choice.PERMIT_STEP_FILE and permit_file_week > 0:
+		return "Ton dossier est déjà envoyé."
+	if step == Choice.PERMIT_STEP_APPOINTMENT:
+		if permit_file_week == 0 and permit_file_evenings > 0:
+			return "Termine d'abord ton dossier en ligne (%d/%d soirs)." % [permit_file_evenings, get_permit_file_evenings()]
+		if permit_file_week == 0:
+			return "Envoie d'abord ton dossier en ligne (le soir)."
+		if current_week < get_permit_appointment_week():
+			return "Ton rendez-vous est la semaine prochaine."
+	return ""
+
+
+# At the end of the week where the residence permit expires, a permit that is not renewed ends the game
+# Returns false when the game is over
+func check_residence_permit() -> bool:
+	if current_semester == 1 and is_permit_pending() and current_week >= get_permit_deadline_week():
+		end_run(false, DEFEAT_OQTF)
+		return false
+	return true

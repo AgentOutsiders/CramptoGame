@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Choice" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1_yp0up"]
+[ext_resource type="Script" path="res://models/choice_variant.gd" id="2_0lp15"]
+[ext_resource type="Script" path="res://models/choice.gd" id="3_t6qho"]
+
+[sub_resource type="Resource" id="Resource_kl8pl"]
+script = ExtResource("1_yp0up")
+_stat_type = 4
+_multiplier_bonus = 0.04
+
+[resource]
+script = ExtResource("3_t6qho")
+_name = "Dormir tôt"
+_description = "Extinction des feux à 22 h."
+_stats_modifiers = Array[ExtResource("1_yp0up")]([SubResource("Resource_kl8pl")])
+_category = 6
+_moments = 2
+_order = 13
+_explanation = "Une vraie nuit de sommeil : tu seras en forme demain."

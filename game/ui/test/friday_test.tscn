@@ -1,0 +1,276 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/test/friday_test_ui.gd" id="1_test"]
+[ext_resource type="Script" path="res://ui/common/season_background.gd" id="2_season"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/hud_tag.png" id="3_tag"]
+[ext_resource type="PackedScene" path="res://ui/common/week_frieze.tscn" id="4_frieze"]
+[ext_resource type="PackedScene" path="res://ui/common/money_tag.tscn" id="5_money"]
+[ext_resource type="PackedScene" path="res://ui/common/situation_tag.tscn" id="90_situation"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/settings_page.png" id="6_sheet"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/character_preview_page.png" id="7_report"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/nav_confirm.png" id="8_confirm"]
+[ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/nav_confirm_highlight.png" id="9_confirm_hl"]
+[ext_resource type="PackedScene" path="res://ui/common/scores_button.tscn" id="10_scores_button"]
+[ext_resource type="PackedScene" path="res://ui/common/screen_intro.tscn" id="11_intro"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tag"]
+content_margin_left = 52.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 14.0
+texture = ExtResource("3_tag")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sheet"]
+content_margin_left = 88.0
+content_margin_top = 36.0
+content_margin_right = 56.0
+content_margin_bottom = 48.0
+texture = ExtResource("6_sheet")
+texture_margin_left = 56.0
+texture_margin_top = 32.0
+texture_margin_right = 16.0
+texture_margin_bottom = 40.0
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_report"]
+content_margin_left = 80.0
+content_margin_top = 36.0
+content_margin_right = 40.0
+content_margin_bottom = 48.0
+texture = ExtResource("7_report")
+texture_margin_left = 56.0
+texture_margin_top = 32.0
+texture_margin_right = 16.0
+texture_margin_bottom = 40.0
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_confirm"]
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+texture = ExtResource("8_confirm")
+texture_margin_left = 40.0
+texture_margin_right = 24.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_confirm_pressed"]
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+texture = ExtResource("8_confirm")
+texture_margin_left = 40.0
+texture_margin_right = 24.0
+modulate_color = Color(0.85, 0.85, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_confirm_hl"]
+texture = ExtResource("9_confirm_hl")
+texture_margin_left = 40.0
+texture_margin_right = 24.0
+
+[node name="FridayTest" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_test")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_season")
+
+[node name="TopHBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 160.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="WeekTag" type="PanelContainer" parent="TopHBoxContainer"]
+custom_minimum_size = Vector2(440, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_tag")
+
+[node name="WeekLabel" type="Label" parent="TopHBoxContainer/WeekTag"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 22
+text = "Semaine 1/16
+Vendredi"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WeekFrieze" parent="TopHBoxContainer" instance=ExtResource("4_frieze")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MoneyTag" parent="TopHBoxContainer" instance=ExtResource("5_money")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SituationTag" parent="." instance=ExtResource("90_situation")]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="PapersHBoxContainer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 196.0
+offset_bottom = -128.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="SheetPanel" type="PanelContainer" parent="PapersHBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 600)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_sheet")
+
+[node name="SheetVBoxContainer" type="VBoxContainer" parent="PapersHBoxContainer/SheetPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PapersHBoxContainer/SheetPanel/SheetVBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 48
+text = "Contrôle"
+horizontal_alignment = 1
+
+[node name="ChanceTitleLabel" type="Label" parent="PapersHBoxContainer/SheetPanel/SheetVBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 26
+text = "Chance d'avoir la moyenne"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="GradeLabel" type="Label" parent="PapersHBoxContainer/SheetPanel/SheetVBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 64
+text = "49 %"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="PapersHBoxContainer/SheetPanel/SheetVBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.4, 0.55, 1)
+theme_override_font_sizes/font_size = 20
+text = "Plus tes stats de scolarité sont hautes, plus tu as de chances d'avoir une bonne note."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ReportPanel" type="PanelContainer" parent="PapersHBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_report")
+
+[node name="ReportVBoxContainer" type="VBoxContainer" parent="PapersHBoxContainer/ReportPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ReportTitleLabel" type="Label" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 28
+text = "Relevé de notes"
+horizontal_alignment = 1
+
+[node name="GradesGridContainer" type="GridContainer" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="AverageLabel" type="Label" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 26
+text = "Moyenne : 12,0/20"
+horizontal_alignment = 1
+
+[node name="MinimumLabel" type="Label" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.4, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+text = "10/20 de moyenne en semaine 16 pour valider le semestre."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 88)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -118.0
+offset_right = 240.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_focus_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxTexture_confirm_hl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_confirm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_confirm_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_confirm_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_confirm")
+text = "Passer le contrôle"
+
+[node name="ScoresButton" parent="." instance=ExtResource("10_scores_button")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -118.0
+offset_right = 350.0
+offset_bottom = -30.0
+grow_vertical = 0
+
+[node name="ScreenIntro" parent="." instance=ExtResource("11_intro")]
+unique_name_in_owner = true
+layout_mode = 1

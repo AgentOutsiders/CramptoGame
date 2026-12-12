@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="Choice" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1_mfkcf"]
+[ext_resource type="Script" path="res://models/choice_variant.gd" id="2_kgqn4"]
+[ext_resource type="Script" path="res://models/choice.gd" id="3_1ycem"]
+
+[sub_resource type="Resource" id="Resource_ly01d"]
+script = ExtResource("1_mfkcf")
+_stat_type = 5
+_flat_bonus = 2
+
+[sub_resource type="Resource" id="Resource_kaifl"]
+script = ExtResource("1_mfkcf")
+_stat_type = 6
+_flat_bonus = 1
+
+[sub_resource type="Resource" id="Resource_nubuq"]
+script = ExtResource("1_mfkcf")
+_stat_type = 5
+_flat_bonus = 2
+
+[sub_resource type="Resource" id="Resource_j7pim"]
+script = ExtResource("1_mfkcf")
+_stat_type = 6
+_flat_bonus = -1
+
+[sub_resource type="Resource" id="Resource_8ukom"]
+script = ExtResource("2_kgqn4")
+_condition = 6
+_name = "Aider à la maison"
+_description = "Courses, repas, ton petit frère à aller chercher..."
+_explanation = "Tu vis chez tes parents : ils comptent aussi sur toi."
+_has_own_effects = true
+_stats_modifiers = Array[ExtResource("1_mfkcf")]([SubResource("Resource_nubuq"), SubResource("Resource_j7pim")])
+
+[sub_resource type="Resource" id="Resource_svyk0"]
+script = ExtResource("1_mfkcf")
+_stat_type = 5
+_flat_bonus = 3
+
+[sub_resource type="Resource" id="Resource_v0t2q"]
+script = ExtResource("1_mfkcf")
+_stat_type = 6
+_flat_bonus = 1
+
+[sub_resource type="Resource" id="Resource_2wjoh"]
+script = ExtResource("1_mfkcf")
+_stat_type = 4
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Resource_cn27e"]
+script = ExtResource("2_kgqn4")
+_condition = 11
+_name = "Appel vidéo avec ta famille"
+_description = "Des nouvelles de la maison, à des milliers de kilomètres."
+_explanation = "Avec le décalage horaire, l'appel finit souvent tard."
+_has_own_effects = true
+_stats_modifiers = Array[ExtResource("1_mfkcf")]([SubResource("Resource_svyk0"), SubResource("Resource_v0t2q"), SubResource("Resource_2wjoh")])
+
+[resource]
+script = ExtResource("3_1ycem")
+_name = "Appeler ta famille"
+_description = "Des nouvelles de tout le monde."
+_stats_modifiers = Array[ExtResource("1_mfkcf")]([SubResource("Resource_ly01d"), SubResource("Resource_kaifl")])
+_category = 7
+_moments = 2
+_order = 17
+_explanation = "Garder le lien avec tes proches aide à tenir."
+_variants = Array[ExtResource("2_kgqn4")]([SubResource("Resource_8ukom"), SubResource("Resource_cn27e")])

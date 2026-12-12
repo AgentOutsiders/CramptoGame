@@ -4,7 +4,7 @@ extends TextureRect
 class_name SeasonBackground
 
 const FOLDER: String = "res://assets/background/season/"
-# One background for every 4 weeks, from September to June
+# Backgrounds of the school year, from September to June
 const FILES: Array[String] = [
 	"01_september_back_to_school.png",
 	"02_october_autumn.png",
@@ -20,7 +20,8 @@ const FILES: Array[String] = [
 	"12_june_summer.png",
 	"13_june_fireflies_night.png",
 ]
-const WEEKS_PER_BACKGROUND: int = 4
+# The first 7 backgrounds go with the first semester (September to Christmas), the others with the second one
+const FIRST_SEMESTER_BACKGROUNDS: int = 7
 
 # Size of the frames in the sprite sheet, and time of one frame like in the GIF
 const FRAME_WIDTH: int = 480
@@ -40,8 +41,8 @@ var time: float = 0.0
 
 
 func _ready() -> void:
-	# We choose the background of the current week: weeks 1 to 4 get the first one, and so on
-	var index: int = floori((GameManager.current_week - 1) / float(WEEKS_PER_BACKGROUND))
+	# We choose the background of the current week, it follows the calendar of the semester
+	var index: int = GameManager.get_season_index()
 	index = clampi(index, 0, FILES.size() - 1)
 
 	if sheet != null:

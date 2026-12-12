@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Payer les frais"
+_description = "Tu payes les frais et tu passes à une offre gratuite."
+_money_impact = -20
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -3
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Réclamer à la banque"
+_description = "Tu passes des heures au téléphone avec ta banque, sans réponse claire."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
+
+[resource]
+script = ExtResource("3")
+_title = "Frais bancaires"
+_description = "Ta banque te prélève des frais pour une carte que tu n'utilises pas."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="Choice" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1_o5hyf"]
+[ext_resource type="Script" path="res://models/choice_variant.gd" id="2_f5ckg"]
+[ext_resource type="Script" path="res://models/choice.gd" id="3_q7v26"]
+
+[sub_resource type="Resource" id="Resource_s6rhs"]
+script = ExtResource("1_o5hyf")
+_stat_type = 5
+_flat_bonus = 3
+
+[sub_resource type="Resource" id="Resource_1ncu7"]
+script = ExtResource("1_o5hyf")
+_stat_type = 6
+_flat_bonus = 2
+
+[sub_resource type="Resource" id="Resource_4se81"]
+script = ExtResource("1_o5hyf")
+_stat_type = 4
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Resource_ld0vj"]
+script = ExtResource("1_o5hyf")
+_stat_type = 5
+_flat_bonus = 4
+
+[sub_resource type="Resource" id="Resource_n4b8d"]
+script = ExtResource("1_o5hyf")
+_stat_type = 6
+_flat_bonus = 2
+
+[sub_resource type="Resource" id="Resource_m1iiq"]
+script = ExtResource("1_o5hyf")
+_stat_type = 4
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Resource_3607f"]
+script = ExtResource("2_f5ckg")
+_condition = 11
+_explanation = "Loin de ta famille, tes amis d'ici comptent encore plus."
+_has_own_effects = true
+_money_impact = -15
+_stats_modifiers = Array[ExtResource("1_o5hyf")]([SubResource("Resource_ld0vj"), SubResource("Resource_n4b8d"), SubResource("Resource_m1iiq")])
+
+[resource]
+script = ExtResource("3_q7v26")
+_name = "Sortir avec des amis"
+_description = "Un verre en terrasse avec ta promo."
+_money_impact = -15
+_stats_modifiers = Array[ExtResource("1_o5hyf")]([SubResource("Resource_s6rhs"), SubResource("Resource_1ncu7"), SubResource("Resource_4se81")])
+_category = 5
+_moments = 2
+_order = 11
+_explanation = "Voir du monde fait du bien au moral, mais la nuit sera courte."
+_variants = Array[ExtResource("2_f5ckg")]([SubResource("Resource_3607f")])

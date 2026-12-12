@@ -23,8 +23,8 @@ const DEFEAT_BACKGROUNDS: Dictionary = {
 	GameManager.DEFEAT_DEPRESSION: preload("res://assets/background/end/defeat_depression.png"),
 }
 
-# Text of the box shown after a victory
-const VICTORY_TEXT: String = ("Tu as su garder l'équilibre entre tes études, ton moral et ton budget tout au long de l'année. "
+# Text of the box shown after a victory, %s is "du semestre" or "de l'année"
+const VICTORY_TEXT: String = ("Tu as su garder l'équilibre entre tes études, ton moral et ton budget tout au long %s. "
 	+ "Bravo pour cette belle gestion de ta vie d'étudiant ! "
 	+ "En espérant que ce jeu t'aide à faire les bons choix dans des situations de la vraie vie !")
 
@@ -42,11 +42,11 @@ func _ready() -> void:
 	if GameManager.has_won:
 		title_label.text = "Victoire"
 		title_label.add_theme_color_override("font_color", VICTORY_COLOR)
+		reason_label.text = _get_victory_text()
 	else:
 		title_label.text = "Défaite"
 		title_label.add_theme_color_override("font_color", DEFEAT_COLOR)
-
-	reason_label.text = _get_reason_text(GameManager.end_reason)
+		reason_label.text = _get_reason_text(GameManager.end_reason)
 	reason_label.visible = reason_label.text != ""
 
 	# Without a background of its own, the end screen keeps the background of the season
@@ -67,7 +67,8 @@ func _ready() -> void:
 	var box_text: String
 	if GameManager.has_won:
 		advice_title_label.text = "Félicitations !"
-		box_text = VICTORY_TEXT
+		var period: String = "de l'année" if GameManager.selected_mode == GameManager.GameMode.YEAR else "du semestre"
+		box_text = VICTORY_TEXT % period
 	else:
 		advice_title_label.text = "Conseil pour la prochaine fois"
 		box_text = _get_advice_text(GameManager.end_reason)
@@ -87,38 +88,68 @@ func _get_reason_text(reason: String) -> String:
 		GameManager.DEFEAT_DEPRESSION:
 			return "Ta santé mentale a lâché"
 		GameManager.DEFEAT_SCHOOL:
-			return "Tu as raté ton année"
+			return "Tu n'as pas validé ton semestre : %s/20 de moyenne" % GameManager.format_average(GameManager.get_semester_average())
+		GameManager.DEFEAT_OQTF:
+			return "Ton titre de séjour n'a pas été renouvelé à temps : tu as reçu une OQTF"
 		_:
 			return ""
+
+
+# Sentence under the title after a victory: the average of each semester
+func _get_victory_text() -> String:
+	var averages: Array[float] = GameManager.semester_averages.duplicate()
+	averages.append(GameManager.get_semester_average())
+	if averages.size() == 1:
+		return "Semestre validé avec %s/20 de moyenne" % GameManager.format_average(averages[0])
+	var texts: Array[String] = []
+	for index in range(averages.size()):
+		texts.append("S%d : %s/20" % [index + 1, GameManager.format_average(averages[index])])
+	return "Année validée · " + " · ".join(texts)
 
 
 # Returns the advice for the next game, depending on what made the player lose
 func _get_advice_text(reason: String) -> String:
 	match reason:
 		GameManager.DEFEAT_RENT:
-			return ("Garde toujours au moins %d € de côté avant le loyer, qui tombe toutes les %d semaines. "
-				+ "Attention aux abonnements de la boutique : ils sont prélevés en plus du loyer. "
-				+ "Les petits boulots proposés pendant la semaine aident à remplir la caisse.") % [GameManager.RENT_AMOUNT, GameManager.RENT_FREQUENCY_WEEKS]
+			return _get_rent_advice()
 		GameManager.DEFEAT_DEPRESSION:
 			return ("Ton moral dépend de ta %s et de tes %s, multipliés par ton %s. "
 				+ "Ne sacrifie pas tes nuits pour réviser et garde du temps pour tes amis et pour souffler. "
 				+ "Et dans la vraie vie, si ça ne va pas, parles-en à un proche ou au service de santé de ta fac.") % [
 					_stat(StatType.Type.SOCIAL_LIFE), _stat(StatType.Type.LEISURE), _stat(StatType.Type.SLEEP)]
 		GameManager.DEFEAT_SCHOOL:
-			return ("Ta scolarité dépend de la %s et de la %s, multipliées par ta %s et ton %s. "
-				+ "Aller en cours et travailler régulièrement sont les clés pour réussir.") % [
+			return ("Ta chance au contrôle du vendredi dépend de ta %s et de ta %s, multipliées par ta %s et ton %s. "
+				+ "Aller en cours et réviser régulièrement font monter ces stats, et donc tes notes.") % [
 					_stat(StatType.Type.SCIENTIFIC), _stat(StatType.Type.LITERATURE),
 					_stat(StatType.Type.METHODOLOGY), _stat(StatType.Type.ATTENDANCE)]
+		# TODO à vérifier : la demande de renouvellement se fait sur le site de l'ANEF, entre 4 et 2 mois avant la fin du titre de séjour
+		GameManager.DEFEAT_OQTF:
+			return ("Sans titre de séjour valide, la préfecture peut te donner une OQTF : une obligation de quitter le territoire français. "
+				+ "Le renouvellement se fait en deux étapes : un dossier en ligne sur le site de l'ANEF, puis un rendez-vous à la préfecture au moins une semaine après. "
+				+ "Commence dès le début du semestre et garde de quoi payer le timbre fiscal. "
+				+ "Dans la vraie vie, la demande se fait 2 à 4 mois avant la fin du titre, et le service international de ta fac ou une association peuvent t'aider.")
 		_:
 			return ""
 
 
 # Returns the name of a stat written in color for the advice text
 func _stat(type: StatType.Type) -> String:
-	return "[color=%s]%s[/color]" % [STAT_COLOR, StatType.display_name(type)]
+	return "[color=%s]%s[/color]" % [STAT_COLOR, StatType.display_name(type).to_lower()]
 
 
 # Goes back to the main menu
 func _on_menu_pressed() -> void:
 	AudioManager.play_click()
 	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+
+
+# Advice after a defeat because of the rent: what is paid every 4 weeks, and what made the money go down
+func _get_rent_advice() -> String:
+	var cost: int = maxi(0, -GameManager.get_monthly_balance())
+	var text: String = ("Garde toujours au moins %d € de côté pour ce qui part toutes les %d semaines. "
+		+ "Attention aux abonnements de la boutique : ils sont prélevés en plus. ") % [cost, GameManager.RENT_FREQUENCY_WEEKS]
+	if GameManager.is_scholarship_suspended:
+		text += "Ta bourse CROUS a été suspendue après trop d'absences : aller en cours, c'est aussi garder ta bourse. "
+	elif GameManager.is_scholarship_reduced:
+		text += "Ta bourse a baissé parce que ta moyenne était trop basse à mi-semestre. "
+	return text + "Les petits boulots proposés pendant la semaine aident à remplir la caisse."

@@ -1,17 +1,33 @@
+# Card of a choice: its category, its name and what it costs (a price or an item), in the middle of the card
+# What the choice changes is shown in the window that opens when the card is clicked
+# An unavailable choice stays visible in grey, with a stamp and the reason
 extends Button
 class_name ChoiceUI
 
-#Noed customisé avec les info dans le choice donné dans le setup
+@onready var category_container: HBoxContainer = %CategoryHBoxContainer
+@onready var category_texture_rect: TextureRect = %CategoryTextureRect
+@onready var category_label: Label = %CategoryLabel
 @onready var name_label: Label = %NameLabel
-@onready var texture_rect: TextureRect = %TextureRect
-@onready var cost_gain_label: Label = %CostGainLabel
-@onready var money_label: Label = %MoneyLabel
+@onready var cost_label: Label = %CostLabel
+@onready var lock_stamp_label: Label = %LockStampLabel
+@onready var lock_reason_label: Label = %LockReasonLabel
 
-# Color of the money when the choice costs money
-const COST_COLOR: Color = Color(0.75, 0.2, 0.2)
+# Faded look of the name and the category of an unavailable card
+const LOCKED_MODULATE: Color = Color(1, 1, 1, 0.5)
+# Ink of the money: red for a price, green for a gain (the same green as the money tag), and blue for the item the choice uses
+const PRICE_COLOR: Color = Color(0.72, 0.13, 0.13, 1)
+const GAIN_COLOR: Color = Color(0.2, 0.55, 0.25, 1)
+const ITEM_COLOR: Color = Color(0.13, 0.33, 0.66, 1)
+# Angle of the "Indisponible" stamp, in radians
+const STAMP_ANGLE: float = -0.12
+# The card grows a little when the mouse is on it
+const HOVER_SCALE: float = 1.04
+const HOVER_TIME: float = 0.12
 
 #Sauvegarde du choice donné dans le setup pour le renvoyer plus tard
 var _choice : Choice
+# Tween of the card growing and shrinking, kept to stop it when the mouse moves quickly
+var _hover_tween: Tween
 
 #Declaration du signal clicked
 signal clicked(choice: Choice)
@@ -20,33 +36,105 @@ func _ready() -> void:
 	# We put the chosen highlighter color on the card
 	Highlighter.apply(self)
 
-	# When the mouse goes on the card it gets highlighted, and when it leaves it is not anymore
-	mouse_entered.connect(grab_focus)
-	mouse_exited.connect(release_focus)
+	# When the mouse goes on the card, its name is highlighted and the card grows a little
+	mouse_entered.connect(_on_mouse_entered)
+	mouse_exited.connect(_on_mouse_exited)
 
 	# When the card is pressed, we call _on_pressed
 	pressed.connect(_on_pressed)
 
+
+# Fills the card with the choice
 func setup(newChoice : Choice) -> void :
 	if(!is_node_ready()):
 		await ready;
 	_choice = newChoice
 
 	name_label.text = newChoice.get_choice_name()
-	texture_rect.texture = newChoice.get_image()
-	# When the choice is free, we only write "Gratuit"
-	# The "Coût :" label is hidden, otherwise its empty space pushes "Gratuit" to the right
-	if newChoice.get_money_impact() == 0 :
-		cost_gain_label.visible = false
-		money_label.text = "Gratuit"
+	_show_category(newChoice.get_category())
+	_show_cost(newChoice)
+
+	var locked_reason: String = newChoice.get_locked_reason()
+	if locked_reason != "":
+		_show_locked(locked_reason)
+
+
+# Writes under the name the money the choice costs or brings, or the item it uses
+# Nothing is written when the choice changes no money, or when it is unavailable (its reason already says it)
+func _show_cost(choice: Choice) -> void:
+	cost_label.visible = false
+	if not choice.is_available():
 		return
-	cost_gain_label.visible = true
-	if newChoice.get_money_impact() < 0 :
-		cost_gain_label.text = "Coût :"
-		money_label.add_theme_color_override("font_color", COST_COLOR)
-	else :
-		cost_gain_label.text = "Gain :"
-	money_label.text = str(abs(newChoice.get_money_impact())) + " €"
+	var item: Item = choice.get_required_item()
+	if item != null:
+		cost_label.text = "Avec : " + item.get_item_name()
+		cost_label.add_theme_color_override("font_color", ITEM_COLOR)
+		cost_label.visible = true
+	elif choice.get_money_impact() != 0:
+		cost_label.text = "%+d €" % choice.get_money_impact()
+		cost_label.add_theme_color_override("font_color", GAIN_COLOR if choice.get_money_impact() > 0 else PRICE_COLOR)
+		cost_label.visible = true
+
+
+# Writes the category with its color and its icon, nothing for the choices without a category
+func _show_category(category: ChoiceCategory.Type) -> void:
+	category_container.visible = category != ChoiceCategory.Type.NONE
+	category_label.text = ChoiceCategory.display_name(category).to_upper()
+	category_label.add_theme_color_override("font_color", ChoiceCategory.get_color(category))
+	category_texture_rect.texture = ChoiceCategory.get_icon(category)
+	category_texture_rect.visible = category_texture_rect.texture != null
+
+
+# Grey card: a red stamp says it is unavailable and why
+func _show_locked(reason: String) -> void:
+	disabled = true
+	mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
+	category_container.modulate = LOCKED_MODULATE
+	name_label.modulate = LOCKED_MODULATE
+	lock_stamp_label.visible = true
+	lock_reason_label.visible = true
+	lock_reason_label.text = reason
+	# The stamp is a bit turned, like a real stamp on a sheet of paper
+	await get_tree().process_frame
+	lock_stamp_label.pivot_offset = lock_stamp_label.size / 2
+	lock_stamp_label.rotation = STAMP_ANGLE
+
+
+# The name gets a highlighter stroke and the card grows
+func _on_mouse_entered() -> void:
+	if disabled:
+		return
+	name_label.add_theme_stylebox_override("normal", _make_highlight_box())
+	_scale_card(HOVER_SCALE)
+
+
+func _on_mouse_exited() -> void:
+	name_label.remove_theme_stylebox_override("normal")
+	if not disabled:
+		_scale_card(1.0)
+
+
+# Changes the size of the card from its center, the container does not move it
+func _scale_card(target: float) -> void:
+	if _hover_tween:
+		_hover_tween.kill()
+	pivot_offset = size / 2
+	_hover_tween = create_tween()
+	_hover_tween.tween_property(self, "scale", Vector2(target, target), HOVER_TIME).set_ease(Tween.EASE_OUT)
+
+
+# Highlighter stroke behind the name, in the color chosen in the settings
+func _make_highlight_box() -> StyleBoxTexture:
+	var box: StyleBoxTexture = StyleBoxTexture.new()
+	box.texture = Highlighter.get_image("credits_highlight.png")
+	box.texture_margin_left = 48
+	box.texture_margin_right = 64
+	# Without these margins, the stroke would push the text to the right
+	box.content_margin_left = 0
+	box.content_margin_right = 0
+	box.content_margin_top = 0
+	box.content_margin_bottom = 0
+	return box
 
 
 # Plays the click sound and sends the choice of this card

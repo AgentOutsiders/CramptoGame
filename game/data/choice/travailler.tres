@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Choice" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1_mxs04"]
+[ext_resource type="Script" path="res://models/choice_variant.gd" id="2_eah4k"]
+[ext_resource type="Script" path="res://models/choice.gd" id="3_4jeiy"]
+
+[sub_resource type="Resource" id="Resource_36m1a"]
+script = ExtResource("1_mxs04")
+_stat_type = 4
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Resource_oe4r2"]
+script = ExtResource("1_mxs04")
+_stat_type = 6
+_flat_bonus = -1
+
+[sub_resource type="Resource" id="Resource_33cn8"]
+script = ExtResource("2_eah4k")
+_condition = 8
+_explanation = "La bourse ne suffit pas : ton job du soir paie le reste."
+
+[sub_resource type="Resource" id="Resource_xl6kd"]
+script = ExtResource("2_eah4k")
+_condition = 13
+_explanation = "Hors UE : tes heures de travail sont limitées par la loi."
+
+[resource]
+script = ExtResource("3_4jeiy")
+_name = "Faire ton service"
+_description = "Ton job du soir, jusqu'à la fermeture."
+_money_impact = 45
+_stats_modifiers = Array[ExtResource("1_mxs04")]([SubResource("Resource_36m1a"), SubResource("Resource_oe4r2")])
+_category = 3
+_moments = 2
+_order = 14
+_conditions = Array[int]([7, 14])
+_explanation = "Ton job paie une partie de tes dépenses."
+_variants = Array[ExtResource("2_eah4k")]([SubResource("Resource_33cn8"), SubResource("Resource_xl6kd")])

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Payer l'amende"
+_description = "Tu payes, tu renouvelles ton abonnement et c'est réglé."
+_money_impact = -50
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -3
+
+[sub_resource type="Resource" id="Mod_1_1"]
+script = ExtResource("1")
+_stat_type = 2
+_multiplier_bonus = -0.02
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Contester l'amende"
+_description = "Lettres, formulaires, attente : tu y passes beaucoup de temps et d'énergie."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0"), SubResource("Mod_1_1")])
+
+[resource]
+script = ExtResource("3")
+_title = "Contrôle dans le tram"
+_description = "Ton abonnement de transport a expiré et un contrôleur monte dans le tram."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

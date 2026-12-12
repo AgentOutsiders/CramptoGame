@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Payer la reprographie"
+_description = "Imprimé, relié, rendu à temps."
+_money_impact = -12
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 2
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Le rendre par mail"
+_description = "Le prof voulait une version papier, et il te le fait remarquer."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
+
+[resource]
+script = ExtResource("3")
+_title = "Impression du dossier"
+_description = "Tu dois rendre un dossier imprimé de 40 pages au prof et l'imprimante de la fac est en panne."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

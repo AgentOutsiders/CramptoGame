@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Payer un plombier"
+_description = "Le plombier débouche tout en un quart d'heure."
+_money_impact = -60
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -4
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Le déboucher toi-même"
+_description = "Des heures les mains dans les tuyaux, et une odeur qui reste."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
+
+[resource]
+script = ExtResource("3")
+_title = "Évier bouché"
+_description = "L'évier est bouché et l'eau ne s'écoule plus."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])

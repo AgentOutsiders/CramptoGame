@@ -15,11 +15,11 @@
 [ext_resource type="Texture2D" path="res://assets/ui/menu/nav_confirm.png" id="4_nav_confirm"]
 [ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/nav_confirm_highlight.png" id="4_nav_confirm_highlight"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_finite"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_semester"]
 atlas = ExtResource("2_obj2")
 region = Rect2(0, 0, 454, 233)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_infinite"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_year"]
 atlas = ExtResource("2_obj3")
 region = Rect2(0, 0, 382, 313)
 
@@ -71,23 +71,23 @@ modulate_color = Color(0.85, 0.85, 0.82, 1)
 texture = ExtResource("4_nav_confirm_highlight")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mode_normal"]
-content_margin_left = 52.0
+content_margin_left = 16.0
 content_margin_top = 30.0
-content_margin_right = 52.0
+content_margin_right = 16.0
 content_margin_bottom = 30.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mode_hover"]
-content_margin_left = 52.0
+content_margin_left = 16.0
 content_margin_top = 30.0
-content_margin_right = 52.0
+content_margin_right = 16.0
 content_margin_bottom = 30.0
 texture = ExtResource("4_mode_highlight")
 modulate_color = Color(1, 1, 1, 0.45)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mode_selected"]
-content_margin_left = 52.0
+content_margin_left = 16.0
 content_margin_top = 30.0
-content_margin_right = 52.0
+content_margin_right = 16.0
 content_margin_bottom = 30.0
 texture = ExtResource("4_mode_highlight")
 
@@ -148,35 +148,34 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 120
 
-[node name="FiniteColumn" type="VBoxContainer" parent="CenterContainer/MainContainer/HBoxContainer" unique_id=1700000011]
+[node name="SemesterColumn" type="VBoxContainer" parent="CenterContainer/MainContainer/HBoxContainer" unique_id=1700000011]
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="FinitePanel" type="PanelContainer" parent="CenterContainer/MainContainer/HBoxContainer/FiniteColumn" unique_id=1234498176]
+[node name="SemesterPanel" type="PanelContainer" parent="CenterContainer/MainContainer/HBoxContainer/SemesterColumn" unique_id=1234498176]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(560, 560)
+custom_minimum_size = Vector2(560, 640)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_card1")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainContainer/HBoxContainer/FiniteColumn/FinitePanel" unique_id=1416985352]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainContainer/HBoxContainer/SemesterColumn/SemesterPanel" unique_id=1416985352]
 layout_mode = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="FiniteImage" type="TextureRect" parent="CenterContainer/MainContainer/HBoxContainer/FiniteColumn/FinitePanel/VBoxContainer" unique_id=1568790383]
+[node name="SemesterImage" type="TextureRect" parent="CenterContainer/MainContainer/HBoxContainer/SemesterColumn/SemesterPanel/VBoxContainer" unique_id=1568790383]
 texture_filter = 2
 custom_minimum_size = Vector2(290, 190)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = SubResource("AtlasTexture_finite")
+texture = SubResource("AtlasTexture_semester")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FiniteButton" type="Button" parent="CenterContainer/MainContainer/HBoxContainer/FiniteColumn/FinitePanel/VBoxContainer" unique_id=967814865]
+[node name="SemesterButton" type="Button" parent="CenterContainer/MainContainer/HBoxContainer/SemesterColumn/SemesterPanel/VBoxContainer" unique_id=967814865]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_colors/font_hover_color = Color(0.11, 0.14, 0.3, 1)
@@ -184,62 +183,61 @@ theme_override_colors/font_focus_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_colors/font_pressed_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_fonts/font = ExtResource("3_cxk78")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mode_normal")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mode_hover")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mode_selected")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_mode_selected")
 toggle_mode = true
-text = "Mode fini"
+text = "Mode semestre"
 
-[node name="FiniteDescriptionMargin" type="MarginContainer" parent="CenterContainer/MainContainer/HBoxContainer/FiniteColumn/FinitePanel/VBoxContainer"]
+[node name="SemesterDescriptionMargin" type="MarginContainer" parent="CenterContainer/MainContainer/HBoxContainer/SemesterColumn/SemesterPanel/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_bottom = 40
 
-[node name="FiniteDescriptionLabel" type="Label" parent="CenterContainer/MainContainer/HBoxContainer/FiniteColumn/FinitePanel/VBoxContainer/FiniteDescriptionMargin"]
+[node name="SemesterDescriptionLabel" type="Label" parent="CenterContainer/MainContainer/HBoxContainer/SemesterColumn/SemesterPanel/VBoxContainer/SemesterDescriptionMargin"]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 0.8)
 theme_override_constants/line_spacing = 6
 theme_override_fonts/font = ExtResource("3_cxk78")
 theme_override_font_sizes/font_size = 25
-text = "Passe ton année sans craquer, du mois de septembre à juin."
+text = "Réussis ton premier semestre, de la rentrée de septembre jusqu'à Noël."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="InfiniteColumn" type="VBoxContainer" parent="CenterContainer/MainContainer/HBoxContainer" unique_id=1700000012]
+[node name="YearColumn" type="VBoxContainer" parent="CenterContainer/MainContainer/HBoxContainer" unique_id=1700000012]
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="InfinitePanel" type="PanelContainer" parent="CenterContainer/MainContainer/HBoxContainer/InfiniteColumn" unique_id=599295634]
+[node name="YearPanel" type="PanelContainer" parent="CenterContainer/MainContainer/HBoxContainer/YearColumn" unique_id=599295634]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(560, 560)
+custom_minimum_size = Vector2(560, 640)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_card2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainContainer/HBoxContainer/InfiniteColumn/InfinitePanel" unique_id=240267382]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainContainer/HBoxContainer/YearColumn/YearPanel" unique_id=240267382]
 layout_mode = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="InfiniteImage" type="TextureRect" parent="CenterContainer/MainContainer/HBoxContainer/InfiniteColumn/InfinitePanel/VBoxContainer" unique_id=817752923]
+[node name="YearImage" type="TextureRect" parent="CenterContainer/MainContainer/HBoxContainer/YearColumn/YearPanel/VBoxContainer" unique_id=817752923]
 texture_filter = 2
 custom_minimum_size = Vector2(290, 190)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = SubResource("AtlasTexture_infinite")
+texture = SubResource("AtlasTexture_year")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="InfiniteButton" type="Button" parent="CenterContainer/MainContainer/HBoxContainer/InfiniteColumn/InfinitePanel/VBoxContainer" unique_id=589879503]
+[node name="YearButton" type="Button" parent="CenterContainer/MainContainer/HBoxContainer/YearColumn/YearPanel/VBoxContainer" unique_id=589879503]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_colors/font_hover_color = Color(0.11, 0.14, 0.3, 1)
@@ -247,29 +245,29 @@ theme_override_colors/font_focus_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_colors/font_pressed_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_fonts/font = ExtResource("3_cxk78")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mode_normal")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mode_hover")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mode_selected")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_mode_selected")
 toggle_mode = true
-text = "Mode infini"
+text = "Mode année"
 
-[node name="InfiniteDescriptionMargin" type="MarginContainer" parent="CenterContainer/MainContainer/HBoxContainer/InfiniteColumn/InfinitePanel/VBoxContainer"]
+[node name="YearDescriptionMargin" type="MarginContainer" parent="CenterContainer/MainContainer/HBoxContainer/YearColumn/YearPanel/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_bottom = 40
 
-[node name="InfiniteDescriptionLabel" type="Label" parent="CenterContainer/MainContainer/HBoxContainer/InfiniteColumn/InfinitePanel/VBoxContainer/InfiniteDescriptionMargin"]
+[node name="YearDescriptionLabel" type="Label" parent="CenterContainer/MainContainer/HBoxContainer/YearColumn/YearPanel/VBoxContainer/YearDescriptionMargin"]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 0.8)
 theme_override_constants/line_spacing = 6
 theme_override_fonts/font = ExtResource("3_cxk78")
 theme_override_font_sizes/font_size = 25
-text = "Enchaîne les années, le minimum à avoir monte chaque année."
+text = "Enchaîne les deux semestres, de septembre à juin. Le second est plus exigeant."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

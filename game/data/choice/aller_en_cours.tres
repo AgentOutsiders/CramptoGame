@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="Choice" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1_dqxf5"]
+[ext_resource type="Script" path="res://models/choice_variant.gd" id="2_dq34e"]
+[ext_resource type="Script" path="res://models/choice.gd" id="3_q8wqp"]
+
+[sub_resource type="Resource" id="Resource_olp0l"]
+script = ExtResource("1_dqxf5")
+_flat_bonus = 1
+
+[sub_resource type="Resource" id="Resource_utg1k"]
+script = ExtResource("1_dqxf5")
+_stat_type = 1
+_flat_bonus = 1
+
+[sub_resource type="Resource" id="Resource_w8fyn"]
+script = ExtResource("1_dqxf5")
+_stat_type = 3
+_multiplier_bonus = 0.01
+
+[sub_resource type="Resource" id="Resource_lrxrv"]
+script = ExtResource("1_dqxf5")
+_stat_type = 4
+_multiplier_bonus = -0.01
+
+[sub_resource type="Resource" id="Resource_l0qob"]
+script = ExtResource("1_dqxf5")
+_flat_bonus = 1
+
+[sub_resource type="Resource" id="Resource_ny6cg"]
+script = ExtResource("1_dqxf5")
+_stat_type = 1
+_flat_bonus = 1
+
+[sub_resource type="Resource" id="Resource_3sn55"]
+script = ExtResource("1_dqxf5")
+_stat_type = 3
+_multiplier_bonus = 0.01
+
+[sub_resource type="Resource" id="Resource_jbv57"]
+script = ExtResource("1_dqxf5")
+_stat_type = 4
+_multiplier_bonus = -0.03
+
+[sub_resource type="Resource" id="Resource_xd7qr"]
+script = ExtResource("2_dq34e")
+_condition = 12
+_description = "Une heure de RER à l'aller, une heure au retour."
+_explanation = "Tu vis loin de la fac : chaque cours te coûte du sommeil."
+_has_own_effects = true
+_stats_modifiers = Array[ExtResource("1_dqxf5")]([SubResource("Resource_l0qob"), SubResource("Resource_ny6cg"), SubResource("Resource_3sn55"), SubResource("Resource_jbv57")])
+
+[sub_resource type="Resource" id="Resource_ck68o"]
+script = ExtResource("1_dqxf5")
+_flat_bonus = 1
+
+[sub_resource type="Resource" id="Resource_f0akx"]
+script = ExtResource("1_dqxf5")
+_stat_type = 3
+_multiplier_bonus = 0.01
+
+[sub_resource type="Resource" id="Resource_h86i1"]
+script = ExtResource("1_dqxf5")
+_stat_type = 4
+_multiplier_bonus = -0.01
+
+[sub_resource type="Resource" id="Resource_1odde"]
+script = ExtResource("2_dq34e")
+_condition = 10
+_explanation = "Le prof parle vite : en français, tu ne saisis pas encore tout."
+_has_own_effects = true
+_stats_modifiers = Array[ExtResource("1_dqxf5")]([SubResource("Resource_ck68o"), SubResource("Resource_f0akx"), SubResource("Resource_h86i1")])
+
+[resource]
+script = ExtResource("3_q8wqp")
+_name = "Aller en cours"
+_description = "Tu suis le cours et tu prends des notes."
+_stats_modifiers = Array[ExtResource("1_dqxf5")]([SubResource("Resource_olp0l"), SubResource("Resource_utg1k"), SubResource("Resource_w8fyn"), SubResource("Resource_lrxrv")])
+_category = 1
+_moments = 1
+_explanation = "Suivre le cours prépare le contrôle du vendredi."
+_variants = Array[ExtResource("2_dq34e")]([SubResource("Resource_xd7qr"), SubResource("Resource_1odde")])

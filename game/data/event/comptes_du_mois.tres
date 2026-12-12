@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Event" format=3]
+
+[ext_resource type="Script" path="res://models/stat/stat_modifier.gd" id="1"]
+[ext_resource type="Script" path="res://models/choice.gd" id="2"]
+[ext_resource type="Script" path="res://models/event.gd" id="3"]
+[ext_resource type="Resource" path="res://data/item/calculator.tres" id="4"]
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("2")
+_name = "Sortir ta calculatrice"
+_description = "Avec ta calculatrice, tes comptes sont faits en dix minutes."
+_money_impact = 0
+_required_item = ExtResource("4")
+
+[sub_resource type="Resource" id="Mod_1_0"]
+script = ExtResource("1")
+_stat_type = 6
+_flat_bonus = -3
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("2")
+_name = "Calculer à la main"
+_description = "Tu y passes des heures et tu te trompes plusieurs fois."
+_money_impact = 0
+_stats_modifiers = Array[ExtResource("1")]([SubResource("Mod_1_0")])
+
+[resource]
+script = ExtResource("3")
+_title = "Comptes du mois"
+_description = "Ton compte en banque ne tombe pas juste et il faut refaire tous les calculs du mois."
+_choices = Array[ExtResource("2")]([SubResource("Choice_0"), SubResource("Choice_1")])
