@@ -6,12 +6,12 @@
 
 [sub_resource type="Resource" id="Mod_0"]
 script = ExtResource("1")
-_stat_type = 3
+_stat_type = 2
 _multiplier_bonus = 0.15
 
 [sub_resource type="Resource" id="Mod_1"]
 script = ExtResource("1")
-_stat_type = 6
+_stat_type = 5
 _flat_bonus = 2
 
 [resource]

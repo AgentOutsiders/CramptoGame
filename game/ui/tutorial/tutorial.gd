@@ -45,8 +45,8 @@ func _ready() -> void:
 		"%d fois par semaine, un [color=%s]imprévu[/color] arrive avant ton choix : un téléphone cassé, une invitation...\n\n" % [GameManager.IMPREVUS_PER_WEEK, KEY_COLOR]
 		+ "À toi de décider comment réagir. Certaines réponses coûtent de l'argent, d'autres ton moral."))
 	pages.append(_make_page("test.png", "Le contrôle du vendredi",
-		"Le vendredi après-midi, tu passes un [color=%s]contrôle[/color]. Plus tes stats de scolarité sont hautes, plus tu as de chances d'avoir la moyenne.\n\n" % KEY_COLOR
-		+ "À la fin du semestre, ta moyenne doit atteindre [color=%s]%d/20[/color]." % [KEY_COLOR, int(GameManager.SEMESTER_PASS_AVERAGE)]))
+		"Le vendredi après-midi, tu passes un [color=%s]contrôle[/color] : il faut au moins [color=%s]%d/20[/color] de scolarité, sinon la partie s'arrête.\n\n" % [KEY_COLOR, KEY_COLOR, int(FridayTest.PASS_SCORE)]
+		+ "Ta scolarité dépend de tes connaissances, multipliées par ta méthodologie et ton assiduité. Tu as toute la semaine pour la faire monter."))
 	pages.append(_make_page("weekend.png", "Le week-end",
 		"Le week-end, tu es dans ta chambre : clique sur un objet.\n\n"
 		+ "Les livres, le manteau et le lit te font [color=%s]réviser[/color], [color=%s]sortir[/color] ou [color=%s]te reposer[/color], puis le week-end se termine.\n\n" % [KEY_COLOR, KEY_COLOR, KEY_COLOR]

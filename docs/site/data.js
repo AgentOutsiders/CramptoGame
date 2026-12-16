@@ -33,7 +33,7 @@ const GAME_DATA = {
    "id": 2,
    "name": "Inès",
    "mobility": 0,
-   "description": "Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux, à une heure de la fac. Pour un stage, son nom lui ferme parfois des portes.",
+   "description": "Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux, à une heure de la fac. Le soir, sa famille compte aussi sur elle.",
    "stats": {
     "science": 55,
     "literature": 65,
@@ -87,7 +87,7 @@ const GAME_DATA = {
    "id": 4,
    "name": "Moussa",
    "mobility": 1,
-   "description": "Moussa est arrivé du Sénégal à 12 ans et a eu son bac ici. Il aide sa mère à la maison et doit renouveler son titre de séjour.",
+   "description": "Moussa est arrivé du Sénégal à 12 ans et a eu son bac ici. Il aide sa mère à la maison. Hors UE, il doit renouveler son titre de séjour.",
    "stats": {
     "science": 60,
     "literature": 50,
@@ -114,7 +114,7 @@ const GAME_DATA = {
    "id": 5,
    "name": "Diego",
    "mobility": 2,
-   "description": "Diego est venu de Colombie après le bac. Il apprend encore le français et ses parents ont vidé leurs économies pour ses études.",
+   "description": "Diego vient de Colombie et apprend encore le français. Ses parents ont vidé leurs économies. Hors UE, il doit renouveler son titre de séjour.",
    "stats": {
     "science": 70,
     "literature": 30,
@@ -141,7 +141,7 @@ const GAME_DATA = {
    "id": 6,
    "name": "Linh",
    "mobility": 2,
-   "description": "Linh est venue du Vietnam après le bac avec une bourse. Forte en sciences, elle se sent seule et doit garder de bonnes notes.",
+   "description": "Linh vient du Vietnam avec une bourse au mérite : elle doit garder de bonnes notes. Hors UE, elle doit renouveler son titre de séjour.",
    "stats": {
     "science": 75,
     "literature": 35,
@@ -270,7 +270,7 @@ const GAME_DATA = {
      "condition": "HAS_CROUS_SCHOLARSHIP",
      "name": "",
      "description": "",
-     "explanation": "Boursier CROUS : tes absences sont comptées et peuvent coûter ta bourse.",
+     "explanation": "Tu récupères, mais tu rates le cours : le contrôle sera plus dur, et l'absence compte pour ta bourse CROUS.",
      "ownEffects": false,
      "money": 0,
      "effects": []
@@ -304,7 +304,7 @@ const GAME_DATA = {
      "condition": "HAS_CROUS_SCHOLARSHIP",
      "name": "",
      "description": "",
-     "explanation": "Boursier CROUS : tes absences sont comptées et peuvent coûter ta bourse.",
+     "explanation": "Tu avances à ton rythme, mais c'est quand même une absence : elle compte pour ta bourse CROUS.",
      "ownEffects": false,
      "money": 0,
      "effects": []

@@ -10,13 +10,13 @@ _flat_bonus = 1
 
 [sub_resource type="Resource" id="Resource_awv6w"]
 script = ExtResource("1_dp8up")
-_stat_type = 2
+_stat_type = 1
 _multiplier_bonus = 0.02
 
 [sub_resource type="Resource" id="Resource_7mcva"]
 script = ExtResource("2_ioxx2")
 _condition = 8
-_explanation = "Boursier CROUS : tes absences sont comptées et peuvent coûter ta bourse."
+_explanation = "Tu avances à ton rythme, mais c'est quand même une absence : elle compte pour ta bourse CROUS."
 
 [resource]
 script = ExtResource("3_otaer")

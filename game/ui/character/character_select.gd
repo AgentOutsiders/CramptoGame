@@ -65,9 +65,6 @@ func _ready() -> void:
 	load_characters()
 	build_thumbnails()
 
-	# The game is not started yet: the grades of an old game are removed, so the average shows "-"
-	GameManager.test_grades.clear()
-
 	# When a button is pressed, we call its function written below
 	back_button.pressed.connect(_on_back_pressed)
 	confirm_button.pressed.connect(_on_confirm_pressed)

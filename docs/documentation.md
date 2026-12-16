@@ -361,7 +361,8 @@ Un même choix peut changer de nom, de texte ou d'effets selon la situation du p
 | Livrer des repas | Paie son loyer | « Ton loyer, c'est toi qui le paies : chaque livraison compte. » | Antoine, Diego, Linh |
 | Livrer des repas | Loyer payé par les parents | « Tes parents paient ton loyer : travailler est un choix, pas une obligation. » | Elena |
 | Livrer des repas | Vit chez ses parents | « Tu vis chez tes parents : cet argent est un plus, pas une obligation. » | Inès, Moussa |
-| Sécher pour dormir, Réviser à la BU | Bourse CROUS | « Boursier CROUS : tes absences sont comptées et peuvent coûter ta bourse. » | Antoine |
+| Sécher pour dormir | Bourse CROUS | « Tu récupères, mais tu rates le cours : le contrôle sera plus dur, et l'absence compte pour ta bourse CROUS. » | Antoine |
+| Réviser à la BU | Bourse CROUS | « Tu avances à ton rythme, mais c'est quand même une absence : elle compte pour ta bourse CROUS. » | Antoine |
 | Faire ton service | Bourse CROUS | « La bourse ne suffit pas : ton job du soir paie le reste. » | Antoine |
 | Faire ton service | Hors UE | « Hors UE : tes heures de travail sont limitées par la loi. » | Moussa |
 
@@ -638,7 +639,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 ![Briefing d'Inès](images/briefing_2.jpg)
 
-> « Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux, à une heure de la fac. Pour un stage, son nom lui ferme parfois des portes. »
+> « Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux, à une heure de la fac. Le soir, sa famille compte aussi sur elle. »
 
 **Statut :** française, vit chez ses parents, pas de bourse, pas de job fixe.
 
@@ -649,7 +650,6 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 - **Le trajet** : chaque cours lui coûte Sommeil −0,03 au lieu de −0,01. Assister à tous les cours use son sommeil, donc son moral.
 - **La famille compte sur elle** : « Appeler ta famille » devient « Aider à la maison » (Vie sociale +2 mais Loisirs −1).
 - Son moral de départ est correct (47) et l'argent n'est pas un problème. Sa difficulté est la **fatigue**.
-- La discrimination à l'embauche évoquée dans sa description n'a pas encore de traduction dans les règles (voir [Points ouverts](#14-points-ouverts)).
 
 **Conseil de jeu :** placer des « Dormir tôt » régulièrement pour compenser le trajet.
 
@@ -676,7 +676,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 ![Briefing de Moussa](images/briefing_4.jpg)
 
-> « Moussa est arrivé du Sénégal à 12 ans et a eu son bac ici. Il aide sa mère à la maison et doit renouveler son titre de séjour. »
+> « Moussa est arrivé du Sénégal à 12 ans et a eu son bac ici. Il aide sa mère à la maison. Hors UE, il doit renouveler son titre de séjour. »
 
 **Statut :** sénégalais, hors UE, vit chez sa mère et participe aux frais, job du soir.
 
@@ -696,7 +696,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 ![Briefing de Diego](images/briefing_5.jpg)
 
-> « Diego est venu de Colombie après le bac. Il apprend encore le français et ses parents ont vidé leurs économies pour ses études. »
+> « Diego vient de Colombie et apprend encore le français. Ses parents ont vidé leurs économies. Hors UE, il doit renouveler son titre de séjour. »
 
 **Statut :** colombien, hors UE, paie son loyer, pas de job fixe, famille en Colombie.
 
@@ -716,7 +716,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 ![Briefing de Linh](images/briefing_6.jpg)
 
-> « Linh est venue du Vietnam après le bac avec une bourse. Forte en sciences, elle se sent seule et doit garder de bonnes notes. »
+> « Linh vient du Vietnam avec une bourse au mérite : elle doit garder de bonnes notes. Hors UE, elle doit renouveler son titre de séjour. »
 
 **Statut :** vietnamienne, hors UE, paie son loyer, bourse au mérite, famille au Vietnam.
 
@@ -884,7 +884,7 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 ## 14. Points ouverts
 
 - **Mode année** : les détails restent à décider (ce qui change au second semestre au-delà du −1 point aux contrôles, deuxième titre de séjour, nouveaux décors…).
-- **Événements propres aux personnages** : les 24 anciens événements personnalisés ont été supprimés à l'étape (e). Leurs idées (bourse en retard, garant, chute du peso, cours trop rapide…) sont en partie devenues des règles. Les fichiers restent dans l'historique git. La discrimination évoquée dans la description d'Inès n'a pas encore de règle.
+- **Événements propres aux personnages** : les 24 anciens événements personnalisés ont été supprimés à l'étape (e). Leurs idées (bourse en retard, garant, chute du peso, cours trop rapide…) sont en partie devenues des règles. Les fichiers restent dans l'historique git.
 - **« Semaine sans loisirs »** : une idée non retenue, car le week-end devait rester inchangé.
 - **Boutique** : elle n'a pas encore le style final.
 - **README** : il décrit encore l'ancienne version (quatre personnages, une année, un mode infini) et doit être mis à jour.

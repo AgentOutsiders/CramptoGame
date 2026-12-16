@@ -157,13 +157,13 @@ theme_override_font_sizes/font_size = 48
 text = "Contrôle"
 horizontal_alignment = 1
 
-[node name="ChanceTitleLabel" type="Label" parent="PapersHBoxContainer/SheetPanel/SheetVBoxContainer"]
+[node name="ScoreTitleLabel" type="Label" parent="PapersHBoxContainer/SheetPanel/SheetVBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_font_sizes/font_size = 26
-text = "Chance d'avoir la moyenne"
+text = "Ta scolarité"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -173,7 +173,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_font_sizes/font_size = 64
-text = "49 %"
+text = "12,4/20"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -183,7 +183,7 @@ custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.4, 0.55, 1)
 theme_override_font_sizes/font_size = 20
-text = "Plus tes stats de scolarité sont hautes, plus tu as de chances d'avoir une bonne note."
+text = "Il faut au moins 10/20 pour réussir le contrôle. Sinon, la partie s'arrête."
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -204,7 +204,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_font_sizes/font_size = 34
-text = "Relevé de notes"
+text = "Relevé des contrôles"
 horizontal_alignment = 1
 
 [node name="GradesGridContainer" type="GridContainer" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
@@ -219,7 +219,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_font_sizes/font_size = 30
-text = "Moyenne : 12,0/20"
+text = "Contrôles réussis : 3/16"
 horizontal_alignment = 1
 
 [node name="MinimumLabel" type="Label" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
@@ -228,7 +228,7 @@ custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.4, 0.55, 1)
 theme_override_font_sizes/font_size = 22
-text = "10/20 de moyenne en semaine 16 pour valider le semestre."
+text = "Chaque vendredi, il faut au moins 10/20 de scolarité."
 horizontal_alignment = 1
 autowrap_mode = 3
 

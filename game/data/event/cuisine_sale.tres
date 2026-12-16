@@ -15,12 +15,12 @@ _is_item_used_up = true
 
 [sub_resource type="Resource" id="Mod_1_0"]
 script = ExtResource("1")
-_stat_type = 6
+_stat_type = 5
 _flat_bonus = -3
 
 [sub_resource type="Resource" id="Mod_1_1"]
 script = ExtResource("1")
-_stat_type = 4
+_stat_type = 3
 _multiplier_bonus = -0.02
 
 [sub_resource type="Resource" id="Choice_1"]

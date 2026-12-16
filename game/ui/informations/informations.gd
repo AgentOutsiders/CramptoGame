@@ -19,15 +19,13 @@ const CHANGE_COLOR: Color = Color(1, 0.65, 0.2)
 
 # gauge of each stat
 @onready var _bars: Dictionary = {
-	StatType.Type.SCIENTIFIC: $StatsVBox/StatsGrid/ScienceProgressBar,
-	StatType.Type.LITERATURE: $StatsVBox/StatsGrid/LiteratureProgressBar,
+	StatType.Type.KNOWLEDGE: $StatsVBox/StatsGrid/KnowledgeProgressBar,
 	StatType.Type.SOCIAL_LIFE: $StatsVBox/StatsGrid/SocialLifeProgressBar,
 	StatType.Type.LEISURE: $StatsVBox/StatsGrid/HobbyProgressBar,
 }
 # label that shows the value of each stat (gauges and multipliers)
 @onready var _labels: Dictionary = {
-	StatType.Type.SCIENTIFIC: $StatsVBox/StatsGrid/SciencePercentLabel,
-	StatType.Type.LITERATURE: $StatsVBox/StatsGrid/LiteraturePercentLabel,
+	StatType.Type.KNOWLEDGE: $StatsVBox/StatsGrid/KnowledgePercentLabel,
 	StatType.Type.SOCIAL_LIFE: $StatsVBox/StatsGrid/SocialLifePercentLabel,
 	StatType.Type.LEISURE: $StatsVBox/StatsGrid/HobbyPercentLabel,
 	StatType.Type.METHODOLOGY: $MultipliersVBox/MultipliersGrid/MethodologyValueLabel,
@@ -52,12 +50,11 @@ func _ready() -> void:
 		else:
 			_labels[type].custom_minimum_size.x = _percent_label_min_width
 	# test values, replaced by the player's values with set_values() (see Shop.setup())
-	set_stats(65, 40, 80, 25)
+	set_stats(55, 80, 25)
 	set_multipliers(1.2, 0.8, 1.5)
 
-func set_stats(science: float, literature: float, social_life: float, hobby: float) -> void:
-	_values[StatType.Type.SCIENTIFIC] = science
-	_values[StatType.Type.LITERATURE] = literature
+func set_stats(knowledge: float, social_life: float, hobby: float) -> void:
+	_values[StatType.Type.KNOWLEDGE] = knowledge
 	_values[StatType.Type.SOCIAL_LIFE] = social_life
 	_values[StatType.Type.LEISURE] = hobby
 	_update_bars()

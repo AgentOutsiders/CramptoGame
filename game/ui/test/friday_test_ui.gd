@@ -1,6 +1,7 @@
 # Screen of the Friday test, between the Friday morning and the Friday evening
-# First it shows the chance to get 10/20, which depends on the school stats of the player,
-# then the player takes the test: the grade is stamped on the copy, and the report of the semester is updated
+# First it shows the school score of the player, computed from their school stats,
+# then the player takes the test: it is passed with at least 10/20, otherwise the game is lost
+# The result is stamped on the copy, and the report of the semester is updated
 extends Control
 
 # Ink colors on the paper: blue pen for the texts, green and red for a good or a bad grade
@@ -12,7 +13,7 @@ const LOSS_COLOR: Color = Color(0.75, 0.2, 0.2)
 const RED_PEN_COLOR: Color = Color(0.72, 0.13, 0.13)
 const REPORT_FONT_SIZE: int = 22
 # Times of the animations, in seconds
-const CHANCE_COUNT_TIME: float = 0.8
+const SCORE_COUNT_TIME: float = 0.8
 const WRITING_TIME: float = 0.9
 const STAMP_TIME: float = 0.35
 
@@ -23,9 +24,9 @@ const STAMP_TIME: float = 0.35
 @onready var situation_tag: SituationTag = %SituationTag
 @onready var papers_container: HBoxContainer = %PapersHBoxContainer
 @onready var sheet_panel: PanelContainer = %SheetPanel
-# Text above the big number: "Chance d'avoir la moyenne", then the comment of the teacher
-@onready var chance_title_label: Label = %ChanceTitleLabel
-# Big number in the middle of the copy: the chance before the test, then the grade
+# Text above the big number: "Ta scolarité", then the comment of the teacher
+@onready var score_title_label: Label = %ScoreTitleLabel
+# Big number in the middle of the copy: the school score, then the result of the test
 @onready var grade_label: Label = %GradeLabel
 @onready var info_label: Label = %InfoLabel
 @onready var report_title_label: Label = %ReportTitleLabel
@@ -35,10 +36,12 @@ const STAMP_TIME: float = 0.35
 @onready var action_button: Button = %ActionButton
 @onready var screen_intro: ScreenIntro = %ScreenIntro
 
-# Chance to get 10/20 with the stats of the player, computed once when the screen opens
-var chance: float = 0.0
-# True once the test is done: the button then goes back to the Friday evening
+# School score of the player, computed once when the screen opens
+var score: float = 0.0
+# True once the test is done: the button then goes back to the Friday evening, or to the end screen
 var is_test_done: bool = false
+# True when the test is passed
+var is_test_passed: bool = false
 # True while an animation runs, the button does nothing during this time
 var is_busy: bool = false
 
@@ -65,74 +68,73 @@ func _ready() -> void:
 	situation_tag.show_situation()
 	situation_tag.place_under(money_tag)
 
-	# The chance is written big, on a highlighter stroke
-	chance = FridayTest.get_current_chance()
+	# The school score is written big, on a highlighter stroke
+	score = GameManager.get_school_score()
+	score_title_label.text = "Ta scolarité"
 	grade_label.add_theme_stylebox_override("normal", _make_highlight_box(12))
-	_write_chance(0.0)
-	info_label.text = "Plus tes stats de scolarité sont hautes, plus tu as de chances d'avoir une bonne note."
-	if GameManager.current_semester >= 2:
-		info_label.text += " Au second semestre, les contrôles sont plus exigeants."
+	_write_score(0.0)
+	info_label.text = "Il faut au moins %d/20 pour réussir le contrôle. Sinon, la partie s'arrête." % int(FridayTest.PASS_SCORE)
 	_fill_report(false)
 
-	# "Contrôle" is shown first, then the papers appear and the chance counts up to its value
+	# "Contrôle" is shown first, then the papers appear and the score counts up to its value
 	var nodes_to_reveal: Array[Control] = [papers_container, action_button, $ScoresButton]
 	screen_intro.play("Contrôle", nodes_to_reveal)
 	await screen_intro.finished
-	_count_chance()
+	_count_score()
 
 
-# The chance counts up from 0 to its value
-func _count_chance() -> void:
+# The school score counts up from 0 to its value
+func _count_score() -> void:
 	is_busy = true
 	var counter: Tween = create_tween()
-	counter.tween_method(_write_chance, 0.0, chance, CHANCE_COUNT_TIME).set_ease(Tween.EASE_OUT)
+	counter.tween_method(_write_score, 0.0, score, SCORE_COUNT_TIME).set_ease(Tween.EASE_OUT)
 	await counter.finished
 	is_busy = false
 
 
-# Writes the chance to get 10/20, value is between 0 and 1
-func _write_chance(value: float) -> void:
-	grade_label.text = FridayTest.format_chance(value)
+# Writes a school score out of 20
+func _write_score(value: float) -> void:
+	grade_label.text = FridayTest.format_score(value) + "/20"
 
 
-# Writes the grades of the semester on the report, and its average
-# When has_new_grade is true, the last grade is the one of this week and gets a highlight
-func _fill_report(has_new_grade: bool) -> void:
+# Writes the school score of each test of the semester on the report
+# When has_new_score is true, the last score is the one of this week and gets a highlight
+func _fill_report(has_new_score: bool) -> void:
 	for child in grades_grid.get_children():
 		grades_grid.remove_child(child)
 		child.queue_free()
-	report_title_label.text = "Relevé de notes"
+	report_title_label.text = "Relevé des contrôles"
 	if GameManager.selected_mode == GameManager.GameMode.YEAR:
 		report_title_label.text += " · S%d" % GameManager.current_semester
-	var grades: Array[int] = GameManager.test_grades
-	for index in range(grades.size()):
+	var scores: Array[float] = GameManager.test_scores
+	for index in range(scores.size()):
 		var week_text: String = "Semaine %d" % (index + 1)
-		var grade_text: String = "%d/20" % grades[index]
-		var color: Color = INK_COLOR if grades[index] >= FridayTest.PASS_GRADE else LOSS_COLOR
+		var score_text: String = FridayTest.format_score(scores[index]) + "/20"
+		var color: Color = INK_COLOR if FridayTest.is_passing(scores[index]) else LOSS_COLOR
 		grades_grid.add_child(_make_label(week_text, REPORT_FONT_SIZE, SOFT_INK_COLOR))
-		var grade_value: Label = _make_label(grade_text, REPORT_FONT_SIZE, color)
-		grade_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		grade_value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grades_grid.add_child(grade_value)
-		if has_new_grade and index == grades.size() - 1:
-			grade_value.add_theme_stylebox_override("normal", _make_highlight_box(0))
-	if grades.is_empty():
-		var empty_label: Label = _make_label("Pas encore de note.", REPORT_FONT_SIZE, SOFT_INK_COLOR)
+		var score_value: Label = _make_label(score_text, REPORT_FONT_SIZE, color)
+		score_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		score_value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grades_grid.add_child(score_value)
+		if has_new_score and index == scores.size() - 1:
+			score_value.add_theme_stylebox_override("normal", _make_highlight_box(0))
+	if scores.is_empty():
+		var empty_label: Label = _make_label("Pas encore de contrôle.", REPORT_FONT_SIZE, SOFT_INK_COLOR)
 		grades_grid.add_child(empty_label)
 
-	_write_average()
-	minimum_label.text = "Il faut %d/20 de moyenne en semaine %d pour valider le semestre." % [GameManager.SEMESTER_PASS_AVERAGE, GameManager.SEMESTER_DURATION_WEEKS]
+	# The number of tests passed, out of the tests of the semester
+	average_label.text = "Contrôles réussis : %d/%d" % [_count_passed(scores), GameManager.SEMESTER_DURATION_WEEKS]
+	average_label.add_theme_color_override("font_color", INK_COLOR)
+	minimum_label.text = "Chaque vendredi, il faut au moins %d/20 de scolarité." % int(FridayTest.PASS_SCORE)
 
 
-# Writes the average of the semester: red under 10/20, green above
-func _write_average() -> void:
-	if not GameManager.has_test_grades():
-		average_label.text = "Moyenne : -"
-		average_label.add_theme_color_override("font_color", INK_COLOR)
-		return
-	var average: float = GameManager.get_semester_average()
-	average_label.text = "Moyenne : %s/20" % GameManager.format_average(average)
-	average_label.add_theme_color_override("font_color", GAIN_COLOR if average >= GameManager.SEMESTER_PASS_AVERAGE else LOSS_COLOR)
+# Number of tests passed in the given scores
+func _count_passed(scores: Array[float]) -> int:
+	var count: int = 0
+	for value in scores:
+		if FridayTest.is_passing(value):
+			count += 1
+	return count
 
 
 func _on_action_pressed() -> void:
@@ -140,18 +142,21 @@ func _on_action_pressed() -> void:
 	if is_busy:
 		return
 	if is_test_done:
-		# Back to the day screen, for the Friday evening
-		get_tree().change_scene_to_file(GameManager.DAY_SCENE_PATH)
+		if is_test_passed:
+			# Back to the day screen, for the Friday evening
+			get_tree().change_scene_to_file(GameManager.DAY_SCENE_PATH)
+		else:
+			# The school score was under the minimum: the game is lost
+			GameManager.end_run(false, GameManager.DEFEAT_SCHOOL)
 		return
 	_take_test()
 
 
-# The player takes the test: the copy is written, then the grade is stamped in red pen
+# The player takes the test: the copy is written, then the result is stamped in green or red pen
 func _take_test() -> void:
 	is_busy = true
 	action_button.visible = false
-	var grade: int = FridayTest.roll_grade(GameManager.stats, GameManager.current_semester)
-	GameManager.record_test_grade(grade)
+	is_test_passed = GameManager.take_friday_test()
 
 	# The copy shakes a bit while the player writes
 	info_label.text = "Tu écris ta copie..."
@@ -162,10 +167,10 @@ func _take_test() -> void:
 	writing.tween_property(sheet_panel, "rotation", 0.0, 0.05)
 	await writing.finished
 
-	# The grade replaces the chance in the middle of the copy: it comes big and turned, then lands like a stamp
-	grade_label.text = "%d/20" % grade
+	# The result replaces the score in the middle of the copy: it comes big and turned, then lands like a stamp
+	grade_label.text = "Réussi" if is_test_passed else "Échec"
 	# Green pen for a success, red pen under 10/20, with a circle of the same color
-	var pen_color: Color = RED_PEN_COLOR if grade < FridayTest.PASS_GRADE else GAIN_COLOR
+	var pen_color: Color = GAIN_COLOR if is_test_passed else RED_PEN_COLOR
 	grade_label.add_theme_color_override("font_color", pen_color)
 	grade_label.add_theme_stylebox_override("normal", _make_circle_box(pen_color))
 	grade_label.modulate.a = 0.0
@@ -181,9 +186,9 @@ func _take_test() -> void:
 	await stamp.finished
 	AudioManager.play_click()
 
-	# The comment of the teacher replaces the title of the chance, and the text under it explains where the semester is
-	chance_title_label.text = FridayTest.get_comment(grade)
-	chance_title_label.add_theme_color_override("font_color", RED_PEN_COLOR)
+	# The comment of the teacher replaces the title of the score, and the text under it explains where the semester is
+	score_title_label.text = FridayTest.get_comment(score)
+	score_title_label.add_theme_color_override("font_color", RED_PEN_COLOR)
 	info_label.text = _get_semester_text()
 	_fill_report(true)
 	_pop(average_label)
@@ -194,19 +199,16 @@ func _take_test() -> void:
 	is_busy = false
 
 
-# Text under the comment: where the average is compared to the minimum, and what is left
+# Text under the comment: the school score compared to the minimum, and what is left
 func _get_semester_text() -> String:
-	var average: String = GameManager.format_average(GameManager.get_semester_average()) + "/20"
+	var score_text: String = FridayTest.format_score(score) + "/20"
+	if not is_test_passed:
+		return "Avec %s de scolarité, il te manquait des points pour atteindre %d/20 : la partie s'arrête." % [score_text, int(FridayTest.PASS_SCORE)]
 	var weeks_left: int = GameManager.SEMESTER_DURATION_WEEKS - GameManager.current_week
-	var is_passing: bool = GameManager.get_semester_average() >= GameManager.SEMESTER_PASS_AVERAGE
 	if weeks_left <= 0:
-		if is_passing:
-			return "C'était le dernier contrôle : avec %s de moyenne, ton semestre est validé." % average
-		return "C'était le dernier contrôle : avec %s de moyenne, ton semestre n'est pas validé." % average
+		return "C'était le dernier contrôle : avec %s de scolarité, ton semestre est validé." % score_text
 	var tests_left: String = "%d contrôle%s" % [weeks_left, "s" if weeks_left > 1 else ""]
-	if is_passing:
-		return "Ta moyenne est de %s. Encore %s avant la fin du semestre." % [average, tests_left]
-	return "Attention : ta moyenne de %s est sous 10/20. Il reste %s pour remonter." % [average, tests_left]
+	return "Contrôle réussi avec %s de scolarité. Encore %s avant la fin du semestre." % [score_text, tests_left]
 
 
 # Small bounce of a label, to show that its value has changed

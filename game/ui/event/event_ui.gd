@@ -321,7 +321,7 @@ func full_info_choice_setup(choice : Choice) -> void :
 	var text: String = choice.get_description()
 	# In the morning, every choice of the day that is not a class is an absence: the attendance goes down
 	if not is_showing_imprevu and GameManager.is_absence(choice):
-		text += PARAGRAPH_GAP + "[color=%s]Absence en cours :[/color] ce choix compte comme un cours séché, ton assiduité baisse." % ABSENCE_COLOR
+		text += PARAGRAPH_GAP + "[color=%s]Absence en cours :[/color] Ce choix compte comme un cours séché, ton assiduité baisse." % ABSENCE_COLOR
 		text += _get_scholarship_absence_text()
 	if choice.get_explanation() != "":
 		text += PARAGRAPH_GAP + "[color=%s]Pourquoi :[/color] %s" % [WHY_COLOR, choice.get_explanation()]
@@ -343,27 +343,28 @@ func full_info_choice_setup(choice : Choice) -> void :
 	full_info_choice_color_rect.visible = true
 
 
-# Line that says how the choice changes the chance to get 10/20 at the next Friday test,
-# empty when the choice does not change any school stat
+# Line that says how the choice changes the school score checked at the next Friday test,
+# empty when the choice does not change the school score
 func _get_test_text(choice: Choice) -> String:
 	# After the last test of the semester, there is no next test to talk about
 	if GameManager.is_test_done_this_week and GameManager.current_week >= GameManager.SEMESTER_DURATION_WEEKS:
 		return ""
 	var effects: Array[StatModifier] = GameManager.get_choice_effects(choice, not is_showing_imprevu)
-	# The line is shown as soon as the school level changes, even when the percentage stays the same,
-	# for example at 100 % for a character who starts with high school stats
-	var level_before: float = FridayTest.get_level(GameManager.stats)
-	var level_after: float = FridayTest.get_level(GameManager.get_stats_after(effects))
-	if is_equal_approx(level_before, level_after):
+	var score_before: float = GameManager.get_school_score()
+	var score_after: float = FridayTest.get_score_after(effects)
+	if is_equal_approx(score_before, score_after):
 		return ""
-	var before: String = FridayTest.format_chance(FridayTest.get_current_chance())
-	var after: String = FridayTest.format_chance(FridayTest.get_chance_after(effects))
 	var test_name: String = "Contrôle de vendredi"
 	if GameManager.is_test_done_this_week:
 		test_name = "Contrôle de la semaine prochaine"
 	elif GameManager.current_day == GameManager.TEST_DAY:
 		test_name = "Contrôle de cet après-midi"
-	return PARAGRAPH_GAP + "[color=%s]%s :[/color] chance d'avoir la moyenne %s → %s" % [TEST_COLOR, test_name, before, after]
+	# The new score is red when it would not pass the test
+	var after: String = FridayTest.format_score(score_after) + "/20"
+	if not FridayTest.is_passing(score_after):
+		after = "[color=%s]%s[/color]" % [ABSENCE_COLOR, after]
+	return PARAGRAPH_GAP + "[color=%s]%s :[/color] Scolarité %s/20 → %s (il faut %d/20)" % [
+		TEST_COLOR, test_name, FridayTest.format_score(score_before), after, int(FridayTest.PASS_SCORE)]
 
 
 # Writes the category next to the name of the choice, in the color of the category

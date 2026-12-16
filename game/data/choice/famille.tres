@@ -6,22 +6,22 @@
 
 [sub_resource type="Resource" id="Resource_ly01d"]
 script = ExtResource("1_mfkcf")
-_stat_type = 5
+_stat_type = 4
 _flat_bonus = 2
 
 [sub_resource type="Resource" id="Resource_kaifl"]
 script = ExtResource("1_mfkcf")
-_stat_type = 6
+_stat_type = 5
 _flat_bonus = 1
 
 [sub_resource type="Resource" id="Resource_nubuq"]
 script = ExtResource("1_mfkcf")
-_stat_type = 5
+_stat_type = 4
 _flat_bonus = 2
 
 [sub_resource type="Resource" id="Resource_j7pim"]
 script = ExtResource("1_mfkcf")
-_stat_type = 6
+_stat_type = 5
 _flat_bonus = -1
 
 [sub_resource type="Resource" id="Resource_8ukom"]
@@ -35,17 +35,17 @@ _stats_modifiers = Array[ExtResource("1_mfkcf")]([SubResource("Resource_nubuq"),
 
 [sub_resource type="Resource" id="Resource_svyk0"]
 script = ExtResource("1_mfkcf")
-_stat_type = 5
+_stat_type = 4
 _flat_bonus = 3
 
 [sub_resource type="Resource" id="Resource_v0t2q"]
 script = ExtResource("1_mfkcf")
-_stat_type = 6
+_stat_type = 5
 _flat_bonus = 1
 
 [sub_resource type="Resource" id="Resource_2wjoh"]
 script = ExtResource("1_mfkcf")
-_stat_type = 4
+_stat_type = 3
 _multiplier_bonus = -0.02
 
 [sub_resource type="Resource" id="Resource_cn27e"]

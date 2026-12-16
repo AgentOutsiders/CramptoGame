@@ -86,9 +86,10 @@ func _show_scholarship() -> void:
 	elif GameManager.current_week > GameManager.MERIT_REVIEW_WEEK:
 		_set_text(scholarship_label, "maintenue", GOOD_COLOR)
 	else:
-		var is_average_ok: bool = not GameManager.has_test_grades() or GameManager.get_semester_average() >= GameManager.MERIT_MIN_AVERAGE
-		_set_text(scholarship_label, "moy. %d en sem. %d" % [int(GameManager.MERIT_MIN_AVERAGE), GameManager.MERIT_REVIEW_WEEK],
-			GOOD_COLOR if is_average_ok else MEDIUM_COLOR)
+		# Orange while the school score of the moment would not be enough at the test of the review week
+		var is_score_ok: bool = GameManager.get_school_score() >= GameManager.MERIT_MIN_SCORE
+		_set_text(scholarship_label, "scol. %d en sem. %d" % [int(GameManager.MERIT_MIN_SCORE), GameManager.MERIT_REVIEW_WEEK],
+			GOOD_COLOR if is_score_ok else MEDIUM_COLOR)
 
 
 func _set_text(label: Label, text: String, color: Color) -> void:
@@ -158,11 +159,11 @@ func _add_scholarship_lines(box: VBoxContainer) -> void:
 	if GameManager.is_scholarship_reduced:
 		box.add_child(_make_line("  Réduite de moitié jusqu'à la fin du semestre.", TODO_COLOR))
 		return
-	box.add_child(_make_line("  Il faut %d/20 de moyenne à la fin de la semaine %d, sinon elle baisse de moitié." % [int(GameManager.MERIT_MIN_AVERAGE), GameManager.MERIT_REVIEW_WEEK], BUBBLE_TEXT_COLOR))
-	if GameManager.has_test_grades():
-		var average: float = GameManager.get_semester_average()
-		box.add_child(_make_line("  Ta moyenne : %s/20" % GameManager.format_average(average),
-			DONE_COLOR if average >= GameManager.MERIT_MIN_AVERAGE else TODO_COLOR))
+	box.add_child(_make_line("  Il faut %d/20 de scolarité au contrôle de la semaine %d, sinon elle baisse de moitié." % [int(GameManager.MERIT_MIN_SCORE), GameManager.MERIT_REVIEW_WEEK], BUBBLE_TEXT_COLOR))
+	if GameManager.current_week <= GameManager.MERIT_REVIEW_WEEK:
+		var score: float = GameManager.get_school_score()
+		box.add_child(_make_line("  Ta scolarité : %s/20" % FridayTest.format_score(score),
+			DONE_COLOR if score >= GameManager.MERIT_MIN_SCORE else TODO_COLOR))
 
 
 # One line of text of the hover bubble

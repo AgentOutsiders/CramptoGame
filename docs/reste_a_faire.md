@@ -34,7 +34,6 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 |---|---|---|
 | ☐ | Que change le **mode année** au second semestre ? | Aujourd'hui, seul un point de moins aux contrôles change. À décider : un deuxième titre de séjour, de nouveaux décors, d'autres règles… |
 | ☐ | Garder ou ajuster l'**équilibrage** ? | En jouant sérieusement, on gagne avec tout le monde. Antoine est le plus dur en jeu « équilibré » (55 % de victoires). Diego a la moyenne la plus juste (10,9). Voir la partie 12 de la documentation |
-| ☐ | Une règle pour la **discrimination** vécue par Inès ? | Sa description en parle (stages), mais aucune règle du jeu ne la montre encore |
 | ☐ | Le **style final de la boutique** | La boutique n'a pas encore le style des autres écrans |
 | ☐ | Les **anciens événements des personnages** | Les 24 événements propres aux personnages ont été supprimés. Leurs idées sont en partie devenues des règles ; les fichiers restent dans l'historique git |
 

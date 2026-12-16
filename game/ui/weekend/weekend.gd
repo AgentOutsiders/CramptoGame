@@ -42,13 +42,15 @@ const CARD_BOTTOM_MARGIN: float = 20.0
 var study_modifiers: Array[StatModifier] = []
 var socialize_modifiers: Array[StatModifier] = []
 var rest_modifiers: Array[StatModifier] = []
+# Object whose card is shown, used to place the card again when its size changes
+var card_hotspot: RoomHotspot = null
 
 
 func _ready() -> void:
 	# We create the effects of each activity
 	# Each activity also costs a little, so the player has to balance them
 	# Studying at the week-end gives less than a revision during the week: no methodology
-	study_modifiers = [make_modifier(StatType.Type.SCIENTIFIC, 1), make_modifier(StatType.Type.LITERATURE, 1), make_modifier(StatType.Type.LEISURE, -2)]
+	study_modifiers = [make_modifier(StatType.Type.KNOWLEDGE, 2), make_modifier(StatType.Type.LEISURE, -2)]
 	socialize_modifiers = [make_modifier(StatType.Type.SOCIAL_LIFE, 5), make_modifier(StatType.Type.LEISURE, 2), make_modifier(StatType.Type.SLEEP, 0, -0.03)]
 	rest_modifiers = [make_modifier(StatType.Type.SLEEP, 0, 0.05), make_modifier(StatType.Type.LEISURE, 1)]
 
@@ -68,6 +70,8 @@ func _ready() -> void:
 	bed_hotspot.mouse_entered.connect(_show_activity_card.bind(bed_hotspot, "Se reposer", rest_modifiers))
 	computer_hotspot.mouse_entered.connect(_show_info_card.bind(computer_hotspot, "Boutique", "Acheter des objets qui t'aident pour tes stats."))
 	board_hotspot.mouse_entered.connect(_show_info_card.bind(board_hotspot, "Mes résultats", "Voir ta scolarité, ton moral et toutes tes stats."))
+	# When the lines of the card change size, the card takes their new size
+	activity_card.minimum_size_changed.connect(_fit_card)
 	# When the mouse leaves an object, its card is hidden
 	for hotspot in [books_hotspot, jacket_hotspot, bed_hotspot, computer_hotspot, board_hotspot]:
 		hotspot.mouse_exited.connect(_hide_card)
@@ -118,17 +122,12 @@ func _show_activity_card(hotspot: RoomHotspot, title: String, modifiers: Array[S
 	var before: Dictionary = GameManager.stats
 	var after: Dictionary = GameManager.get_stats_after(modifiers)
 	_add_score_row("Moral", GameManager.compute_well_being_score(before), GameManager.compute_well_being_score(after), GameManager.DEPRESSION_THRESHOLD)
-	# The chance to get 10/20 at the test of next week
+	# The school score, checked at the test of next week: red when it is under the minimum
 	if GameManager.current_week < GameManager.SEMESTER_DURATION_WEEKS:
-		var chance_before: float = FridayTest.get_current_chance()
-		var chance_after: float = FridayTest.get_chance_after(modifiers)
-		var chance_text: String = FridayTest.format_chance(chance_before) + " → " + FridayTest.format_chance(chance_after)
-		var color: Color = TEXT_COLOR
-		if chance_after > chance_before:
-			color = GAIN_COLOR
-		elif chance_after < chance_before:
-			color = LOSS_COLOR
-		card_box.add_child(_make_row("Prochain contrôle", chance_text, color))
+		var score_after: float = FridayTest.get_score(after)
+		var score_text: String = FridayTest.format_score(FridayTest.get_score(before)) + " → " + FridayTest.format_score(score_after)
+		var color: Color = TEXT_COLOR if FridayTest.is_passing(score_after) else LOSS_COLOR
+		card_box.add_child(_make_row("Scolarité", score_text, color))
 
 	# The player must know that this choice ends the week-end
 	card_box.add_child(_make_label("Termine le week-end", 18, SOFT_TEXT_COLOR))
@@ -156,20 +155,29 @@ func _add_score_row(title: String, before: float, after: float, limit: float) ->
 
 
 # Removes the lines of the old card
+# They are taken out of the card at once: with queue_free alone they would stay until the end of the frame,
+# and the card would measure them with the new lines, leaving a big empty space when the mouse moves fast
 func _clear_card() -> void:
 	for child in card_box.get_children():
+		card_box.remove_child(child)
 		child.queue_free()
 
 
-# Shows the card next to the object: on its left when the object is on the right of the screen, and the other way
+# Shows the card next to the object
 func _place_card(hotspot: RoomHotspot) -> void:
+	card_hotspot = hotspot
 	activity_card.visible = true
-	# The card takes the size of its new lines
-	activity_card.reset_size()
-	await get_tree().process_frame
+	_fit_card()
+
+
+# Gives the card the size of its lines, then puts it on the left of the object when the object is on the right of the screen, and the other way
+# Also called each time the lines change size, for example when a long text finds its width, so no empty space stays in the card
+func _fit_card() -> void:
+	if card_hotspot == null or not activity_card.visible:
+		return
 	activity_card.reset_size()
 	var card_size: Vector2 = activity_card.size
-	var object_rect: Rect2 = hotspot.get_global_rect()
+	var object_rect: Rect2 = card_hotspot.get_global_rect()
 	var x: float = object_rect.end.x + CARD_GAP
 	if object_rect.get_center().x > size.x / 2.0:
 		x = object_rect.position.x - card_size.x - CARD_GAP

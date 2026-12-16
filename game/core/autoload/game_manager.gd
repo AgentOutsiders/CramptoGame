@@ -35,21 +35,18 @@ const RENT_FREQUENCY_WEEKS: int = 4
 # TODO à vérifier : le boursier CROUS doit être assidu aux cours et aux examens, sinon le versement peut être suspendu
 # et le CROUS peut demander le remboursement. Le nombre de 4 absences est un choix de jeu
 const CROUS_MAX_ABSENCES: int = 4
-# Merit grant: at the end of this week, the average of the Friday tests must be at least MERIT_MIN_AVERAGE,
+# Merit grant: at the Friday test of this week, the school score must be at least MERIT_MIN_SCORE,
 # otherwise the grant is cut by half until the end of the semester
 # TODO à vérifier : les bourses d'excellence (gouvernement du pays d'origine, bourses des universités) demandent
-# souvent une moyenne minimale. Le seuil de 12 et la baisse de moitié sont des choix de jeu
+# souvent de bons résultats. Le seuil de 12 et la baisse de moitié sont des choix de jeu
 const MERIT_REVIEW_WEEK: int = 8
-const MERIT_MIN_AVERAGE: float = 12.0
+const MERIT_MIN_SCORE: float = 12.0
 const MERIT_REDUCED_RATE: float = 0.5
 # Number of evenings needed to finish the online file of the residence permit
 # The characters who are still learning French need one more evening for the forms
 const PERMIT_FILE_EVENINGS: int = 1
 const PERMIT_FILE_EVENINGS_LEARNING_FRENCH: int = 2
 const DEPRESSION_THRESHOLD: float = 20.0
-# A semester is validated when the average of its Friday tests is at least 10/20
-# TODO à vérifier : à l'université, un semestre se valide avec 10/20 de moyenne (avec compensation entre les matières)
-const SEMESTER_PASS_AVERAGE: float = 10.0
 # The test is on Friday (day 4), after the choice of the morning
 const TEST_DAY: int = 4
 # Money at the start when no character is chosen (a scene started alone for a test)
@@ -58,11 +55,11 @@ const SHOP_ITEMS_PER_WEEK: int = 6
 # Each week, the social life and the leisure lose a bit: the player sees friends less
 const WEEKLY_STAT_DECAY: float = 0.5
 const DECAYING_STATS: Array = [StatType.Type.SOCIAL_LIFE, StatType.Type.LEISURE]
-# Each week, the player forgets a part of what they learned: science and literature lose
-# this part of what they have above the base level. Without work, they go down to the base level
-const KNOWLEDGE_STATS: Array = [StatType.Type.SCIENTIFIC, StatType.Type.LITERATURE]
-const KNOWLEDGE_BASE: float = 30.0
-const KNOWLEDGE_FORGET_RATE: float = 0.25
+# Each week, the player forgets a part of what they learned: the knowledge loses
+# this part of what it has above the base level. Without work, it goes down to the base level
+const KNOWLEDGE_STATS: Array = [StatType.Type.KNOWLEDGE]
+const KNOWLEDGE_BASE: float = 40.0
+const KNOWLEDGE_FORGET_RATE: float = 0.5
 # Each week, the methodology and the attendance go back a bit to normal (x1): good habits must be kept
 const HABIT_STATS: Array = [StatType.Type.METHODOLOGY, StatType.Type.ATTENDANCE]
 const HABIT_NORMAL: float = 1.0
@@ -115,9 +112,9 @@ var classes_skipped_this_semester: int = 0
 var work_slots_this_week: int = 0
 # True once the test of this week is done
 var is_test_done_this_week: bool = false
-# Grades of the Friday tests of the current semester, and the averages of the finished semesters
-var test_grades: Array[int] = []
-var semester_averages: Array[float] = []
+# School scores of the Friday tests of the current semester, and the last score of each finished semester
+var test_scores: Array[float] = []
+var semester_scores: Array[float] = []
 var money: int = STARTING_MONEY
 var inventory: Dictionary = {}
 var current_shop_items: Array[Item] = []
@@ -150,8 +147,8 @@ func start_new_run(character: CharacterData, mode: int = -1) -> void:
 	current_week = 1
 	current_semester = 1
 	classes_skipped_this_semester = 0
-	test_grades.clear()
-	semester_averages.clear()
+	test_scores.clear()
+	semester_scores.clear()
 	money = character.starting_money if character != null else STARTING_MONEY
 	inventory.clear()
 	current_shop_items.clear()
@@ -337,19 +334,17 @@ func start_next_week() -> void:
 	if not check_residence_permit():
 		return
 
+	# Each Friday test was passed, otherwise the game would be over: at the end of the semester, it is validated
 	if current_week >= SEMESTER_DURATION_WEEKS:
-		if not validate_current_semester():
-			return
-
 		if selected_mode == GameMode.SEMESTER or current_semester >= SEMESTERS_PER_YEAR:
 			end_run(true)
 			return
 
 		current_semester += 1
 		classes_skipped_this_semester = 0
-		# The grades of the finished semester are kept in its average, the new semester starts without grades
-		semester_averages.append(get_semester_average())
-		test_grades.clear()
+		# The last school score of the finished semester is kept, the new semester starts without tests
+		semester_scores.append(get_last_test_score())
+		test_scores.clear()
 		# A new semester: all the "Imprévus" can happen again
 		seen_imprevus.clear()
 		# The grants are paid normally again
@@ -558,9 +553,9 @@ func check_crous_scholarship() -> void:
 		is_scholarship_suspended = true
 
 
-# At the end of the review week, the merit grant is cut when the average of the semester is too low
+# At the end of the review week, the merit grant is cut when the school score of its test was too low
 func check_merit_scholarship() -> void:
-	if has_merit_scholarship() and current_week == MERIT_REVIEW_WEEK and get_semester_average() < MERIT_MIN_AVERAGE:
+	if has_merit_scholarship() and current_week == MERIT_REVIEW_WEEK and has_test_scores() and get_last_test_score() < MERIT_MIN_SCORE:
 		is_scholarship_reduced = true
 
 
@@ -576,37 +571,31 @@ func get_next_payment_week() -> int:
 	return current_week + (RENT_FREQUENCY_WEEKS - current_week % RENT_FREQUENCY_WEEKS) % RENT_FREQUENCY_WEEKS
 
 
-# Keeps the grade of the test of this week
-func record_test_grade(grade: int) -> void:
-	test_grades.append(grade)
+# The player takes the test of this week: the school score of the moment is kept
+# Returns true when the test is passed. When it is not, the screen of the test shows the result
+# then calls end_run with DEFEAT_SCHOOL
+func take_friday_test() -> bool:
+	var score: float = get_school_score()
+	test_scores.append(score)
 	is_test_done_this_week = true
+	return FridayTest.is_passing(score)
 
 
-# True when the player has at least one grade this semester
-func has_test_grades() -> bool:
-	return not test_grades.is_empty()
+# True when the player has passed at least one test this semester
+func has_test_scores() -> bool:
+	return not test_scores.is_empty()
 
 
-# Average of the grades of this semester, out of 20, 0 without any grade
-func get_semester_average() -> float:
-	if test_grades.is_empty():
+# School score of the last test of this semester, 0 before the first test
+func get_last_test_score() -> float:
+	if test_scores.is_empty():
 		return 0.0
-	var total: int = 0
-	for grade in test_grades:
-		total += grade
-	return total / float(test_grades.size())
+	return test_scores.back()
 
 
-# Writes an average with a comma: "12,5"
-func format_average(average: float) -> String:
-	return ("%.1f" % average).replace(".", ",")
-
-
-func validate_current_semester() -> bool:
-	if get_semester_average() < SEMESTER_PASS_AVERAGE:
-		end_run(false, DEFEAT_SCHOOL)
-		return false
-	return true
+# School score of the player now, out of 20: it decides the Friday test
+func get_school_score() -> float:
+	return FridayTest.get_score(stats)
 
 
 func check_depression() -> bool:
@@ -619,8 +608,7 @@ func check_depression() -> bool:
 # Stats of a character at the start of a game
 func make_start_stats(character: CharacterData) -> Dictionary:
 	return {
-		StatType.Type.SCIENTIFIC: float(character.scientific),
-		StatType.Type.LITERATURE: float(character.literature),
+		StatType.Type.KNOWLEDGE: float(character.knowledge),
 		StatType.Type.METHODOLOGY: clampf(character.methodology, 0.5, 2.0),
 		StatType.Type.ATTENDANCE: clampf(character.attendance, 0.5, 2.0),
 		StatType.Type.SLEEP: clampf(character.sleep, 0.5, 2.0),

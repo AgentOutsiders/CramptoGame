@@ -12,12 +12,12 @@ _money_impact = -30
 
 [sub_resource type="Resource" id="Mod_1_0"]
 script = ExtResource("1")
-_stat_type = 4
+_stat_type = 3
 _multiplier_bonus = -0.05
 
 [sub_resource type="Resource" id="Mod_1_1"]
 script = ExtResource("1")
-_stat_type = 2
+_stat_type = 1
 _multiplier_bonus = -0.02
 
 [sub_resource type="Resource" id="Choice_1"]

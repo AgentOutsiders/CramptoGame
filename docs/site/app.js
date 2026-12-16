@@ -442,7 +442,7 @@ function openChoiceWindow(choice, character, state, slot, onConfirm) {
   const key = CATEGORY_KEYS[choice.category];
   let text = "<p>" + escapeHtml(view.description) + "</p>";
   if (slot && isAbsence(choice, slot)) {
-    text += '<p><span class="absence">Absence en cours :</span> ce choix compte comme un cours séché, ton assiduité baisse.';
+    text += '<p><span class="absence">Absence en cours :</span> Ce choix compte comme un cours séché, ton assiduité baisse.';
     if (character.scholarship === 1 && !state.isSuspended) {
       const absences = state.skipped + 1;
       text += absences >= RULES.CROUS_MAX_ABSENCES

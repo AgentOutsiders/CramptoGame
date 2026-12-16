@@ -89,22 +89,23 @@ func _get_reason_text(reason: String) -> String:
 		GameManager.DEFEAT_DEPRESSION:
 			return "Ta santé mentale a lâché"
 		GameManager.DEFEAT_SCHOOL:
-			return "Tu n'as pas validé ton semestre : %s/20 de moyenne" % GameManager.format_average(GameManager.get_semester_average())
+			return "Au contrôle de la semaine %d, ta scolarité était de %s/20 : il fallait au moins %d/20" % [
+				GameManager.current_week, FridayTest.format_score(GameManager.get_last_test_score()), int(FridayTest.PASS_SCORE)]
 		GameManager.DEFEAT_OQTF:
 			return "Ton titre de séjour n'a pas été renouvelé à temps : tu as reçu une OQTF"
 		_:
 			return ""
 
 
-# Sentence under the title after a victory: the average of each semester
+# Sentence under the title after a victory: the school score at the last test of each semester
 func _get_victory_text() -> String:
-	var averages: Array[float] = GameManager.semester_averages.duplicate()
-	averages.append(GameManager.get_semester_average())
-	if averages.size() == 1:
-		return "Semestre validé avec %s/20 de moyenne" % GameManager.format_average(averages[0])
+	var scores: Array[float] = GameManager.semester_scores.duplicate()
+	scores.append(GameManager.get_last_test_score())
+	if scores.size() == 1:
+		return "Semestre validé : %s/20 de scolarité au dernier contrôle" % FridayTest.format_score(scores[0])
 	var texts: Array[String] = []
-	for index in range(averages.size()):
-		texts.append("S%d : %s/20" % [index + 1, GameManager.format_average(averages[index])])
+	for index in range(scores.size()):
+		texts.append("S%d : %s/20" % [index + 1, FridayTest.format_score(scores[index])])
 	return "Année validée · " + " · ".join(texts)
 
 
@@ -119,10 +120,9 @@ func _get_advice_text(reason: String) -> String:
 				+ "Et dans la vraie vie, si ça ne va pas, parles-en à un proche ou au service de santé de ta fac.") % [
 					_stat(StatType.Type.SOCIAL_LIFE), _stat(StatType.Type.LEISURE), _stat(StatType.Type.SLEEP)]
 		GameManager.DEFEAT_SCHOOL:
-			return ("Ta chance au contrôle du vendredi dépend de ta %s et de ta %s, multipliées par ta %s et ton %s. "
-				+ "Aller en cours et réviser régulièrement font monter ces stats, et donc tes notes.") % [
-					_stat(StatType.Type.SCIENTIFIC), _stat(StatType.Type.LITERATURE),
-					_stat(StatType.Type.METHODOLOGY), _stat(StatType.Type.ATTENDANCE)]
+			return ("Ta scolarité dépend de tes %s, multipliées par ta %s et ton %s. "
+				+ "Chaque semaine, on oublie une partie de ce qu'on a appris : aller en cours et réviser régulièrement la font remonter avant le contrôle du vendredi.") % [
+					_stat(StatType.Type.KNOWLEDGE), _stat(StatType.Type.METHODOLOGY), _stat(StatType.Type.ATTENDANCE)]
 		# TODO à vérifier : la demande de renouvellement se fait sur le site de l'ANEF, entre 4 et 2 mois avant la fin du titre de séjour
 		GameManager.DEFEAT_OQTF:
 			return ("Sans titre de séjour valide, la préfecture peut te donner une OQTF : une obligation de quitter le territoire français. "
@@ -152,5 +152,5 @@ func _get_rent_advice() -> String:
 	if GameManager.is_scholarship_suspended:
 		text += "Ta bourse CROUS a été suspendue après trop d'absences : aller en cours, c'est aussi garder ta bourse. "
 	elif GameManager.is_scholarship_reduced:
-		text += "Ta bourse a baissé parce que ta moyenne était trop basse à mi-semestre. "
+		text += "Ta bourse a baissé parce que ta scolarité était trop basse au contrôle de mi-semestre. "
 	return text + "Les petits boulots proposés pendant la semaine aident à remplir la caisse."

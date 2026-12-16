@@ -1,6 +1,6 @@
-# Panel that shows the two scores that decide the game: school results and mood
-# The school results are the average of the Friday tests, out of 20: the stats under it give the chances at each test
-# The mood is computed from the stats under it
+# Panel that shows the two scores that decide the game: school score and mood
+# Each score is computed from the stats under it
+# The school score is out of 20 and is checked at each Friday test, the mood is out of 100 and is checked all the time
 # It can also show what a choice would change, so the player sees why the game could be lost
 extends VBoxContainer
 class_name ScoresPanel
@@ -45,7 +45,7 @@ const CLOSE_COLOR: Color = Color(1, 0.65, 0.2)
 const DANGER_COLOR: Color = Color(1, 0.35, 0.35)
 # Time taken by the bars to move to a new value when animate_bars is true
 const BAR_ANIMATION_TIME: float = 0.25
-# Under this distance from the limit, a score is shown in orange: 10 points of mood, 2 points of average
+# Under this distance from the limit, a score is shown in orange: 10 points of mood, 2 points of school score
 const CLOSE_MARGIN: float = 10.0
 const SCHOOL_CLOSE_MARGIN: float = 2.0
 # Color of the part of a bar that will be lost in a preview
@@ -59,10 +59,10 @@ const MAX_MULTIPLIER: float = 2.0
 const STAT_COLOR: Color = Color(0.2, 0.55, 0.95)
 const CHANGE_COLOR: Color = Color(1, 0.65, 0.2)
 # All the stats shown in the panel
-const STAT_TYPES: Array = [StatType.Type.SCIENTIFIC, StatType.Type.LITERATURE, StatType.Type.METHODOLOGY, StatType.Type.ATTENDANCE, StatType.Type.SOCIAL_LIFE, StatType.Type.LEISURE, StatType.Type.SLEEP]
+const STAT_TYPES: Array = [StatType.Type.KNOWLEDGE, StatType.Type.METHODOLOGY, StatType.Type.ATTENDANCE, StatType.Type.SOCIAL_LIFE, StatType.Type.LEISURE, StatType.Type.SLEEP]
 
 # Stats used by each score, in the order they are shown
-const SCHOOL_STATS: Array = [StatType.Type.SCIENTIFIC, StatType.Type.LITERATURE, StatType.Type.METHODOLOGY, StatType.Type.ATTENDANCE]
+const SCHOOL_STATS: Array = FridayTest.SCHOOL_STATS
 const MOOD_STATS: Array = [StatType.Type.SOCIAL_LIFE, StatType.Type.LEISURE, StatType.Type.SLEEP]
 
 # Names of the two scores, used as keys like the stat types
@@ -160,15 +160,20 @@ func show_preview(modifiers: Array[StatModifier], count: int) -> void:
 	for type in STAT_TYPES:
 		_preview_row(type, _values[type], new_values[type])
 
-	# Then the mood, computed with the new stats
-	# The average does not change with a choice: only the Friday tests change it
+	# Then the two scores, computed with the new stats
+	var school_after: float = FridayTest.get_score(new_values)
+	_preview_row(SCHOOL, FridayTest.get_score(_values), school_after)
+	_color_score(SCHOOL, school_after, FridayTest.PASS_SCORE, SCHOOL_CLOSE_MARGIN)
 	var mood_after: float = GameManager.compute_well_being_score(new_values)
 	_preview_row(MOOD, GameManager.compute_well_being_score(_values), mood_after)
 	_color_score(MOOD, mood_after, GameManager.DEPRESSION_THRESHOLD, CLOSE_MARGIN)
 
-	# We explain in words when the choice makes the player lose
+	# We explain in words when the choice makes the player lose, or puts the next test in danger
 	if mood_after < GameManager.DEPRESSION_THRESHOLD:
 		_warning_label.text = "Attention : ton moral passerait sous %d, c'est la dépression et la partie s'arrête !" % GameManager.DEPRESSION_THRESHOLD
+		_warning_label.visible = true
+	elif not FridayTest.is_passing(school_after):
+		_warning_label.text = "Attention : ta scolarité passerait sous %d. Si elle y est encore au contrôle du vendredi, la partie s'arrête !" % FridayTest.PASS_SCORE
 		_warning_label.visible = true
 
 
@@ -281,9 +286,9 @@ func _add_section(grid: GridContainer, key: String, title: String, types: Array)
 	# The score row: bigger text and a thicker bar with a mark at the minimum
 	grid.add_child(_make_label(title, score_font_size, _title_color()))
 	var score_bar: ProgressBar = _make_bar(score_bar_height, _safe_color())
-	# The average goes from 0 to 20, the mood from 0 to 100
+	# The school score goes from 0 to 20, the mood from 0 to 100
 	if key == SCHOOL:
-		score_bar.max_value = FridayTest.MAX_GRADE
+		score_bar.max_value = FridayTest.MAX_SCORE
 		score_bar.step = 0.1
 	grid.add_child(score_bar)
 	_add_limit_mark(score_bar, key)
@@ -375,21 +380,17 @@ func _update_rows() -> void:
 	_place_limit_mark(MOOD, GameManager.DEPRESSION_THRESHOLD)
 
 
-# Writes the average of the Friday tests: "12,5/20", or "-/20" before the first test
-# The white mark is at 10, the minimum to validate the semester
+# Writes the school score computed from the stats: "12,5 / 10"
+# The white mark is at 10, the minimum to pass the Friday test
 func _update_school_row() -> void:
-	_headers[SCHOOL].text = "/%d" % FridayTest.MAX_GRADE
+	var score: float = FridayTest.get_score(_values)
+	_set_bar(_bars[SCHOOL], score)
+	# The minimum of the school score is written in grey after the value, like the mood
+	_headers[SCHOOL].text = " / %d" % FridayTest.PASS_SCORE
+	_labels[SCHOOL].text = FridayTest.format_score(score)
 	_labels[SCHOOL].modulate.a = 1.0
-	_place_limit_mark(SCHOOL, GameManager.SEMESTER_PASS_AVERAGE)
-	if not GameManager.has_test_grades():
-		_set_bar(_bars[SCHOOL], 0.0)
-		_labels[SCHOOL].text = "-"
-		_labels[SCHOOL].add_theme_color_override("font_color", _title_color())
-		return
-	var average: float = GameManager.get_semester_average()
-	_set_bar(_bars[SCHOOL], average)
-	_labels[SCHOOL].text = GameManager.format_average(average)
-	_color_score(SCHOOL, average, GameManager.SEMESTER_PASS_AVERAGE, SCHOOL_CLOSE_MARGIN)
+	_color_score(SCHOOL, score, FridayTest.PASS_SCORE, SCHOOL_CLOSE_MARGIN)
+	_place_limit_mark(SCHOOL, FridayTest.PASS_SCORE)
 
 
 # Puts a value in a bar, with a smooth move when animate_bars is true
@@ -463,6 +464,9 @@ func _color_score(key: String, score: float, limit: float, close_margin: float) 
 func _format(key: Variant, value: float) -> String:
 	if key is int and StatType.is_multiplier(key):
 		return ("x%.2f" % value).replace(".", ",")
+	# The school score is out of 20, so it keeps one decimal: "12,5"
+	if key is String and key == SCHOOL:
+		return FridayTest.format_score(value)
 	return "%d" % value
 
 

@@ -6,17 +6,17 @@
 
 [sub_resource type="Resource" id="Resource_vh68q"]
 script = ExtResource("1_pba2m")
-_stat_type = 6
+_stat_type = 5
 _flat_bonus = -1
 
 [sub_resource type="Resource" id="Resource_5ilkg"]
 script = ExtResource("1_pba2m")
-_stat_type = 6
+_stat_type = 5
 _flat_bonus = -2
 
 [sub_resource type="Resource" id="Resource_n7ljf"]
 script = ExtResource("1_pba2m")
-_stat_type = 4
+_stat_type = 3
 _multiplier_bonus = -0.01
 
 [sub_resource type="Resource" id="Resource_yhqjd"]

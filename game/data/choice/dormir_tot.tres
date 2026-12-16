@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_kl8pl"]
 script = ExtResource("1_yp0up")
-_stat_type = 4
+_stat_type = 3
 _multiplier_bonus = 0.04
 
 [resource]

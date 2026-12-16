@@ -14,7 +14,7 @@ _required_item = ExtResource("4")
 
 [sub_resource type="Resource" id="Mod_1_0"]
 script = ExtResource("1")
-_stat_type = 2
+_stat_type = 1
 _multiplier_bonus = -0.03
 
 [sub_resource type="Resource" id="Choice_1"]

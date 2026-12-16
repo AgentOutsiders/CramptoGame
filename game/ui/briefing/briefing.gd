@@ -143,7 +143,7 @@ func _get_weekly_text() -> String:
 	return text + "[/table]"
 
 
-# Names of some stats, in blue and separated by a comma: "Science, Littérature"
+# Names of some stats, in blue and separated by a comma: "Méthodologie, Assiduité"
 func _get_stat_names(types: Array) -> String:
 	var names: Array[String] = []
 	for type in types:
@@ -242,8 +242,8 @@ func _get_rules_text(character: CharacterData) -> String:
 	if character.scholarship == CharacterData.SCHOLARSHIP_CROUS:
 		rules.append("Bourse CROUS : suspendue jusqu'à la fin du semestre au %de cours séché." % GameManager.CROUS_MAX_ABSENCES)
 	elif character.scholarship == CharacterData.SCHOLARSHIP_MERIT:
-		rules.append("Bourse au mérite : %d/20 de moyenne exigée fin semaine %d, sinon elle baisse de moitié." % [
-			int(GameManager.MERIT_MIN_AVERAGE), GameManager.MERIT_REVIEW_WEEK])
+		rules.append("Bourse au mérite : %d/20 de scolarité exigée au contrôle de la semaine %d, sinon elle baisse de moitié." % [
+			int(GameManager.MERIT_MIN_SCORE), GameManager.MERIT_REVIEW_WEEK])
 	if character.has_long_commute:
 		rules.append("Une heure de trajet : chaque cours te coûte du sommeil.")
 	if character.is_learning_french:

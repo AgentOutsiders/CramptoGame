@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Mod_0"]
 script = ExtResource("1")
-_stat_type = 4
+_stat_type = 3
 _multiplier_bonus = 0.05
 
 [resource]

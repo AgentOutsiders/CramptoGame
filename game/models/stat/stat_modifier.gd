@@ -14,7 +14,7 @@ func get_flat_bonus() -> int:
 func get_multiplier_bonus() -> float:
 	return _multiplier_bonus
 
-# text shown in the popups, e.g. "Science : +10" or "Sommeil : +0,80"
+# text shown in the popups, e.g. "Connaissances : +10" or "Sommeil : +0,80"
 func display_text() -> String:
 	var stat_name: String = StatType.display_name(_stat_type)
 	if StatType.is_multiplier(_stat_type):

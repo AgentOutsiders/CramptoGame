@@ -20,8 +20,7 @@ class_name CharacterData
 @export_group("Stats")
 
 # Stats between 0 and 100
-@export var scientific: int = 0
-@export var literature: int = 0
+@export var knowledge: int = 0
 
 # Multipliers between 0.5 and 2
 @export_range(0.5, 2.0, 0.02) var methodology: float = 1.0

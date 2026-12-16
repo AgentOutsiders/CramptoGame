@@ -1,8 +1,8 @@
 class_name StatType
 
+# KNOWLEDGE replaces the old SCIENTIFIC and LITERATURE stats, merged into one
 enum Type {
-	SCIENTIFIC,
-	LITERATURE,
+	KNOWLEDGE,
 	METHODOLOGY,
 	ATTENDANCE,
 	SLEEP,
@@ -14,10 +14,8 @@ enum Type {
 # static: can be called directly on the class, without creating an instance (StatType.display_name(...))
 static func display_name(type: Type) -> String:
 	match type:
-		Type.SCIENTIFIC:
-			return "Science"
-		Type.LITERATURE:
-			return "Littérature"
+		Type.KNOWLEDGE:
+			return "Connaissances"
 		Type.METHODOLOGY:
 			return "Méthodologie"
 		Type.ATTENDANCE:
