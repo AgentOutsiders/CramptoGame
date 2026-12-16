@@ -43,7 +43,7 @@ func _ready() -> void:
 		+ "Clique sur [color=%s]Valider[/color] pour faire ce choix, ou sur [color=%s]Annuler[/color] pour en regarder un autre." % [KEY_COLOR, KEY_COLOR]))
 	pages.append(_make_page("imprevu.png", "Les imprévus",
 		"%d fois par semaine, un [color=%s]imprévu[/color] arrive avant ton choix : un téléphone cassé, une invitation...\n\n" % [GameManager.IMPREVUS_PER_WEEK, KEY_COLOR]
-		+ "À toi de décider comment réagir. Certaines réponses coûtent de l'argent, d'autres ton moral."))
+		+ "À toi de décider comment réagir. Selon ta réponse, tu peux perdre de l'argent, du moral ou de la scolarité."))
 	pages.append(_make_page("test.png", "Le contrôle du vendredi",
 		"Le vendredi après-midi, tu passes un [color=%s]contrôle[/color] : il faut au moins [color=%s]%d/20[/color] de scolarité, sinon la partie s'arrête.\n\n" % [KEY_COLOR, KEY_COLOR, int(FridayTest.PASS_SCORE)]
 		+ "Ta scolarité dépend de tes connaissances, multipliées par ta méthodologie et ton assiduité. Tu as toute la semaine pour la faire monter."))
