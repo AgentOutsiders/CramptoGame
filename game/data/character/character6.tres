@@ -24,6 +24,6 @@ scholarship = 2
 is_family_abroad = true
 starting_money = 500
 rent_amount = 350
-scholarship_amount = 420
+scholarship_amount = 350
 family_support = 0
 metadata/_custom_type_script = "uid://d1eoo223wl4qx"

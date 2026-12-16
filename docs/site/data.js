@@ -11,7 +11,7 @@ const GAME_DATA = {
     "knowledge": 58,
     "methodology": 1.3,
     "attendance": 1.5,
-    "sleep": 0.85,
+    "sleep": 0.95,
     "social": 35,
     "leisure": 30
    },
@@ -102,7 +102,7 @@ const GAME_DATA = {
    "hasLongCommute": false,
    "permitWeek": 10,
    "startingMoney": 300,
-   "rent": 150,
+   "rent": 200,
    "scholarshipAmount": 0,
    "familySupport": 0
   },
@@ -155,7 +155,7 @@ const GAME_DATA = {
    "permitWeek": 13,
    "startingMoney": 500,
    "rent": 350,
-   "scholarshipAmount": 420,
+   "scholarshipAmount": 350,
    "familySupport": 0
   }
  ],

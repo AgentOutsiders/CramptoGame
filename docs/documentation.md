@@ -161,7 +161,7 @@ La scolarité se voit à tout moment, avec sa valeur sur 20 (« 12,1 / 20 ») : 
 
 Si le moral passe **sous 20**, c'est la **dépression** : la partie s'arrête tout de suite. Le moral est vérifié après chaque changement de stat et au début de chaque semaine.
 
-**Exemple** (Antoine au départ) : Vie sociale 35 et Loisirs 30 donnent 32,5. Avec un sommeil de ×0,85, le moral vaut 27,6 : Antoine commence assez près du seuil.
+**Exemple** (Antoine au départ) : Vie sociale 35 et Loisirs 30 donnent 32,5. Avec un sommeil de ×0,95, le moral vaut 30,9 : Antoine commence assez près du seuil.
 
 ### 3.4 Ce qui baisse tout seul chaque semaine
 
@@ -522,7 +522,7 @@ Tout se paie et se reçoit **toutes les 4 semaines**, soit 4 fois par semestre (
 |---|---|---|
 | Le personnage lui-même | « Loyer » −X € | Antoine, Diego, Linh |
 | Ses parents | « Loyer » −X € puis « Loyer payé par tes parents » +X € (le total est nul) | Elena |
-| Il vit chez ses parents | « Participation à la maison » −X €, ou « Loyer (chez tes parents) » 0 € | Moussa (−150 €), Inès (0 €) |
+| Il vit chez ses parents | « Participation à la maison » −X €, ou « Loyer (chez tes parents) » 0 € | Moussa (−200 €), Inès (0 €) |
 
 S'y ajoutent, selon le personnage, la **bourse** (CROUS ou au mérite), le **virement des parents** et les **abonnements** de la boutique.
 
@@ -542,8 +542,8 @@ S'y ajoutent, selon le personnage, la **bourse** (CROUS ou au mérite), le **vir
 
 ### 8.4 La bourse au mérite (Linh)
 
-- **420 €** toutes les 4 semaines.
-- Au **contrôle de la semaine 8**, il faut au moins **12/20 de scolarité**. Sinon, à la fin de la semaine, la bourse est **réduite de moitié** (210 €) jusqu'à la fin du semestre. La ligne devient « Bourse au mérite (réduite) ».
+- **350 €** toutes les 4 semaines : juste le montant de son loyer.
+- Au **contrôle de la semaine 8**, il faut au moins **12/20 de scolarité**. Sinon, à la fin de la semaine, la bourse est **réduite de moitié** (175 €) jusqu'à la fin du semestre. La ligne devient « Bourse au mérite (réduite) ».
 - Le paiement de la semaine 8 est encore complet : la réduction touche les paiements des semaines 12 et 16.
 - L'étiquette affiche « scol. 12 en sem. 8 » (orange si la scolarité du moment est sous 12), puis « maintenue » ou « réduite ». Au survol, la bulle rappelle la règle et la scolarité actuelle.
 
@@ -634,7 +634,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 **Ce qui le rend différent :**
 
 - C'est le meilleur élève au départ : Connaissances 58, Méthodologie ×1,30 et Assiduité ×1,50, soit une scolarité de **16,2/20**, loin du seuil de 10.
-- Mais son moral est fragile : Vie sociale 35, Loisirs 30, Sommeil ×0,85, soit un **moral de 27,6** au départ, tout près du seuil de 20.
+- Mais son moral est fragile : Vie sociale 35, Loisirs 30, Sommeil ×0,95, soit un **moral de 30,9** au départ, assez près du seuil de 20.
 - **Il ne peut pas sécher** : au 4ᵉ cours séché du semestre, il perd 260 € toutes les 4 semaines. Sa marge disparaît et la défaite « loyer » le guette. Même « Sécher pour dormir » quand il est épuisé a un coût.
 - Le job du soir l'aide à payer, mais coûte du sommeil (−0,03) : c'est un cercle difficile entre fatigue, moral et argent.
 
@@ -685,11 +685,11 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 **Statut :** sénégalais, hors UE, vit chez sa mère et participe aux frais, job du soir.
 
-**Argent :** 300 € au départ. Toutes les 4 semaines : participation à la maison **−150 €**. Job 45 € par service, **3 travaux par semaine au plus**.
+**Argent :** 300 € au départ. Toutes les 4 semaines : participation à la maison **−200 €**. Job 45 € par service, **3 travaux par semaine au plus**.
 
 **Ce qui le rend différent :**
 
-- **Il doit travailler** : sans revenu, ses 300 € tiennent deux échéances. Sur le semestre, il lui faut au moins 600 € de participation plus 75 € de préfecture.
+- **Il doit travailler** : sans revenu, ses 300 € ne tiennent qu'une échéance. Sur le semestre, il lui faut au moins 800 € de participation plus 75 € de préfecture.
 - **La limite de travail** (hors UE) l'empêche de rattraper un retard d'argent en une seule semaine.
 - **Le titre de séjour** expire fin semaine 10 : dossier en ligne un soir, puis préfecture un matin, au moins une semaine après (75 €).
 - **La famille compte sur lui** : « Aider à la maison » le soir.
@@ -725,7 +725,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 **Statut :** vietnamienne, hors UE, paie son loyer, bourse au mérite, famille au Vietnam.
 
-**Argent :** 500 € au départ. Toutes les 4 semaines : loyer −350 €, bourse au mérite +420 €, soit **+70 €**. Si la bourse est réduite : **−140 €**.
+**Argent :** 500 € au départ. Toutes les 4 semaines : loyer −350 €, bourse au mérite +350 €, soit **0 €**. Si la bourse est réduite : **−175 €**.
 
 **Ce qui la rend différente :**
 
@@ -749,8 +749,8 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 | Assiduité | **×1,50** | ×1,00 | ×0,90 | ×1,20 | ×1,30 | ×1,40 |
 | Vie sociale | 35 | **60** | 55 | 50 | 25 | 20 |
 | Loisirs | 30 | 45 | **75** | 30 | 40 | 35 |
-| Sommeil | ×0,85 | ×0,90 | **×1,30** | ×0,90 | ×1,00 | ×1,00 |
-| **Moral de départ** | 27,6 | 47,3 | **84,5** | 36,0 | 32,5 | 27,5 |
+| Sommeil | ×0,95 | ×0,90 | **×1,30** | ×0,90 | ×1,00 | ×1,00 |
+| **Moral de départ** | 30,9 | 47,3 | **84,5** | 36,0 | 32,5 | 27,5 |
 | **Scolarité de départ** | **16,2** | 12,6 | 10,4 | 12,1 | 12,0 | 14,3 |
 
 ### 11.2 L'argent
@@ -758,10 +758,10 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 | | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
 | Argent de départ | 300 € | 300 € | 500 € | 300 € | **1 200 €** | 500 € |
-| Logement (toutes les 4 sem.) | −300 € | 0 € | −550 € +550 € | −150 € | −450 € | −350 € |
-| Bourse | +260 € (CROUS) | — | — | — | — | +420 € (mérite) |
+| Logement (toutes les 4 sem.) | −300 € | 0 € | −550 € +550 € | −200 € | −450 € | −350 € |
+| Bourse | +260 € (CROUS) | — | — | — | — | +350 € (mérite) |
 | Virement des parents | — | — | +100 € | — | +250 € | — |
-| **Total toutes les 4 semaines** | **−40 €** | **0 €** | **+100 €** | **−150 €** | **−200 €** | **+70 €** |
+| **Total toutes les 4 semaines** | **−40 €** | **0 €** | **+100 €** | **−200 €** | **−200 €** | **0 €** |
 | Préfecture | — | — | — | −75 € | −75 € | −75 € |
 | Job fixe (soir) | 45 € | — | — | 45 € | — | — |
 | Livraisons (35 €) | Le matin | Oui | Oui | Le matin | Oui | Oui |
@@ -771,9 +771,9 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 | Situation | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| **Ne jamais travailler ni rien acheter du semestre** (argent à la fin) | 140 € | 300 € | 900 € | **Défaite avant la fin** : « loyer » en semaine 8 s'il paie la préfecture, sinon « OQTF » en semaine 10 faute de 75 € | 325 € | 705 € (285 € si bourse réduite) |
+| **Ne jamais travailler ni rien acheter du semestre** (argent à la fin) | 140 € | 300 € | 900 € | **Défaite avant la fin** : « loyer » en semaine 8, ses 300 € ne couvrant pas deux participations | 325 € | 425 € (75 € si bourse réduite) |
 | **Sécher 4 cours dans le semestre** | **Bourse suspendue** : −300 € par échéance ensuite | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse, et risque pour le contrôle de la semaine 8 |
-| **Scolarité de 11/20 au contrôle de la semaine 8** | Rien | Rien | Rien | Rien | Rien | **Bourse réduite** : 210 € au lieu de 420 € |
+| **Scolarité de 11/20 au contrôle de la semaine 8** | Rien | Rien | Rien | Rien | Rien | **Bourse réduite** : 175 € au lieu de 350 € |
 | **Vouloir travailler 5 soirs dans la semaine** | 5 services (225 €) | 5 livraisons (175 €) | 5 livraisons (175 €) | **3 au plus** (135 €) | **3 au plus** (105 €) | **3 au plus** (105 €) |
 | **Aller en cours** | Effets normaux | Sommeil −0,03 (trajet) | Effets normaux | Effets normaux | Connaissances +1 au lieu de +2 (langue) | Effets normaux |
 | **Réviser le soir** | Loisirs −1 | Loisirs −1 | Loisirs −1 | Loisirs −1 | **Loisirs −2** | Loisirs −1 |
@@ -809,7 +809,7 @@ Le matin compte 5 cartes et le soir 8, sauf pour Antoine et Moussa : leur soir n
 | | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
 | Scolarité | Facile | Moyenne | **Difficile** au début | Moyenne | **Difficile** | Facile |
-| Moral | **Fragile** | Moyen | Facile | Moyen | Fragile | **Fragile** |
+| Moral | Fragile | Moyen | Facile | Moyen | Fragile | **Fragile** |
 | Argent | Juste | Facile | Facile | **Difficile** | Moyen | Moyen |
 | Administratif | — | — | — | Moyen | **Urgent** | Facile |
 | Principal piège | Sécher 4 fois | La fatigue du trajet | Sécher dès le début | Ne pas travailler assez | Oublier le dossier | Moins de 12 en semaine 8 |
@@ -834,30 +834,32 @@ Le week-end, les styles sérieux et équilibré sortent si le moral est sous 35,
 
 | Personnage | Sérieux | Équilibré | Hasard |
 |---|---|---|---|
-| Antoine | **100 %** de victoires · scolarité finale 14,4 | **90 %** · 12,4 (2 loyers) | **0 %** (20 échecs scolaires, semaines 3 à 7) |
+| Antoine | **100 %** de victoires · scolarité finale 14,4 | **100 %** · 12,8 | **0 %** (19 échecs scolaires, semaines 3 à 7, et 1 loyer) |
 | Inès | **100 %** · 12,9 | **100 %** · 12,7 | **0 %** (20 échecs, semaines 2 à 7) |
 | Elena | **100 %** · 14,5 | **100 %** · 13,0 | **0 %** (20 échecs, semaines 1 à 5) |
-| Moussa | **100 %** · 14,2 | **100 %** · 13,1 | **0 %** (20 échecs, semaines 2 à 5) |
+| Moussa | **100 %** · 14,0 | **100 %** · 12,9 | **0 %** (20 échecs, semaines 2 à 5) |
 | Diego | **100 %** · 11,1 | **100 %** · 11,6 | **0 %** (20 échecs, semaines 2 à 5) |
-| Linh | **100 %** · 14,4 | **100 %** · 12,8 | **0 %** (20 échecs, semaines 3 à 6) |
+| Linh | **100 %** · 14,4 | **100 %** · 13,0 | **0 %** (20 échecs, semaines 3 à 6) |
 
 **Le détail des parties du joueur sérieux (moyennes sur 20 parties) :**
 
 | | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| Scolarité au dernier contrôle | 14,4 | 12,9 | 14,5 | 14,2 | 11,1 | 14,4 |
-| Scolarité la plus basse à un contrôle | 13,7 | 12,8 | 13,8 | 12,7 | 10,9 | 13,9 |
-| Argent à la fin | 127 € | 132 € | 226 € | 145 € | 109 € | 201 € |
-| Moral le plus bas | 25 | 25 | 63 | 25 | 26 | 27 |
-| Travaux par semaine | 1,1 | 0,9 | 0,2 | 1,8 | 1,1 | 0,5 |
+| Scolarité au dernier contrôle | 14,4 | 12,9 | 14,5 | 14,0 | 11,1 | 14,4 |
+| Scolarité la plus basse à un contrôle | 13,7 | 12,8 | 13,8 | 12,5 | 10,9 | 13,6 |
+| Argent à la fin | 125 € | 132 € | 226 € | 136 € | 109 € | 128 € |
+| Moral le plus bas | 30 | 25 | 63 | 25 | 26 | 27 |
+| Travaux par semaine | 1,0 | 0,9 | 0,2 | **2,0** | 1,1 | 0,8 |
 
 **Ce que montrent ces résultats :**
 
 - Un joueur qui joue sérieusement gagne avec tous les personnages : le jeu est **faisable**.
-- Un joueur au hasard perd toujours, par échec scolaire, entre la semaine 1 et la semaine 7 : le contrôle ne laisse rien au hasard, et sans cours ni révision les connaissances fondent. Les **choix comptent**.
-- Le style équilibré montre le personnage le plus **exigeant** : Antoine. Le joueur équilibré sèche pour dormir quand il est épuisé, et chez Antoine ces absences coûtent la bourse, puis l'argent.
+- Un joueur au hasard perd toujours, presque toujours par échec scolaire, entre la semaine 1 et la semaine 7 : le contrôle ne laisse rien au hasard, et sans cours ni révision les connaissances fondent. Les **choix comptent**.
+- En jeu équilibré aussi, tout le monde gagne. Antoine reste exposé : le joueur équilibré sèche pour dormir quand il est épuisé, et sa bourse CROUS est alors suspendue (5 parties sur 20). Avant le réglage de son sommeil, elle l'était dans toutes les parties, avec 2 défaites « loyer ».
 - Diego a la scolarité la plus juste (environ 11/20 en jouant sérieusement) et le moins d'argent à la fin : la langue et le loyer pèsent.
-- Le moral le plus bas tourne autour de 25 pour presque tous, tout près du seuil de 20. Seule Elena n'est jamais inquiétée (63) : c'est l'effet de sa situation, pas de son jeu.
+- Moussa est celui qui travaille le plus : 2 services par semaine en moyenne, pour une limite légale de 3. Il n'a presque pas de marge pour rattraper un retard.
+- Linh ne finit plus mieux que les natifs (128 €) : sa bourse couvre juste son loyer, et sans elle tout le reste vient de son travail.
+- Le moral le plus bas tourne autour de 25 à 30 pour presque tous, assez près du seuil de 20. Seule Elena n'est jamais inquiétée (63) : c'est l'effet de sa situation, pas de son jeu.
 
 **Réglages faits grâce aux simulations :**
 
@@ -866,6 +868,9 @@ Le week-end, les styles sérieux et équilibré sortent si le moral est sous 35,
 | Antoine | Loisirs 20, Sommeil ×0,80 | Loisirs 30, Sommeil ×0,85 | Il commençait avec un moral de 22, à 2 points de la dépression : 15 % de dépressions même en jouant sérieusement |
 | Diego | 1 000 € au départ, virement de 200 € | 1 200 €, virement de 250 € | 55 % de défaites « loyer » en jouant sérieusement |
 | Elena | Connaissances 52,5 (moyenne de son ancienne science et de son ancienne littérature) | Connaissances 58 | Avec un travail de ×0,90, elle aurait commencé à 9,5/20 de scolarité, sous le seuil : défaite possible dès le premier contrôle |
+| Moussa | Participation à la maison 150 € | 200 € | Il finissait avec plus d'argent qu'Antoine et Inès, en travaillant 1,8 fois par semaine. Il travaille maintenant 2 fois par semaine sur les 3 permises, et ses 300 € ne tiennent plus qu'une échéance |
+| Linh | Bourse au mérite 420 € | 350 € | Elle finissait avec 201 €, bien plus que les natifs. Baisser ses connaissances ou sa méthodologie ne changeait presque rien : le joueur sérieux rattrape en allant en cours |
+| Antoine | Sommeil ×0,85 | Sommeil ×0,95 | En jeu équilibré, il séchait pour dormir et perdait sa bourse CROUS dans presque toutes les parties : 6 défaites « loyer » sur 40. Avec ×0,90 ou ×0,92, c'était pire ; avec ×0,95, il gagne 39 parties sur 40. Un natif ne doit pas être plus exposé que les personnages hors UE |
 
 ---
 

@@ -58,10 +58,10 @@ const WEEKEND_ACTIVITIES = [
 
 // What makes each character different, and an advice, the same as in the documentation
 const CHARACTER_NOTES = {
-  1: { differences: ["Le meilleur élève au départ : 16,2/20 de scolarité.", "Un moral fragile : 27,6 au départ, tout près du seuil de 20.", "Il ne peut pas sécher : au 4e cours séché, il perd sa bourse et sa marge.", "Le job aide à payer, mais coûte du sommeil."], advice: "Aller en cours tous les matins, alterner révisions, repos et sorties, et prendre quelques services." },
+  1: { differences: ["Le meilleur élève au départ : 16,2/20 de scolarité.", "Un moral fragile : 30,9 au départ, assez près du seuil de 20.", "Il ne peut pas sécher : au 4e cours séché, il perd sa bourse et sa marge.", "Le job aide à payer, mais coûte du sommeil."], advice: "Aller en cours tous les matins, alterner révisions, repos et sorties, et prendre quelques services." },
   2: { differences: ["Le trajet : chaque cours lui coûte trois fois plus de sommeil.", "La famille compte sur elle : « Aider à la maison » remplace l'appel.", "L'argent n'est pas un problème : sa difficulté, c'est la fatigue."], advice: "Placer des « Dormir tôt » régulièrement pour compenser le trajet." },
   3: { differences: ["Aucune contrainte : pas de titre de séjour (UE), pas de limite de travail, de l'argent qui rentre.", "Le meilleur moral du jeu : 84 au départ.", "Mais la scolarité la plus faible : 10,4/20 au départ, tout juste au-dessus du seuil."], advice: "Aller en cours et réviser dès la première semaine : elle a de la marge pour le reste." },
-  4: { differences: ["Il doit travailler : sans revenu, ses 300 € tiennent deux échéances.", "Hors UE : 3 travaux par semaine au plus.", "Titre de séjour à renouveler avant la fin de la semaine 10.", "La famille compte sur lui le soir."], advice: "2 ou 3 services par semaine, garder 75 € pour la préfecture, envoyer le dossier tôt." },
+  4: { differences: ["Il doit travailler : sans revenu, ses 300 € ne tiennent qu'une échéance.", "Hors UE : 3 travaux par semaine au plus.", "Titre de séjour à renouveler avant la fin de la semaine 10.", "La famille compte sur lui le soir."], advice: "2 ou 3 services par semaine, garder 75 € pour la préfecture, envoyer le dossier tôt." },
   5: { differences: ["La langue : le cours ne lui donne que +1 en connaissances, et réviser lui coûte plus de loisirs.", "Le titre de séjour le plus urgent : fin de la semaine 6, et deux soirs de dossier.", "Un capital qui fond : −200 € toutes les 4 semaines.", "Seul, loin de sa famille : les amis comptent double."], advice: "Commencer le dossier dès la semaine 1 ou 2, aller en cours, sortir pour tenir le moral." },
   6: { differences: ["La pression des résultats : 12/20 de scolarité au contrôle de la semaine 8, sinon la moitié de sa bourse disparaît.", "Méthodique et très assidue : 14,3/20 de scolarité au départ.", "La plus seule : vie sociale 20, moral 27,5 au départ.", "Titre de séjour avant la fin de la semaine 13."], advice: "Garder sa scolarité au-dessus de 12 jusqu'au contrôle de la semaine 8, sans négliger le moral." },
 };
@@ -71,7 +71,7 @@ const COMPARE_SITUATIONS = [
   {
     name: "Ne jamais travailler",
     intro: "Aucun travail ni achat du semestre, aucun imprévu payé : l'argent à la fin.",
-    results: { 1: ["140 € à la fin, sans aucune marge.", ""], 2: ["300 € : pas de loyer.", "good"], 3: ["900 € : ses parents paient.", "good"], 4: ["Défaite avant la fin : « loyer » en semaine 8 s'il paie la préfecture, sinon OQTF en semaine 10 faute de 75 €.", "bad"], 5: ["325 € : les économies de ses parents fondent.", ""], 6: ["705 €, ou 285 € si sa bourse est réduite.", "good"] },
+    results: { 1: ["140 € à la fin, sans aucune marge.", ""], 2: ["300 € : pas de loyer.", "good"], 3: ["900 € : ses parents paient.", "good"], 4: ["Défaite avant la fin : « loyer » en semaine 8.", "bad"], 5: ["325 € : les économies de ses parents fondent.", ""], 6: ["425 €, ou 75 € si sa bourse est réduite.", ""] },
   },
   {
     name: "Sécher 4 cours",
@@ -81,7 +81,7 @@ const COMPARE_SITUATIONS = [
   {
     name: "11/20 en semaine 8",
     intro: "Une scolarité de 11/20 au contrôle de la semaine 8.",
-    results: { 1: ["Rien : le contrôle est réussi, il faut 10.", "good"], 2: ["Rien.", "good"], 3: ["Rien.", "good"], 4: ["Rien.", "good"], 5: ["Rien.", "good"], 6: ["Bourse au mérite réduite : 210 € au lieu de 420 €.", "bad"] },
+    results: { 1: ["Rien : le contrôle est réussi, il faut 10.", "good"], 2: ["Rien.", "good"], 3: ["Rien.", "good"], 4: ["Rien.", "good"], 5: ["Rien.", "good"], 6: ["Bourse au mérite réduite : 175 € au lieu de 350 €.", "bad"] },
   },
   {
     name: "Travailler 5 soirs",

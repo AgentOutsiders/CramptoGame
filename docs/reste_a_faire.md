@@ -33,7 +33,8 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 | Fait | Question | Ce qu'il faut savoir |
 |---|---|---|
 | ☐ | Que change le **mode année** au second semestre ? | Aujourd'hui, le second semestre a les mêmes règles que le premier. À décider : un deuxième titre de séjour, de nouveaux décors, d'autres règles… |
-| ☐ | Garder ou ajuster l'**équilibrage** ? | Avec la nouvelle scolarité, on gagne avec tout le monde en jouant sérieusement (120 parties sur 120). En jeu « équilibré », seul Antoine perd parfois (90 % de victoires, 2 défaites « loyer »). Diego a la scolarité la plus juste (environ 11/20). Au hasard, on échoue toujours au contrôle avant la semaine 8. Voir la partie 12 de la documentation |
+| ☐ | Garder ou ajuster l'**équilibrage** ? | Avec la nouvelle scolarité, on gagne avec tout le monde en jouant sérieusement (120 parties sur 120). En jeu « équilibré » aussi, depuis que le sommeil de départ d'Antoine est passé de ×0,85 à ×0,95 (il perdait sa bourse CROUS à force de sécher pour dormir). Diego a la scolarité la plus juste (environ 11/20). Au hasard, on échoue toujours au contrôle avant la semaine 8. Voir la partie 12 de la documentation |
+| ☐ | Les personnages **hors UE** doivent-ils être les plus difficiles ? | C'est le but pédagogique. Moussa (participation 150 → 200 €) et Linh (bourse 420 → 350 €) ont été un peu durcis côté argent : ils ne finissent plus mieux que les natifs, et Moussa travaille 2 fois par semaine sur 3 permises. Diego reste le plus dur. La scolarité de Linh reste confortable (13,6/20 au plus bas) : la baisser au départ ne change presque rien en simulation. À confirmer en jouant |
 | ☐ | Le **style final de la boutique** | La boutique n'a pas encore le style des autres écrans |
 | ☐ | Les **anciens événements des personnages** | Les 24 événements propres aux personnages ont été supprimés. Leurs idées sont en partie devenues des règles ; les fichiers restent dans l'historique git |
 
