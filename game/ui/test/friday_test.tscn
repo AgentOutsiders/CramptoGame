@@ -29,7 +29,7 @@ texture = ExtResource("6_sheet")
 texture_margin_left = 56.0
 texture_margin_top = 32.0
 texture_margin_right = 16.0
-texture_margin_bottom = 40.0
+texture_margin_bottom = 64.0
 axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_report"]
@@ -41,7 +41,7 @@ texture = ExtResource("7_report")
 texture_margin_left = 56.0
 texture_margin_top = 32.0
 texture_margin_right = 16.0
-texture_margin_bottom = 40.0
+texture_margin_bottom = 56.0
 axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_confirm"]
@@ -173,7 +173,18 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
 theme_override_font_sizes/font_size = 64
-text = "12,4/20"
+text = "?/20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="PapersHBoxContainer/SheetPanel/SheetVBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.2, 0.55, 0.25, 1)
+theme_override_font_sizes/font_size = 56
+text = "Réussi"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -183,7 +194,7 @@ custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.4, 0.55, 1)
 theme_override_font_sizes/font_size = 20
-text = "Il faut au moins 10/20 pour réussir le contrôle. Sinon, la partie s'arrête."
+text = "Il faut au moins 10/20 de scolarité pour réussir le contrôle. Sinon, la partie s'arrête."
 horizontal_alignment = 1
 autowrap_mode = 3
 

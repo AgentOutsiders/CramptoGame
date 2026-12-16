@@ -24,26 +24,10 @@ static func get_current_score() -> float:
 	return get_score(GameManager.stats)
 
 
-# School score of the player if the given modifiers were applied, used to show what a choice changes
-static func get_score_after(modifiers: Array[StatModifier]) -> float:
-	return get_score(GameManager.get_stats_after(modifiers))
-
-
 # True when the score passes the test
 # The score is rounded like it is written, so a score shown as "10,0" always passes
 static func is_passing(score: float) -> bool:
 	return snappedf(score, 0.1) >= PASS_SCORE
-
-
-# Short comment of the teacher, written in red pen on the copy
-static func get_comment(score: float) -> String:
-	if not is_passing(score):
-		return "Insuffisant. Viens me voir."
-	if score >= 16.0:
-		return "Excellent travail !"
-	if score >= 13.0:
-		return "Bien, continue comme ça."
-	return "C'est juste, mais c'est validé."
 
 
 # Writes a score with one decimal and a comma: "12,5"

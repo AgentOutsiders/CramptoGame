@@ -30,6 +30,8 @@ const PERMIT_STEP_APPOINTMENT: int = 2
 @export var _order: int = 0
 # Situations needed to make this choice (values of Situation.Type), all of them must be true
 @export var _conditions: Array[int] = []
+# Situations that remove the choice from the evening (values of Situation.Type), one of them is enough
+@export var _evening_hidden_conditions: Array[int] = []
 # Short sentence that explains why the choice has these effects
 @export_multiline var _explanation: String = ""
 # Other versions of the choice, the first one whose situation is true is used
@@ -100,7 +102,13 @@ func get_permit_step() -> int :
 # True when the choice is given at this moment of the day
 func is_for_slot(slot: GameManager.DaySlot) -> bool:
 	var moment_bit: int = MOMENT_MORNING if slot == GameManager.DaySlot.MORNING else MOMENT_EVENING
-	return _moments & moment_bit != 0
+	if _moments & moment_bit == 0:
+		return false
+	if slot == GameManager.DaySlot.EVENING:
+		for condition: int in _evening_hidden_conditions:
+			if Situation.is_met(condition as Situation.Type):
+				return false
+	return true
 
 
 # Reason why the player cannot make this choice, empty when the choice is available

@@ -39,5 +39,6 @@ _category = 3
 _moments = 3
 _order = 15
 _conditions = Array[int]([14])
+_evening_hidden_conditions = Array[int]([7])
 _explanation = "Un peu d'argent en plus, au prix de ta fatigue."
 _variants = Array[ExtResource("2_tqwfp")]([SubResource("Resource_l1y5a"), SubResource("Resource_itv4n"), SubResource("Resource_ho4mk")])
