@@ -19,10 +19,7 @@ class_name EventUI
 #fenetre avec toute les infos sur le choix (description, state et objet prérequis)
 @onready var full_info_choice_label: Label = %FullInfoChoiceLabel
 # Price of the choice on the paper page: free, a cost or a gain
-@onready var full_info_price_label: Label = %FullInfoPriceLabel
 # Title "Prix" and the space above it, hidden when the choice is free
-@onready var price_title_label: Label = %PriceLabel
-@onready var price_spacer: Control = %PriceSpacer
 @onready var full_info_choice_texture_rect: TextureRect = %FullInfoChoiceTextureRect
 @onready var full_info_description_rich_text_label: RichTextLabel = %FullInfoDescriptionRichTextLabel
 @onready var full_info_money_label: Label = %FullInfoMoneyLabel
@@ -34,9 +31,7 @@ class_name EventUI
 # Photo frame around the item picture
 @onready var full_info_item_frame: PanelContainer = %FullInfoItemFrame
 @onready var full_info_item_name_label: Label = %FullInfoItemNameLabel
-# Title "Objet requis", the item and the spaces around them, only shown when the choice needs an item
-@onready var item_nodes: Array[Control] = [%ItemSpacer, %ItemLabel, %ItemPictureSpacer, %ItemVBoxContainer]
-# Category written under the name of the choice, created in the code
+# Category written next to the name of the choice, created in the code
 var full_info_category_label: Label
 @onready var full_info_choice_color_rect: ColorRect = %FullInfoChoiceColorRect
 @onready var cancel_button: Button = %CancelButton
@@ -63,22 +58,16 @@ var imprevu_tag: Label
 # Colors of the money in the dark block: green for a gain, red for a loss
 const GAIN_COLOR: Color = Color(0.3, 0.85, 0.4)
 const LOSS_COLOR: Color = Color(1, 0.35, 0.35)
-const NEUTRAL_COLOR: Color = Color(1, 1, 1)
-# Two papers for the left page: a tall one with room for the item picture, and a short one without it
-const LEFT_PAGE_PAPER: Texture2D = preload("res://assets/ui/menu/event_popup_left.png")
-const LEFT_PAGE_SMALL_PAPER: Texture2D = preload("res://assets/ui/menu/event_popup_left_small.png")
-const LEFT_PAGE_HEIGHT: float = 700.0
-const LEFT_PAGE_SMALL_HEIGHT: float = 500.0
-# Colors of the price on the paper page, darker so they can be read on the paper
-const PAPER_INK_COLOR: Color = Color(0.11, 0.14, 0.3)
-const PAPER_GAIN_COLOR: Color = Color(0.2, 0.55, 0.25)
-const PAPER_COST_COLOR: Color = Color(0.75, 0.2, 0.2)
+# Same light color as the texts of the description, used when the money does not change
+const NEUTRAL_COLOR: Color = Color(0.82, 0.86, 0.95)
 # Red pen of the "Imprévu !" tag
 const IMPREVU_INK_COLOR: Color = Color(0.72, 0.13, 0.13)
+# Small paper of the "Imprévu !" tag, the same as the paper of the money
+const IMPREVU_PAPER: Texture2D = preload("res://assets/ui/menu/money_tag.png")
 # Duration of one way of the money blinking, the same as the stats
 const MONEY_BLINK_DURATION: float = 0.5
 # Size of a card and space between two cards, used to cut the cards in rows
-const CARD_WIDTH: float = 360.0
+const CARD_WIDTH: float = 400.0
 const CARD_GAP: float = 24.0
 const MAX_CARDS_PER_ROW: int = 4
 # Yellow of the word "Pourquoi" in the window of the choice details, the same as the tips of the briefing
@@ -269,18 +258,36 @@ func _flip_papers(is_closing: bool) -> void:
 	await tween.finished
 
 
-# Creates the paper tag "Imprévu !" written in red pen on a highlighter stroke
+# Creates the paper tag "Imprévu !" written in red pen on a small paper
+# A paper is used instead of a highlighter stroke, so the red text can be read with every highlighter color
 func _make_imprevu_tag() -> void:
 	imprevu_tag = Label.new()
 	imprevu_tag.text = "Imprévu !"
 	imprevu_tag.add_theme_font_size_override("font_size", 40)
 	imprevu_tag.add_theme_color_override("font_color", IMPREVU_INK_COLOR)
-	imprevu_tag.add_theme_stylebox_override("normal", create_highlight_box())
+	imprevu_tag.add_theme_stylebox_override("normal", _make_imprevu_paper())
 	imprevu_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	imprevu_tag.visible = false
 	add_child(imprevu_tag)
 	# The tag must stay under the window of the choice details and the intro
 	move_child(imprevu_tag, full_info_choice_color_rect.get_index())
+
+
+# Paper behind the "Imprévu !" text
+func _make_imprevu_paper() -> StyleBoxTexture:
+	var box: StyleBoxTexture = StyleBoxTexture.new()
+	box.texture = IMPREVU_PAPER
+	# The margins keep the torn edges of the paper from being stretched
+	box.texture_margin_left = 16
+	box.texture_margin_right = 24
+	box.texture_margin_top = 12
+	box.texture_margin_bottom = 20
+	# Space between the edges of the paper and the text
+	box.content_margin_left = 28
+	box.content_margin_right = 36
+	box.content_margin_top = 10
+	box.content_margin_bottom = 18
+	return box
 
 
 # Shows or hides the "Imprévu !" tag on the top left corner of the title, it lands with a small bounce
@@ -309,7 +316,6 @@ func full_info_choice_setup(choice : Choice) -> void :
 	full_info_choice_label.text = choice.get_choice_name()
 	# The name of the choice gets a highlighter stroke behind it, in the chosen color
 	full_info_choice_label.add_theme_stylebox_override("normal", create_highlight_box())
-	show_price(choice.get_money_impact())
 	full_info_choice_texture_rect.texture = choice.get_image()
 	# The description, then the sentence that explains why the choice has these effects
 	var text: String = choice.get_description()
@@ -328,16 +334,12 @@ func full_info_choice_setup(choice : Choice) -> void :
 	full_info_scores_panel.set_values(GameManager.stats)
 	full_info_scores_panel.show_preview(GameManager.get_choice_effects(choice, not is_showing_imprevu), 1)
 	_show_full_info_category(choice.get_category())
+	# The paper on the left only shows the item the choice needs, it is hidden when there is no item
 	var has_item: bool = choice.get_required_item() != null
-	for node: Control in item_nodes:
-		node.visible = has_item
+	left_page_panel.visible = has_item
 	if has_item:
 		full_info_item_name_label.text = choice.get_required_item().get_item_name()
 		full_info_item_texture_rect.texture = choice.get_required_item().get_texture()
-		set_left_page(LEFT_PAGE_PAPER, LEFT_PAGE_HEIGHT)
-	else:
-		# No required item: the small paper is enough
-		set_left_page(LEFT_PAGE_SMALL_PAPER, LEFT_PAGE_SMALL_HEIGHT)
 	full_info_choice_color_rect.visible = true
 
 
@@ -359,38 +361,17 @@ func _get_test_text(choice: Choice) -> String:
 	return PARAGRAPH_GAP + "[color=%s]%s :[/color] chance d'avoir la moyenne %s → %s" % [TEST_COLOR, test_name, before, after]
 
 
-# Writes the category under the name of the choice, in the color of the category
+# Writes the category next to the name of the choice, in the color of the category
 func _show_full_info_category(category: ChoiceCategory.Type) -> void:
 	if full_info_category_label == null:
 		full_info_category_label = Label.new()
-		full_info_category_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		full_info_category_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		full_info_category_label.add_theme_font_size_override("font_size", 24)
 		full_info_choice_label.add_sibling(full_info_category_label)
 	full_info_category_label.visible = category != ChoiceCategory.Type.NONE
 	full_info_category_label.text = ChoiceCategory.display_name(category).to_upper()
-	full_info_category_label.add_theme_color_override("font_color", ChoiceCategory.get_color(category))
-
-
-# Puts the paper of the right size on the left page, so there is no empty paper at the top and the bottom
-func set_left_page(paper: Texture2D, height: float) -> void:
-	var page_box: StyleBoxTexture = left_page_panel.get_theme_stylebox("panel")
-	page_box.texture = paper
-	left_page_panel.custom_minimum_size.y = height
-
-
-# Writes the price of the choice on the paper page: a cost in red or a gain in green
-# Nothing is written when the choice is free
-func show_price(amount: int) -> void:
-	var has_price: bool = amount != 0
-	price_title_label.visible = has_price
-	price_spacer.visible = has_price
-	full_info_price_label.visible = has_price
-	if amount < 0:
-		full_info_price_label.text = "Coût : " + str(-amount) + " €"
-		full_info_price_label.add_theme_color_override("font_color", PAPER_COST_COLOR)
-	elif amount > 0:
-		full_info_price_label.text = "Gain : " + str(amount) + " €"
-		full_info_price_label.add_theme_color_override("font_color", PAPER_GAIN_COLOR)
+	# The colors of the categories are made for the paper, they are made lighter to be read on the dark window
+	full_info_category_label.add_theme_color_override("font_color", ChoiceCategory.get_color(category).lightened(0.45))
 
 
 # Creates the highlighter stroke shown behind the name of the choice, like the titles of the credits
@@ -402,9 +383,9 @@ func create_highlight_box() -> StyleBoxTexture:
 	box.texture_margin_left = 48
 	box.texture_margin_right = 64
 
-	# Space between the stroke and the text
-	box.content_margin_left = 24
-	box.content_margin_right = 32
+	# Space between the stroke and the text, as wide as the ends of the stroke so they do not cover the letters
+	box.content_margin_left = 48
+	box.content_margin_right = 64
 	box.content_margin_top = 14
 	box.content_margin_bottom = 20
 	return box
@@ -416,7 +397,7 @@ func show_money(amount: int) -> void:
 	stop_money_blink()
 	var current: int = GameManager.money
 	if amount == 0:
-		full_info_money_label.text = str(current) + " € (aucun changement)"
+		full_info_money_label.text = str(current) + " €"
 		full_info_money_label.add_theme_color_override("font_color", NEUTRAL_COLOR)
 		return
 

@@ -44,7 +44,7 @@ border_width_bottom = 3
 border_color = Color(0.72, 0.13, 0.13, 0.9)
 
 [node name="Choice" type="Button"]
-custom_minimum_size = Vector2(360, 240)
+custom_minimum_size = Vector2(400, 260)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
