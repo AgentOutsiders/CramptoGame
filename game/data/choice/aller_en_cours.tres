@@ -46,7 +46,7 @@ _multiplier_bonus = -0.03
 script = ExtResource("2_dq34e")
 _condition = 12
 _description = "Une heure de RER à l'aller, une heure au retour."
-_explanation = "Tu vis loin de la fac : chaque cours te coûte du sommeil."
+_explanation = "Suivre le cours prépare le contrôle du vendredi, mais tu vis loin de la fac : chaque cours te coûte du sommeil."
 _has_own_effects = true
 _stats_modifiers = Array[ExtResource("1_dqxf5")]([SubResource("Resource_l0qob"), SubResource("Resource_ny6cg"), SubResource("Resource_3sn55"), SubResource("Resource_jbv57")])
 
@@ -67,7 +67,7 @@ _multiplier_bonus = -0.01
 [sub_resource type="Resource" id="Resource_1odde"]
 script = ExtResource("2_dq34e")
 _condition = 10
-_explanation = "Le prof parle vite : en français, tu ne saisis pas encore tout."
+_explanation = "Suivre le cours prépare le contrôle du vendredi, mais le prof parle vite : en français, tu ne saisis pas encore tout."
 _has_own_effects = true
 _stats_modifiers = Array[ExtResource("1_dqxf5")]([SubResource("Resource_ck68o"), SubResource("Resource_f0akx"), SubResource("Resource_h86i1")])
 

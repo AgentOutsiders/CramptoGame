@@ -159,7 +159,7 @@ Cette chance est affichée en grand au début du contrôle, puis la note est « 
 
 À droite, le **relevé de notes** liste toutes les notes du semestre et la moyenne (rouge sous 10, verte au-dessus). Le semestre se valide avec **10/20 de moyenne sur les 16 contrôles**.
 
-Dans la fenêtre de chaque choix, une ligne indique comment ce choix change la chance au prochain contrôle, par exemple « Contrôle de vendredi : chance d'avoir la moyenne 89 % → 92 % ».
+Dans la fenêtre de chaque choix, une ligne indique comment ce choix change la chance au prochain contrôle, par exemple « Contrôle de vendredi : chance d'avoir la moyenne 89 % → 92 % ». La ligne apparaît dès que le choix touche une stat de scolarité, même quand le pourcentage ne bouge pas : Antoine et Linh, qui commencent à 100 %, voient « 100 % → 100 % ».
 
 ### 3.3 Le moral
 
@@ -352,7 +352,7 @@ Un même choix peut changer de nom, de texte ou d'effets selon la situation du p
 | Choix | Situation | Ce qui change | Personnages |
 |---|---|---|---|
 | Aller en cours | Trajet d'une heure | « Une heure de RER à l'aller, une heure au retour. » Sommeil **−0,03** au lieu de −0,01 | Inès |
-| Aller en cours | Apprend le français | « Le prof parle vite : en français, tu ne saisis pas encore tout. » **Pas de +1 en Littérature** | Diego |
+| Aller en cours | Apprend le français | « Suivre le cours prépare le contrôle du vendredi, mais le prof parle vite : en français, tu ne saisis pas encore tout. » **Pas de +1 en Littérature** | Diego |
 | Réviser | Apprend le français | « Tu relis tes cours avec un dictionnaire à côté. » Loisirs **−2** au lieu de −1 | Diego |
 | Préparer ton dossier en ligne | Apprend le français | **Deux soirées** au lieu d'une ; Loisirs −2 et Sommeil −0,01 par soirée | Diego |
 | Appeler ta famille | Vit chez ses parents | Devient **« Aider à la maison »** : « Courses, repas, ton petit frère à aller chercher… » Vie sociale +2, Loisirs **−1** | Inès, Moussa |
@@ -464,7 +464,7 @@ La carte d'une activité montre aussi le **moral avant → après** et la **chan
 ![La boutique](images/shop.jpg)
 
 - La boutique s'ouvre depuis l'**ordinateur** de la chambre, le week-end.
-- Elle propose **6 objets tirés au hasard**, renouvelés chaque semaine parmi 28.
+- Elle propose **6 objets tirés au hasard**, renouvelés chaque semaine parmi 27.
 - Un objet acheté donne son **bonus de stats tout de suite et tant qu'on le garde**.
 - On peut **revendre** un objet pour **65 %** de son prix ; son bonus disparaît.
 - Chaque objet a un nombre maximum d'exemplaires (souvent 1).
@@ -479,7 +479,6 @@ La carte d'une activité montre aussi le **moral avant → après** et la **chan
 | Ticket de cinéma | 12 € | Loisirs +3, Vie sociale +3 | 3 | Ami au moral bas (consommé) |
 | Réveil | 15 € | Assiduité +0,20, Sommeil −0,10 | 1 | Téléphone à plat |
 | Ballon | 15 € | Loisirs +3 | 3 | — |
-| Kit de réparation vélo | 15 € | — | 1 | — |
 | Livre de recettes | 15 € | Vie sociale +2, Sommeil +0,05 | 1 | Frigo presque vide |
 | Trousse à pharmacie | 15 € | Sommeil +0,10 | 1 | Coupure au doigt, Gros rhume |
 | Livre | 20 € | Littérature +3 | 3 | Livre introuvable |
@@ -885,10 +884,9 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 ## 14. Points ouverts
 
 - **Mode année** : les détails restent à décider (ce qui change au second semestre au-delà du −1 point aux contrôles, deuxième titre de séjour, nouveaux décors…).
-- **Fond de l'écran OQTF** : la défaite OQTF n'a pas d'image propre, elle garde le décor de la saison.
 - **Événements propres aux personnages** : les 24 anciens événements personnalisés ont été supprimés à l'étape (e). Leurs idées (bourse en retard, garant, chute du peso, cours trop rapide…) sont en partie devenues des règles. Les fichiers restent dans l'historique git. La discrimination évoquée dans la description d'Inès n'a pas encore de règle.
 - **« Semaine sans loisirs »** : une idée non retenue, car le week-end devait rester inchangé.
-- **Boutique** : elle n'a pas encore le style final ; le « Kit de réparation vélo » n'a ni bonus ni usage dans un imprévu.
+- **Boutique** : elle n'a pas encore le style final.
 - **README** : il décrit encore l'ancienne version (quatre personnages, une année, un mode infini) et doit être mis à jour.
 
 ---
@@ -917,7 +915,7 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 | `data/character/characterX.tres` | Les six personnages (stats, situation, argent) |
 | `data/choice/*.tres` | Les 12 choix du jour |
 | `data/event/*.tres` | Les 32 imprévus |
-| `data/item/*.tres` | Les 28 objets |
+| `data/item/*.tres` | Les 27 objets |
 
 ### A.3 Les écrans
 

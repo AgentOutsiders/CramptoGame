@@ -341,16 +341,21 @@ func full_info_choice_setup(choice : Choice) -> void :
 	full_info_choice_color_rect.visible = true
 
 
-# Line that says how the choice changes the chance to get 10/20 at the next Friday test, empty when it changes nothing
+# Line that says how the choice changes the chance to get 10/20 at the next Friday test,
+# empty when the choice does not change any school stat
 func _get_test_text(choice: Choice) -> String:
 	# After the last test of the semester, there is no next test to talk about
 	if GameManager.is_test_done_this_week and GameManager.current_week >= GameManager.SEMESTER_DURATION_WEEKS:
 		return ""
-	var before: String = FridayTest.format_chance(FridayTest.get_current_chance())
-	var after: String = FridayTest.format_chance(FridayTest.get_chance_after(GameManager.get_choice_effects(choice, not is_showing_imprevu)))
-	# A change too small to be seen in the percentage is not shown
-	if before == after:
+	var effects: Array[StatModifier] = GameManager.get_choice_effects(choice, not is_showing_imprevu)
+	# The line is shown as soon as the school level changes, even when the percentage stays the same,
+	# for example at 100 % for a character who starts with high school stats
+	var level_before: float = FridayTest.get_level(GameManager.stats)
+	var level_after: float = FridayTest.get_level(GameManager.get_stats_after(effects))
+	if is_equal_approx(level_before, level_after):
 		return ""
+	var before: String = FridayTest.format_chance(FridayTest.get_current_chance())
+	var after: String = FridayTest.format_chance(FridayTest.get_chance_after(effects))
 	var test_name: String = "Contrôle de vendredi"
 	if GameManager.is_test_done_this_week:
 		test_name = "Contrôle de la semaine prochaine"

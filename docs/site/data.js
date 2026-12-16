@@ -201,7 +201,7 @@ const GAME_DATA = {
      "condition": "HAS_LONG_COMMUTE",
      "name": "",
      "description": "Une heure de RER à l'aller, une heure au retour.",
-     "explanation": "Tu vis loin de la fac : chaque cours te coûte du sommeil.",
+     "explanation": "Suivre le cours prépare le contrôle du vendredi, mais tu vis loin de la fac : chaque cours te coûte du sommeil.",
      "ownEffects": true,
      "money": 0,
      "effects": [
@@ -227,7 +227,7 @@ const GAME_DATA = {
      "condition": "IS_LEARNING_FRENCH",
      "name": "",
      "description": "",
-     "explanation": "Le prof parle vite : en français, tu ne saisis pas encore tout.",
+     "explanation": "Suivre le cours prépare le contrôle du vendredi, mais le prof parle vite : en français, tu ne saisis pas encore tout.",
      "ownEffects": true,
      "money": 0,
      "effects": [
@@ -1694,15 +1694,6 @@ const GAME_DATA = {
    "max": 3,
    "usefulInEvents": false,
    "icon": "assets/items/ball_icon.png"
-  },
-  {
-   "name": "Kit de réparation vélo",
-   "price": 15.0,
-   "monthly": 0.0,
-   "effects": [],
-   "max": 1,
-   "usefulInEvents": false,
-   "icon": "assets/items/bike_repair_kit_icon.png"
   },
   {
    "name": "Livre de recettes",

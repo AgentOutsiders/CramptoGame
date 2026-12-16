@@ -112,7 +112,7 @@ const END_CARDS = [
   { title: "Défaite", reason: "Tu n'as pas pu payer ton loyer", background: "defeat_rent", advice: "Garde toujours de côté ce qui part toutes les 4 semaines. Attention aux abonnements de la boutique : ils sont prélevés en plus. Si ta bourse a été suspendue ou réduite, le jeu te le rappelle. Les petits boulots de la semaine aident à remplir la caisse.", when: "L'argent ne couvre pas un paiement des 4 semaines." },
   { title: "Défaite", reason: "Ta santé mentale a lâché", background: "defeat_depression", still: true, advice: "Ton moral dépend de ta vie sociale et de tes loisirs, multipliés par ton sommeil. Ne sacrifie pas tes nuits pour réviser et garde du temps pour tes amis et pour souffler. Et dans la vraie vie, si ça ne va pas, parles-en à un proche ou au service de santé de ta fac.", when: "Le moral passe sous 20, à n'importe quel moment." },
   { title: "Défaite", reason: "Tu n'as pas validé ton semestre : 8,5/20 de moyenne", background: "defeat_school", advice: "Ta chance au contrôle du vendredi dépend de ta science et de ta littérature, multipliées par ta méthodologie et ton assiduité. Aller en cours et réviser régulièrement font monter ces stats, et donc tes notes.", when: "Moyenne sous 10/20 à la fin de la semaine 16." },
-  { title: "Défaite", reason: "Ton titre de séjour n'a pas été renouvelé à temps : tu as reçu une OQTF", background: "01_september_back_to_school", advice: "Le renouvellement se fait en deux étapes : un dossier en ligne sur le site de l'ANEF, puis un rendez-vous à la préfecture au moins une semaine après. Commence dès le début du semestre et garde de quoi payer le timbre fiscal. Dans la vraie vie, la demande se fait 2 à 4 mois avant la fin du titre, et le service international de ta fac ou une association peuvent t'aider.", when: "Le titre de séjour n'est pas renouvelé à la fin de la semaine limite (Diego 6, Moussa 10, Linh 13)." },
+  { title: "Défaite", reason: "Ton titre de séjour n'a pas été renouvelé à temps : tu as reçu une OQTF", background: "defeat_oqtf", advice: "Le renouvellement se fait en deux étapes : un dossier en ligne sur le site de l'ANEF, puis un rendez-vous à la préfecture au moins une semaine après. Commence dès le début du semestre et garde de quoi payer le timbre fiscal. Dans la vraie vie, la demande se fait 2 à 4 mois avant la fin du titre, et le service international de ta fac ou une association peuvent t'aider.", when: "Le titre de séjour n'est pas renouvelé à la fin de la semaine limite (Diego 6, Moussa 10, Linh 13)." },
 ];
 
 const characters = GAME_DATA.characters;
@@ -1234,7 +1234,7 @@ function renderActivities() {
 
 function renderShop(filter) {
   const tabs = document.getElementById("shop-tabs");
-  const filters = { all: "Les 28 objets", events: "Utiles en imprévu", subscription: "Abonnement" };
+  const filters = { all: "Les 27 objets", events: "Utiles en imprévu", subscription: "Abonnement" };
   tabs.innerHTML = Object.keys(filters).map((key) => '<button class="tab ' + (key === filter ? "active" : "") + '" data-filter="' + key + '">' + filters[key] + "</button>").join("");
   tabs.onclick = (event) => {
     const button = event.target.closest("button");

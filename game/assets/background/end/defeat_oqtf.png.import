@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chrnttpo8rego"
-path="res://.godot/imported/bike_repair_kit_icon.png-74caa2de5ca72a51f24608f8cd9420d1.ctex"
+uid="uid://d1v3nwm3gwlnv"
+path="res://.godot/imported/defeat_oqtf.png-62b85797fec29b110d1896c1f85a7e89.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/item/bike_repair_kit_icon.png"
-dest_files=["res://.godot/imported/bike_repair_kit_icon.png-74caa2de5ca72a51f24608f8cd9420d1.ctex"]
+source_file="res://assets/background/end/defeat_oqtf.png"
+dest_files=["res://.godot/imported/defeat_oqtf.png-62b85797fec29b110d1896c1f85a7e89.ctex"]
 
 [params]
 

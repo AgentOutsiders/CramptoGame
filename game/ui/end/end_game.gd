@@ -21,6 +21,7 @@ const DEFEAT_BACKGROUNDS: Dictionary = {
 	GameManager.DEFEAT_RENT: preload("res://assets/background/end/defeat_rent.png"),
 	GameManager.DEFEAT_SCHOOL: preload("res://assets/background/end/defeat_school.png"),
 	GameManager.DEFEAT_DEPRESSION: preload("res://assets/background/end/defeat_depression.png"),
+	GameManager.DEFEAT_OQTF: preload("res://assets/background/end/defeat_oqtf.png"),
 }
 
 # Text of the box shown after a victory, %s is "du semestre" or "de l'année"

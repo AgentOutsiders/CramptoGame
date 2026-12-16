@@ -10,7 +10,6 @@ La colonne **Fait** sert de liste à cocher pour l'équipe.
 |---|---|---|---|
 | ☐ | Commiter la refonte | Toute la refonte (personnages, choix, imprévus, écrans, règles de situation) et le dossier `docs/` ne sont pas encore commités sur la branche `Rework` | dépôt git |
 | ☐ | Mettre à jour le README | Il décrit encore l'ancienne version : quatre personnages, une année, un mode infini | `README.md` |
-| ☐ | Régler le « Kit de réparation vélo » | Cet objet de la boutique n'a ni bonus ni usage dans un imprévu : lui donner un rôle ou le retirer | `data/item/bike_repair_kit.tres` |
 | ☐ | Fusionner vers `main` | Une fois la refonte validée, ouvrir une merge request de `Rework` vers `main` | GitLab |
 
 ## 2. À vérifier : les règles tirées du réel
@@ -36,7 +35,6 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 | ☐ | Que change le **mode année** au second semestre ? | Aujourd'hui, seul un point de moins aux contrôles change. À décider : un deuxième titre de séjour, de nouveaux décors, d'autres règles… |
 | ☐ | Garder ou ajuster l'**équilibrage** ? | En jouant sérieusement, on gagne avec tout le monde. Antoine est le plus dur en jeu « équilibré » (55 % de victoires). Diego a la moyenne la plus juste (10,9). Voir la partie 12 de la documentation |
 | ☐ | Une règle pour la **discrimination** vécue par Inès ? | Sa description en parle (stages), mais aucune règle du jeu ne la montre encore |
-| ☐ | Une image pour la défaite **OQTF** ? | Les autres défaites ont leur décor ; l'OQTF garde celui de la saison |
 | ☐ | Le **style final de la boutique** | La boutique n'a pas encore le style des autres écrans |
 | ☐ | Les **anciens événements des personnages** | Les 24 événements propres aux personnages ont été supprimés. Leurs idées sont en partie devenues des règles ; les fichiers restent dans l'historique git |
 
