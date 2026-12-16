@@ -47,7 +47,7 @@ func _show_permit() -> void:
 
 	var weeks_left: int = GameManager.get_permit_deadline_week() - GameManager.current_week
 	if weeks_left <= 0:
-		_set_text(deadline_label, "cette semaine", LOW_COLOR)
+		_set_text(deadline_label, "cette sem.", LOW_COLOR)
 	else:
 		_set_text(deadline_label, "fin sem. %d" % GameManager.get_permit_deadline_week(),
 			MEDIUM_COLOR if weeks_left <= CLOSE_WEEKS else GOOD_COLOR)
@@ -96,12 +96,13 @@ func _set_text(label: Label, text: String, color: Color) -> void:
 	label.add_theme_color_override("font_color", color)
 
 
-# Puts the tag right under another tag (the money tag), with the same width
+# Puts the tag right under another tag (the money tag or the week tag), with the same size
+# It can still be taller when it has three lines to show
 # We wait for the containers to place the other tag first
 func place_under(target: Control) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
-	custom_minimum_size.x = target.size.x
+	custom_minimum_size = target.size
 	reset_size()
 	global_position = target.global_position + Vector2(0, target.size.y + GAP)
 

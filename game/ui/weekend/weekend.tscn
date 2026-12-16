@@ -126,6 +126,7 @@ theme_override_constants/separation = 40
 alignment = 1
 
 [node name="WeekTag" type="PanelContainer" parent="TopHBoxContainer"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(440, 100)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_tag")

@@ -1,7 +1,16 @@
 # Screen shown after the character select: it explains how to win with the scores of the chosen character
+# The explanations are on 4 pages: school results, mood, situation and what changes each week
+# The start button stays greyed until the player has seen every page
 extends Control
 
 const CHARACTER_SELECT_PATH: String = "res://ui/character/character_select.tscn"
+const TUTORIAL_PATH: String = "res://ui/tutorial/tutorial.tscn"
+# Width of each page, their height is the height of the biggest page
+const PAGE_WIDTH: float = 1150.0
+# Colors of the table of what changes each week
+const STAT_NAME_COLOR: String = "#5fa8ff"
+const HEADER_BACKGROUND: String = "#1d2a4d"
+const ROW_BACKGROUND: String = "#141e3a"
 const APPOINTMENT_CHOICE_PATH: String = "res://data/choice/aller_a_la_prefecture.tres"
 const JOB_CHOICE_PATH: String = "res://data/choice/travailler.tres"
 # Colors of the amounts: green when the player earns money, red when they pay
@@ -15,10 +24,21 @@ const NAME_LEFT_PADDING: int = 20
 const NAME_RIGHT_PADDING: int = 12
 # A few pixels kept free so a name never touches its amount
 const WIDTH_MARGIN: float = 4.0
+# Space between the border of a page and its content, on the left and on the right
+const BOX_MARGIN: float = 28.0
+
+# True once the player has seen every page, so the start button is not greyed again when they come back from the tutorial
+# A static variable keeps its value when the scene is loaded again
+static var has_seen_all_pages: bool = false
 
 @onready var scores_panel: ScoresPanel = %ScoresPanel
 @onready var money_panel: PanelContainer = %MoneyPanel
 @onready var situation_label: RichTextLabel = %SituationRichTextLabel
+@onready var balance_label: Label = %BalanceLabel
+@onready var weekly_panel: PanelContainer = %WeeklyPanel
+@onready var weekly_label: RichTextLabel = %WeeklyRichTextLabel
+@onready var carousel: PageCarousel = %PageCarousel
+@onready var pages_container: MarginContainer = %PagesContainer
 @onready var back_button: Button = %BackButton
 @onready var start_button: Button = %StartButton
 
@@ -37,8 +57,26 @@ func _ready() -> void:
 	back_button.pressed.connect(_on_back_pressed)
 	start_button.pressed.connect(_on_start_pressed)
 
-	# The money box becomes the third column, next to the school results and the mood
-	money_panel.reparent(scores_panel.get_columns())
+	# The text about the balance goes under the mood, at the end of its column
+	var columns: HBoxContainer = scores_panel.get_columns()
+	var mood_column: VBoxContainer = columns.get_child(1).get_child(0)
+	balance_label.reparent(mood_column)
+
+	# The two boxes of the scores panel go in the container of the pages, with the money box and the box of each week
+	# Only the current page is visible, and the panel takes its height
+	var pages: Array[Control] = [columns.get_child(0), columns.get_child(1), money_panel, weekly_panel]
+	for page in pages:
+		page.reparent(pages_container)
+		page.custom_minimum_size = Vector2(PAGE_WIDTH, 0)
+	# The scores panel is now empty, we hide it
+	scores_panel.visible = false
+
+	# The start button is greyed until every page has been seen
+	start_button.disabled = not has_seen_all_pages
+	# When the player has seen the last page not seen yet, we call _on_all_pages_seen
+	carousel.all_pages_seen.connect(_on_all_pages_seen)
+	carousel.set_pages(pages)
+	weekly_label.text = _get_weekly_text()
 
 	var character: CharacterData = GameManager.selected_character
 	if character == null:
@@ -53,25 +91,73 @@ func show_character(character: CharacterData) -> void:
 	# We show the two scores of the character with the stats used to compute them
 	scores_panel.set_values(GameManager.make_start_stats(character))
 
-	# A first text, to let the containers give the label its real width
-	situation_label.text = _get_money_text(character, -1.0) + PARAGRAPH_GAP + _get_rules_text(character)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	# Then the long names of the money lines are cut to fit their column, so each amount stays on the last line of its name
-	var name_width: float = situation_label.size.x - NAME_LEFT_PADDING - NAME_RIGHT_PADDING - _get_amounts_width(character) - WIDTH_MARGIN
+	# The label takes the width of the page, without the margins of the box
+	# The long names of the money lines are cut to fit their column, so each amount stays on the last line of its name
+	var label_width: float = PAGE_WIDTH - BOX_MARGIN * 2
+	var name_width: float = label_width - NAME_LEFT_PADDING - NAME_RIGHT_PADDING - _get_amounts_width(character) - WIDTH_MARGIN
 	situation_label.text = _get_money_text(character, name_width) + PARAGRAPH_GAP + _get_rules_text(character)
 
 
 # Goes back to the character select
 func _on_back_pressed() -> void:
 	AudioManager.play_click()
+	# The player may choose another character, so the pages must be read again
+	has_seen_all_pages = false
 	get_tree().change_scene_to_file(CHARACTER_SELECT_PATH)
 
 
-# Starts the game with the chosen character
+# Every page has been seen: the player can start
+func _on_all_pages_seen() -> void:
+	has_seen_all_pages = true
+	start_button.disabled = false
+
+
+# Goes to the tutorial, the game starts after it
 func _on_start_pressed() -> void:
 	AudioManager.play_click()
-	GameManager.start_new_run(GameManager.selected_character, GameManager.selected_mode)
+	get_tree().change_scene_to_file(TUTORIAL_PATH)
+
+
+# Table of what changes alone at the start of each week, with the numbers of the game manager
+func _get_weekly_text() -> String:
+	var knowledge: String = _get_stat_names(GameManager.KNOWLEDGE_STATS)
+	var habits: String = _get_stat_names(GameManager.HABIT_STATS)
+	var decaying: String = _get_stat_names(GameManager.DECAYING_STATS)
+	var sleep: String = _get_stat_names([StatType.Type.SLEEP])
+	var forget_percent: int = int(GameManager.KNOWLEDGE_FORGET_RATE * 100)
+	var return_percent: int = int(GameManager.HABIT_RETURN_RATE * 100)
+	var base: int = int(GameManager.KNOWLEDGE_BASE)
+	var normal: String = ("x%.2f" % GameManager.HABIT_NORMAL).replace(".", ",")
+	var decay: String = str(GameManager.WEEKLY_STAT_DECAY).replace(".", ",")
+
+	var text: String = "[table=3]"
+	text += _make_weekly_row("[color=#ffffff]Stat[/color]", "[color=#ffffff]Chaque semaine[/color]", "[color=#ffffff]Ce que ça veut dire[/color]", HEADER_BACKGROUND)
+	text += _make_weekly_row(knowledge, "Elles perdent %d\u00a0%% de ce qu'elles ont au-dessus de %d" % [forget_percent, base],
+		"On oublie ce qu'on ne révise pas : sans travail, elles redescendent vers %d." % base, ROW_BACKGROUND)
+	text += _make_weekly_row(habits, "Elles reviennent de %d\u00a0%% vers %s" % [return_percent, normal],
+		"Les bonnes habitudes doivent être entretenues.", "")
+	text += _make_weekly_row(decaying, "Elles perdent %s point" % decay,
+		"On voit ses amis un peu moins.", ROW_BACKGROUND)
+	text += _make_weekly_row(sleep, "Il ne change pas tout seul",
+		"Seuls tes choix le font bouger.", "")
+	return text + "[/table]"
+
+
+# Names of some stats, in blue and separated by a comma: "Science, Littérature"
+func _get_stat_names(types: Array) -> String:
+	var names: Array[String] = []
+	for type in types:
+		names.append(StatType.display_name(type))
+	return "[color=%s]%s[/color]" % [STAT_NAME_COLOR, ", ".join(names)]
+
+
+# One row of the table of each week, with a background color when it is given
+# The third column is the widest, because its texts are the longest
+func _make_weekly_row(stat: String, change: String, meaning: String, background: String) -> String:
+	var cell_start: String = "[cell padding=14,8,14,8"
+	if background != "":
+		cell_start += " bg=" + background
+	return "%s expand=2]%s[/cell]%s expand=3]%s[/cell]%s expand=3]%s[/cell]" % [cell_start, stat, cell_start, change, cell_start, meaning]
 
 
 # Money at the start, then what is paid and earned every 4 weeks, with the total

@@ -16,9 +16,11 @@ const CARD_GAP: float = 24.0
 const CARD_TOP_LIMIT: float = 180.0
 const CARD_BOTTOM_MARGIN: float = 20.0
 
+@onready var week_tag: PanelContainer = %WeekTag
 @onready var week_label: Label = %WeekLabel
 @onready var money_tag: MoneyTag = %MoneyTag
-# Deadline of the residence permit, under the money tag, only for the characters who must renew it
+# Deadline of the residence permit and state of the grant, only for the characters who have these rules
+# In the room it goes under the week tag, so it does not hide the board of the results
 @onready var situation_tag: SituationTag = %SituationTag
 @onready var week_frieze: WeekFrieze = %WeekFrieze
 
@@ -55,7 +57,7 @@ func _ready() -> void:
 	# The money is green, orange or red depending on how much the player has
 	money_tag.show_money(GameManager.money)
 	situation_tag.show_situation()
-	situation_tag.place_under(money_tag)
+	situation_tag.place_under(week_tag)
 	# Saturday and Sunday are highlighted in the frieze, the five school days are finished
 	week_frieze.show_week([5, 6], GameManager.SCHOOL_DAYS_PER_WEEK)
 

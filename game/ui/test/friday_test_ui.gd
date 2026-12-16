@@ -10,7 +10,7 @@ const GAIN_COLOR: Color = Color(0.2, 0.55, 0.25)
 const LOSS_COLOR: Color = Color(0.75, 0.2, 0.2)
 # Red pen of the teacher, for the comment
 const RED_PEN_COLOR: Color = Color(0.72, 0.13, 0.13)
-const REPORT_FONT_SIZE: int = 20
+const REPORT_FONT_SIZE: int = 22
 # Times of the animations, in seconds
 const CHANCE_COUNT_TIME: float = 0.8
 const WRITING_TIME: float = 0.9

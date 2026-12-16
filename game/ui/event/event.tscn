@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/menu/character_title.png" id="3_title"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/event_description.png" id="4_desc"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/hud_tag.png" id="5_tag"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/event_popup_left.png" id="6_left_page"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/event_popup_left_small.png" id="6_left_page"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/character_photo.png" id="7_photo"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/nav_back.png" id="9_back"]
 [ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/nav_back_highlight.png" id="10_back_hl"]
@@ -180,8 +180,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 170.0
-offset_bottom = -118.0
+offset_top = 224.0
+offset_bottom = -64.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
@@ -268,13 +268,13 @@ theme_override_constants/separation = 32
 
 [node name="LeftPagePanel" type="PanelContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(480, 700)
+custom_minimum_size = Vector2(480, 460)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_left_page")
 
 [node name="RightPagePanel" type="PanelContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer"]
-custom_minimum_size = Vector2(1220, 700)
+custom_minimum_size = Vector2(1360, 760)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_right_panel")
 
@@ -282,38 +282,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_right_panel")
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
-
-[node name="FullInfoChoiceLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(340, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_font_sizes/font_size = 32
-text = "NAME"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="PriceSpacer" type="Control" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 4)
-layout_mode = 2
-
-[node name="PriceLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_font_sizes/font_size = 28
-text = "Prix"
-horizontal_alignment = 1
-
-[node name="FullInfoPriceLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
-theme_override_font_sizes/font_size = 24
-text = "Gratuit"
-horizontal_alignment = 1
 
 [node name="PhotoFrame" type="PanelContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/LeftPagePanel/LeftVBoxContainer"]
 visible = false
@@ -375,8 +343,20 @@ horizontal_alignment = 1
 
 [node name="RightVBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 24
 alignment = 1
+
+[node name="HeaderHBoxContainer" type="HBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="FullInfoChoiceLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer/HeaderHBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.14, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+text = "NAME"
+vertical_alignment = 1
 
 [node name="DescriptionLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer"]
 layout_mode = 2
@@ -398,23 +378,24 @@ fit_content = true
 scroll_active = false
 text = "blablabla"
 
-[node name="MoneyHBoxContainer" type="VBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer"]
+[node name="MoneyHBoxContainer" type="HBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 16
 
 [node name="MoneyTitleLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer/MoneyHBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 32
-text = "Porte-monnaie"
+text = "Porte-monnaie :"
+vertical_alignment = 1
 
 [node name="FullInfoMoneyLabel" type="Label" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer/MoneyHBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxEmpty_indent")
+theme_override_colors/font_color = Color(0.82, 0.86, 0.95, 1)
+theme_override_font_sizes/font_size = 24
 text = "1000 € → 1000 €"
+vertical_alignment = 1
 
 [node name="FullInfoScoresPanel" type="VBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer/PagesHBoxContainer/RightPagePanel/RightVBoxContainer"]
 unique_name_in_owner = true
@@ -425,6 +406,8 @@ score_font_size = 28
 stat_font_size = 24
 bar_width = 280.0
 value_width = 260.0
+row_spacing = 12
+section_spacing = 12
 
 [node name="ButtonHBoxContainer" type="HBoxContainer" parent="FullInfoChoiceColorRect/CenterContainer/VBoxContainer"]
 layout_mode = 2
