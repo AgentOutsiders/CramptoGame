@@ -1,5 +1,5 @@
 // Data of the game, copied from the files of game/data/ (characters, choices, Imprévus, items)
-// Generated on 2026-12-12: if the data of the game changes, this file must be updated
+// Generated on 2026-12-16: if the data of the game changes, this file must be updated
 const GAME_DATA = {
  "characters": [
   {
@@ -8,8 +8,7 @@ const GAME_DATA = {
    "mobility": 0,
    "description": "Antoine a grandi en France et il est boursier. Il vit au CROUS et travaille le soir. S'il manque trop de cours, il perd sa bourse.",
    "stats": {
-    "science": 60,
-    "literature": 55,
+    "knowledge": 58,
     "methodology": 1.3,
     "attendance": 1.5,
     "sleep": 0.85,
@@ -35,8 +34,7 @@ const GAME_DATA = {
    "mobility": 0,
    "description": "Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux, à une heure de la fac. Le soir, sa famille compte aussi sur elle.",
    "stats": {
-    "science": 55,
-    "literature": 65,
+    "knowledge": 60,
     "methodology": 1.1,
     "attendance": 1.0,
     "sleep": 0.9,
@@ -62,8 +60,7 @@ const GAME_DATA = {
    "mobility": 1,
    "description": "Elena est arrivée d'Italie à 13 ans, quand sa mère a été mutée à Paris. Elle a eu son bac ici et ses parents paient tout.",
    "stats": {
-    "science": 50,
-    "literature": 55,
+    "knowledge": 58,
     "methodology": 0.9,
     "attendance": 0.9,
     "sleep": 1.3,
@@ -89,8 +86,7 @@ const GAME_DATA = {
    "mobility": 1,
    "description": "Moussa est arrivé du Sénégal à 12 ans et a eu son bac ici. Il aide sa mère à la maison. Hors UE, il doit renouveler son titre de séjour.",
    "stats": {
-    "science": 60,
-    "literature": 50,
+    "knowledge": 55,
     "methodology": 1.0,
     "attendance": 1.2,
     "sleep": 0.9,
@@ -116,8 +112,7 @@ const GAME_DATA = {
    "mobility": 2,
    "description": "Diego vient de Colombie et apprend encore le français. Ses parents ont vidé leurs économies. Hors UE, il doit renouveler son titre de séjour.",
    "stats": {
-    "science": 70,
-    "literature": 30,
+    "knowledge": 50,
     "methodology": 1.1,
     "attendance": 1.3,
     "sleep": 1.0,
@@ -141,10 +136,9 @@ const GAME_DATA = {
    "id": 6,
    "name": "Linh",
    "mobility": 2,
-   "description": "Linh vient du Vietnam avec une bourse au mérite : elle doit garder de bonnes notes. Hors UE, elle doit renouveler son titre de séjour.",
+   "description": "Linh vient du Vietnam avec une bourse au mérite : elle doit garder une bonne scolarité. Hors UE, elle doit renouveler son titre de séjour.",
    "stats": {
-    "science": 75,
-    "literature": 35,
+    "knowledge": 55,
     "methodology": 1.2,
     "attendance": 1.4,
     "sleep": 1.0,
@@ -173,12 +167,8 @@ const GAME_DATA = {
    "money": 0,
    "effects": [
     [
-     "science",
-     1
-    ],
-    [
-     "literature",
-     1
+     "knowledge",
+     2
     ],
     [
      "attendance",
@@ -195,6 +185,7 @@ const GAME_DATA = {
    "evening": false,
    "order": 0,
    "conditions": [],
+   "eveningHiddenConditions": [],
    "permitStep": 0,
    "variants": [
     {
@@ -206,12 +197,8 @@ const GAME_DATA = {
      "money": 0,
      "effects": [
       [
-       "science",
-       1
-      ],
-      [
-       "literature",
-       1
+       "knowledge",
+       2
       ],
       [
        "attendance",
@@ -232,7 +219,7 @@ const GAME_DATA = {
      "money": 0,
      "effects": [
       [
-       "science",
+       "knowledge",
        1
       ],
       [
@@ -264,6 +251,7 @@ const GAME_DATA = {
    "evening": false,
    "order": 1,
    "conditions": [],
+   "eveningHiddenConditions": [],
    "permitStep": 0,
    "variants": [
     {
@@ -284,7 +272,7 @@ const GAME_DATA = {
    "money": 0,
    "effects": [
     [
-     "science",
+     "knowledge",
      1
     ],
     [
@@ -298,6 +286,7 @@ const GAME_DATA = {
    "evening": false,
    "order": 2,
    "conditions": [],
+   "eveningHiddenConditions": [],
    "permitStep": 0,
    "variants": [
     {
@@ -334,22 +323,19 @@ const GAME_DATA = {
    "conditions": [
     "HAS_RESIDENCE_PERMIT"
    ],
+   "eveningHiddenConditions": [],
    "permitStep": 2,
    "variants": []
   },
   {
    "name": "Réviser",
    "description": "Tu relis tes cours et tu fais des exercices.",
-   "explanation": "Réviser le soir augmente nettement tes chances au contrôle.",
+   "explanation": "Réviser le soir fait nettement monter ta scolarité avant le contrôle.",
    "money": 0,
    "effects": [
     [
-     "science",
-     1
-    ],
-    [
-     "literature",
-     1
+     "knowledge",
+     2
     ],
     [
      "methodology",
@@ -366,6 +352,7 @@ const GAME_DATA = {
    "evening": true,
    "order": 10,
    "conditions": [],
+   "eveningHiddenConditions": [],
    "permitStep": 0,
    "variants": [
     {
@@ -377,12 +364,8 @@ const GAME_DATA = {
      "money": 0,
      "effects": [
       [
-       "science",
-       1
-      ],
-      [
-       "literature",
-       1
+       "knowledge",
+       2
       ],
       [
        "methodology",
@@ -421,6 +404,7 @@ const GAME_DATA = {
    "evening": true,
    "order": 11,
    "conditions": [],
+   "eveningHiddenConditions": [],
    "permitStep": 0,
    "variants": [
     {
@@ -464,6 +448,7 @@ const GAME_DATA = {
    "evening": true,
    "order": 12,
    "conditions": [],
+   "eveningHiddenConditions": [],
    "permitStep": 0,
    "variants": []
   },
@@ -484,6 +469,7 @@ const GAME_DATA = {
    "evening": true,
    "order": 13,
    "conditions": [],
+   "eveningHiddenConditions": [],
    "permitStep": 0,
    "variants": []
   },
@@ -511,6 +497,7 @@ const GAME_DATA = {
     "HAS_JOB",
     "CAN_WORK_MORE"
    ],
+   "eveningHiddenConditions": [],
    "permitStep": 0,
    "variants": [
     {
@@ -555,6 +542,9 @@ const GAME_DATA = {
    "order": 15,
    "conditions": [
     "CAN_WORK_MORE"
+   ],
+   "eveningHiddenConditions": [
+    "HAS_JOB"
    ],
    "permitStep": 0,
    "variants": [
@@ -606,6 +596,7 @@ const GAME_DATA = {
    "conditions": [
     "HAS_RESIDENCE_PERMIT"
    ],
+   "eveningHiddenConditions": [],
    "permitStep": 1,
    "variants": [
     {
@@ -649,6 +640,7 @@ const GAME_DATA = {
    "evening": true,
    "order": 17,
    "conditions": [],
+   "eveningHiddenConditions": [],
    "permitStep": 0,
    "variants": [
     {
@@ -1341,7 +1333,7 @@ const GAME_DATA = {
      "money": 0,
      "effects": [
       [
-       "literature",
+       "knowledge",
        -2
       ]
      ]
@@ -1733,7 +1725,7 @@ const GAME_DATA = {
    "monthly": 0.0,
    "effects": [
     [
-     "literature",
+     "knowledge",
      3
     ]
    ],
@@ -1747,12 +1739,8 @@ const GAME_DATA = {
    "monthly": 20.0,
    "effects": [
     [
-     "science",
-     5
-    ],
-    [
-     "literature",
-     5
+     "knowledge",
+     10
     ],
     [
      "methodology",
@@ -1783,7 +1771,7 @@ const GAME_DATA = {
    "monthly": 0.0,
    "effects": [
     [
-     "science",
+     "knowledge",
      5
     ]
    ],
@@ -1965,12 +1953,8 @@ const GAME_DATA = {
    "monthly": 0.0,
    "effects": [
     [
-     "science",
-     3
-    ],
-    [
-     "literature",
-     3
+     "knowledge",
+     6
     ]
    ],
    "max": 1,
@@ -2001,12 +1985,8 @@ const GAME_DATA = {
    "monthly": 0.0,
    "effects": [
     [
-     "science",
-     2
-    ],
-    [
-     "literature",
-     2
+     "knowledge",
+     4
     ],
     [
      "methodology",

@@ -1,6 +1,6 @@
 # CramptoGame · Ce qu'il reste à faire
 
-Ce document résume ce qu'il reste à faire, à vérifier et à décider sur le projet, à la date du 12 décembre 2026 (branche `Rework`). Le détail des règles est dans la [documentation complète](documentation.md).
+Ce document résume ce qu'il reste à faire, à vérifier et à décider sur le projet, à la date du 16 décembre 2026 (branche `Rework`). Le détail des règles est dans la [documentation complète](documentation.md).
 
 La colonne **Fait** sert de liste à cocher pour l'équipe.
 
@@ -8,7 +8,7 @@ La colonne **Fait** sert de liste à cocher pour l'équipe.
 
 | Fait | Tâche | Détail | Où |
 |---|---|---|---|
-| ☐ | Commiter la refonte | Toute la refonte (personnages, choix, imprévus, écrans, règles de situation) et le dossier `docs/` ne sont pas encore commités sur la branche `Rework` | dépôt git |
+| ☐ | Commiter les derniers changements | La refonte et la nouvelle scolarité sont commitées. Restent à commiter : les images du tutoriel, le texte du mode année et la mise à jour de `docs/` (documentation, site, captures) | dépôt git |
 | ☐ | Mettre à jour le README | Il décrit encore l'ancienne version : quatre personnages, une année, un mode infini | `README.md` |
 | ☐ | Fusionner vers `main` | Une fois la refonte validée, ouvrir une merge request de `Rework` vers `main` | GitLab |
 
@@ -21,8 +21,8 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 | ☐ | Travail des étudiants hors UE | 3 travaux par semaine au plus | 964 heures par an (60 % de la durée légale), environ 20 h par semaine | `game_manager.gd` |
 | ☐ | Bourse CROUS et assiduité | Suspendue au 4ᵉ cours séché | Obligation d'assiduité, suspension possible. Le chiffre 4 est un choix de jeu | `game_manager.gd` |
 | ☐ | Montant de la bourse CROUS | 260 € toutes les 4 semaines | De 1 450 € à 6 300 € par an selon l'échelon, sur 10 mois | `character_data.gd` |
-| ☐ | Bourse au mérite | 12/20 en semaine 8, sinon −50 % | Une moyenne minimale est souvent demandée. Le seuil et la baisse sont des choix de jeu | `game_manager.gd` |
-| ☐ | Validation du semestre | 10/20 de moyenne | 10/20 avec compensation entre les matières | `game_manager.gd` |
+| ☐ | Bourse au mérite | 12/20 de scolarité au contrôle de la semaine 8, sinon −50 % | Une moyenne minimale est souvent demandée. Le seuil et la baisse sont des choix de jeu | `game_manager.gd` |
+| ☐ | Validation du semestre | 10/20 de scolarité à chaque contrôle du vendredi | 10/20 de moyenne avec compensation entre les matières : le jeu simplifie | `friday_test.gd` |
 | ☐ | Délai avant la préfecture | 1 semaine après le dossier | Le délai varie selon les préfectures | `game_manager.gd` |
 | ☐ | Prix du renouvellement | 75 € | 50 € de taxe + 25 € de droit de timbre | `game_manager.gd` |
 | ☐ | Quand renouveler | Avant la semaine limite | Sur l'ANEF, entre 4 et 2 mois avant la fin du titre | `end_game.gd` |
@@ -32,8 +32,8 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 
 | Fait | Question | Ce qu'il faut savoir |
 |---|---|---|
-| ☐ | Que change le **mode année** au second semestre ? | Aujourd'hui, seul un point de moins aux contrôles change. À décider : un deuxième titre de séjour, de nouveaux décors, d'autres règles… |
-| ☐ | Garder ou ajuster l'**équilibrage** ? | En jouant sérieusement, on gagne avec tout le monde. Antoine est le plus dur en jeu « équilibré » (55 % de victoires). Diego a la moyenne la plus juste (10,9). Voir la partie 12 de la documentation |
+| ☐ | Que change le **mode année** au second semestre ? | Aujourd'hui, le second semestre a les mêmes règles que le premier. À décider : un deuxième titre de séjour, de nouveaux décors, d'autres règles… |
+| ☐ | Garder ou ajuster l'**équilibrage** ? | Avec la nouvelle scolarité, on gagne avec tout le monde en jouant sérieusement (120 parties sur 120). En jeu « équilibré », seul Antoine perd parfois (90 % de victoires, 2 défaites « loyer »). Diego a la scolarité la plus juste (environ 11/20). Au hasard, on échoue toujours au contrôle avant la semaine 8. Voir la partie 12 de la documentation |
 | ☐ | Le **style final de la boutique** | La boutique n'a pas encore le style des autres écrans |
 | ☐ | Les **anciens événements des personnages** | Les 24 événements propres aux personnages ont été supprimés. Leurs idées sont en partie devenues des règles ; les fichiers restent dans l'historique git |
 

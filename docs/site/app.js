@@ -12,29 +12,32 @@ const RULES = {
   RENT_FREQUENCY: 4,
   CROUS_MAX_ABSENCES: 4,
   MERIT_REVIEW_WEEK: 8,
-  MERIT_MIN_AVERAGE: 12,
+  MERIT_MIN_SCORE: 12,
   MERIT_REDUCED_RATE: 0.5,
   PERMIT_FILE_EVENINGS: 1,
   PERMIT_FILE_EVENINGS_FRENCH: 2,
   PERMIT_DELAY_WEEKS: 1,
   DEPRESSION_THRESHOLD: 20,
-  PASS_AVERAGE: 10,
+  MAX_MOOD: 100,
+  PASS_SCORE: 10,
+  MAX_SCORE: 20,
+  KNOWLEDGE_PER_POINT: 5,
+  SCHOOL_CLOSE_MARGIN: 2,
   WEEKLY_DECAY: 0.5,
-  KNOWLEDGE_BASE: 30,
-  KNOWLEDGE_FORGET_RATE: 0.25,
+  KNOWLEDGE_BASE: 40,
+  KNOWLEDGE_FORGET_RATE: 0.5,
   HABIT_RETURN_RATE: 0.25,
   ABSENCE_LOSS: -0.04,
-  GRADE_RANGE: 4,
   JOB_PAY: 45,
   PREFECTURE_PRICE: 75,
 };
 
 const STAT_NAMES = {
-  science: "Science", literature: "Littérature", methodology: "Méthodologie", attendance: "Assiduité",
+  knowledge: "Connaissances", methodology: "Méthodologie", attendance: "Assiduité",
   social: "Vie sociale", leisure: "Loisirs", sleep: "Sommeil",
 };
 const MULTIPLIERS = ["methodology", "attendance", "sleep"];
-const SCHOOL_STATS = ["science", "literature", "methodology", "attendance"];
+const SCHOOL_STATS = ["knowledge", "methodology", "attendance"];
 const MOOD_STATS = ["social", "leisure", "sleep"];
 const MOBILITY_NAMES = ["Natif", "Mobilité pré-bac", "Mobilité post-bac"];
 const MOBILITY_TEXTS = [
@@ -48,19 +51,19 @@ const CATEGORY_KEYS = {
   Loisirs: "loisirs", Repos: "repos", Famille: "famille",
 };
 const WEEKEND_ACTIVITIES = [
-  { name: "Réviser", object: "Les livres", effects: [["science", 1], ["literature", 1], ["leisure", -2]] },
+  { name: "Réviser", object: "Les livres", effects: [["knowledge", 2], ["leisure", -2]] },
   { name: "Sortir", object: "La veste", effects: [["social", 5], ["leisure", 2], ["sleep", -0.03]] },
   { name: "Se reposer", object: "Le lit", effects: [["sleep", 0.05], ["leisure", 1]] },
 ];
 
 // What makes each character different, and an advice, the same as in the documentation
 const CHARACTER_NOTES = {
-  1: { differences: ["Le meilleur élève au départ : 100 % de chances au premier contrôle.", "Un moral fragile : 27,6 au départ, tout près du seuil de 20.", "Il ne peut pas sécher : au 4e cours séché, il perd sa bourse et sa marge.", "Le job aide à payer, mais coûte du sommeil."], advice: "Aller en cours tous les matins, alterner révisions, repos et sorties, et prendre quelques services." },
+  1: { differences: ["Le meilleur élève au départ : 16,2/20 de scolarité.", "Un moral fragile : 27,6 au départ, tout près du seuil de 20.", "Il ne peut pas sécher : au 4e cours séché, il perd sa bourse et sa marge.", "Le job aide à payer, mais coûte du sommeil."], advice: "Aller en cours tous les matins, alterner révisions, repos et sorties, et prendre quelques services." },
   2: { differences: ["Le trajet : chaque cours lui coûte trois fois plus de sommeil.", "La famille compte sur elle : « Aider à la maison » remplace l'appel.", "L'argent n'est pas un problème : sa difficulté, c'est la fatigue."], advice: "Placer des « Dormir tôt » régulièrement pour compenser le trajet." },
-  3: { differences: ["Aucune contrainte : pas de titre de séjour (UE), pas de limite de travail, de l'argent qui rentre.", "Le meilleur moral du jeu : 84 au départ.", "Mais la scolarité la plus faible : 49 % de chances au premier contrôle."], advice: "Aller en cours et réviser beaucoup : elle a de la marge pour le reste." },
+  3: { differences: ["Aucune contrainte : pas de titre de séjour (UE), pas de limite de travail, de l'argent qui rentre.", "Le meilleur moral du jeu : 84 au départ.", "Mais la scolarité la plus faible : 10,4/20 au départ, tout juste au-dessus du seuil."], advice: "Aller en cours et réviser dès la première semaine : elle a de la marge pour le reste." },
   4: { differences: ["Il doit travailler : sans revenu, ses 300 € tiennent deux échéances.", "Hors UE : 3 travaux par semaine au plus.", "Titre de séjour à renouveler avant la fin de la semaine 10.", "La famille compte sur lui le soir."], advice: "2 ou 3 services par semaine, garder 75 € pour la préfecture, envoyer le dossier tôt." },
-  5: { differences: ["La langue : le cours ne fait pas monter sa littérature, réviser lui coûte plus.", "Le titre de séjour le plus urgent : fin de la semaine 6, et deux soirs de dossier.", "Un capital qui fond : −200 € toutes les 4 semaines.", "Seul, loin de sa famille : les amis comptent double."], advice: "Commencer le dossier dès la semaine 1 ou 2, aller en cours, sortir pour tenir le moral." },
-  6: { differences: ["La pression des notes : 12/20 en semaine 8, sinon la moitié de sa bourse disparaît.", "La meilleure en sciences, très assidue : 100 % au premier contrôle.", "La plus seule : vie sociale 20, moral 27,5 au départ.", "Titre de séjour avant la fin de la semaine 13."], advice: "Viser 12 de moyenne sur les 8 premières semaines, sans négliger le moral." },
+  5: { differences: ["La langue : le cours ne lui donne que +1 en connaissances, et réviser lui coûte plus de loisirs.", "Le titre de séjour le plus urgent : fin de la semaine 6, et deux soirs de dossier.", "Un capital qui fond : −200 € toutes les 4 semaines.", "Seul, loin de sa famille : les amis comptent double."], advice: "Commencer le dossier dès la semaine 1 ou 2, aller en cours, sortir pour tenir le moral." },
+  6: { differences: ["La pression des résultats : 12/20 de scolarité au contrôle de la semaine 8, sinon la moitié de sa bourse disparaît.", "Méthodique et très assidue : 14,3/20 de scolarité au départ.", "La plus seule : vie sociale 20, moral 27,5 au départ.", "Titre de séjour avant la fin de la semaine 13."], advice: "Garder sa scolarité au-dessus de 12 jusqu'au contrôle de la semaine 8, sans négliger le moral." },
 };
 
 // Situations of the comparison, the same as in the documentation
@@ -73,12 +76,12 @@ const COMPARE_SITUATIONS = [
   {
     name: "Sécher 4 cours",
     intro: "Quatre matins sans cours dans le semestre.",
-    results: { 1: ["Bourse CROUS suspendue : −300 € à chaque échéance ensuite.", "bad"], 2: ["L'assiduité baisse.", ""], 3: ["L'assiduité baisse.", ""], 4: ["L'assiduité baisse.", ""], 5: ["L'assiduité baisse.", ""], 6: ["L'assiduité baisse, et la moyenne de la semaine 8 est en danger.", ""] },
+    results: { 1: ["Bourse CROUS suspendue : −300 € à chaque échéance ensuite.", "bad"], 2: ["L'assiduité baisse.", ""], 3: ["L'assiduité baisse.", ""], 4: ["L'assiduité baisse.", ""], 5: ["L'assiduité baisse.", ""], 6: ["L'assiduité baisse, et le contrôle de la semaine 8 est en danger.", ""] },
   },
   {
     name: "11/20 en semaine 8",
-    intro: "Une moyenne de 11/20 aux contrôles à la fin de la semaine 8.",
-    results: { 1: ["Rien : le semestre se valide à 10.", "good"], 2: ["Rien.", "good"], 3: ["Rien.", "good"], 4: ["Rien.", "good"], 5: ["Rien.", "good"], 6: ["Bourse au mérite réduite : 210 € au lieu de 420 €.", "bad"] },
+    intro: "Une scolarité de 11/20 au contrôle de la semaine 8.",
+    results: { 1: ["Rien : le contrôle est réussi, il faut 10.", "good"], 2: ["Rien.", "good"], 3: ["Rien.", "good"], 4: ["Rien.", "good"], 5: ["Rien.", "good"], 6: ["Bourse au mérite réduite : 210 € au lieu de 420 €.", "bad"] },
   },
   {
     name: "Travailler 5 soirs",
@@ -88,7 +91,7 @@ const COMPARE_SITUATIONS = [
   {
     name: "Aller en cours",
     intro: "Le même choix du matin.",
-    results: { 1: ["Science +1, Littérature +1, Assiduité +0,01, Sommeil −0,01.", ""], 2: ["Une heure de RER : Sommeil −0,03.", "bad"], 3: ["Effets normaux.", ""], 4: ["Effets normaux.", ""], 5: ["Le prof parle vite : pas de +1 en Littérature.", "bad"], 6: ["Effets normaux.", ""] },
+    results: { 1: ["Connaissances +2, Assiduité +0,01, Sommeil −0,01.", ""], 2: ["Une heure de RER : Sommeil −0,03.", "bad"], 3: ["Effets normaux.", ""], 4: ["Effets normaux.", ""], 5: ["Le prof parle vite : Connaissances +1 seulement.", "bad"], 6: ["Effets normaux.", ""] },
   },
   {
     name: "Le soir en famille",
@@ -108,10 +111,10 @@ const COMPARE_SITUATIONS = [
 ];
 
 const END_CARDS = [
-  { title: "Victoire", isWin: true, reason: "Semestre validé avec 12,0/20 de moyenne", background: "victory", advice: "Tu as su garder l'équilibre entre tes études, ton moral et ton budget tout au long du semestre. Bravo pour cette belle gestion de ta vie d'étudiant !", when: "Moyenne d'au moins 10/20 à la fin de la semaine 16 (et de chaque semestre en mode année)." },
+  { title: "Victoire", isWin: true, reason: "Semestre validé : 13,2/20 de scolarité au dernier contrôle", background: "victory", advice: "Tu as su garder l'équilibre entre tes études, ton moral et ton budget tout au long du semestre. Bravo pour cette belle gestion de ta vie d'étudiant !", when: "Tous les contrôles du vendredi réussis jusqu'à la semaine 16 (sur les deux semestres en mode année)." },
   { title: "Défaite", reason: "Tu n'as pas pu payer ton loyer", background: "defeat_rent", advice: "Garde toujours de côté ce qui part toutes les 4 semaines. Attention aux abonnements de la boutique : ils sont prélevés en plus. Si ta bourse a été suspendue ou réduite, le jeu te le rappelle. Les petits boulots de la semaine aident à remplir la caisse.", when: "L'argent ne couvre pas un paiement des 4 semaines." },
   { title: "Défaite", reason: "Ta santé mentale a lâché", background: "defeat_depression", still: true, advice: "Ton moral dépend de ta vie sociale et de tes loisirs, multipliés par ton sommeil. Ne sacrifie pas tes nuits pour réviser et garde du temps pour tes amis et pour souffler. Et dans la vraie vie, si ça ne va pas, parles-en à un proche ou au service de santé de ta fac.", when: "Le moral passe sous 20, à n'importe quel moment." },
-  { title: "Défaite", reason: "Tu n'as pas validé ton semestre : 8,5/20 de moyenne", background: "defeat_school", advice: "Ta chance au contrôle du vendredi dépend de ta science et de ta littérature, multipliées par ta méthodologie et ton assiduité. Aller en cours et réviser régulièrement font monter ces stats, et donc tes notes.", when: "Moyenne sous 10/20 à la fin de la semaine 16." },
+  { title: "Défaite", reason: "Au contrôle de la semaine 4, ta scolarité était de 8,1/20 : il fallait au moins 10/20", background: "defeat_school", advice: "Ta scolarité dépend de tes connaissances, multipliées par ta méthodologie et ton assiduité. Chaque semaine, on oublie une partie de ce qu'on a appris : aller en cours et réviser régulièrement la font remonter avant le contrôle du vendredi.", when: "La scolarité est sous 10/20 au contrôle d'un vendredi." },
   { title: "Défaite", reason: "Ton titre de séjour n'a pas été renouvelé à temps : tu as reçu une OQTF", background: "defeat_oqtf", advice: "Le renouvellement se fait en deux étapes : un dossier en ligne sur le site de l'ANEF, puis un rendez-vous à la préfecture au moins une semaine après. Commence dès le début du semestre et garde de quoi payer le timbre fiscal. Dans la vraie vie, la demande se fait 2 à 4 mois avant la fin du titre, et le service international de ta fac ou une association peuvent t'aider.", when: "Le titre de séjour n'est pas renouvelé à la fin de la semaine limite (Diego 6, Moussa 10, Linh 13)." },
 ];
 
@@ -152,10 +155,6 @@ function formatAverage(value) {
   return value.toFixed(1).replace(".", ",");
 }
 
-function formatChance(value) {
-  return Math.round(value * 100) + " %";
-}
-
 function characterById(id) {
   return characters.find((character) => character.id === id);
 }
@@ -173,7 +172,7 @@ function randomInt(count) {
 function newState(character) {
   return {
     week: 1, semester: 1, money: character.startingMoney, stats: { ...character.stats },
-    workSlots: 0, skipped: 0, isSuspended: false, isReduced: false, grades: [],
+    workSlots: 0, skipped: 0, isSuspended: false, isReduced: false, scores: [],
     fileEvenings: 0, fileWeek: 0, isPermitRenewed: false, inventory: {},
   };
 }
@@ -282,37 +281,22 @@ function statsAfter(stats, effects) {
   return result;
 }
 
-function level(stats) {
-  return clamp(((stats.science + stats.literature) / 2) * ((stats.methodology + stats.attendance) / 2), 0, 100);
+// School score out of 20, like FridayTest.get_score(): the knowledge, multiplied by the mean of the methodology and the attendance, divided by 5
+function schoolScore(stats) {
+  return clamp((stats.knowledge * ((stats.methodology + stats.attendance) / 2)) / RULES.KNOWLEDGE_PER_POINT, 0, RULES.MAX_SCORE);
 }
 
-function expectedGrade(stats, semester = 1) {
-  return clamp(level(stats) / 5 - (semester >= 2 ? 1 : 0), 0, 20);
+// The score is rounded like it is written, so a score shown as "10,0" always passes the test
+function isPassing(score) {
+  return Math.round(score * 10) / 10 >= RULES.PASS_SCORE;
 }
 
-function successChance(stats, semester = 1) {
-  return clamp((expectedGrade(stats, semester) + RULES.GRADE_RANGE - 9.5) / (2 * RULES.GRADE_RANGE), 0, 1);
-}
-
-function rollGrade(stats, semester = 1) {
-  const expected = expectedGrade(stats, semester);
-  return clamp(Math.round(expected + (Math.random() * 2 - 1) * RULES.GRADE_RANGE), 0, 20);
-}
-
-function teacherComment(grade) {
-  if (grade >= 16) return "Excellent travail !";
-  if (grade >= 13) return "Bien, continue comme ça.";
-  if (grade >= 10) return "C'est juste, mais c'est validé.";
-  if (grade >= 7) return "Insuffisant, il faut plus de travail.";
-  return "Très insuffisant. Viens me voir.";
+function formatScore(score) {
+  return formatAverage(Math.round(score * 10) / 10);
 }
 
 function mood(stats) {
   return clamp(((stats.social + stats.leisure) / 2) * stats.sleep, 0, 100);
-}
-
-function average(grades) {
-  return grades.length ? grades.reduce((total, grade) => total + grade, 0) / grades.length : 0;
 }
 
 function scholarshipName(character, state) {
@@ -350,7 +334,7 @@ function rulesOf(character) {
   if (character.hasJob) rules.push("Job du soir : " + RULES.JOB_PAY + " € par service.");
   if (character.nationality === 2) rules.push("Hors UE : " + RULES.MAX_WORK_SLOTS + " travaux au plus par semaine.");
   if (character.scholarship === 1) rules.push("Bourse CROUS : suspendue jusqu'à la fin du semestre au " + RULES.CROUS_MAX_ABSENCES + "e cours séché.");
-  if (character.scholarship === 2) rules.push("Bourse au mérite : " + RULES.MERIT_MIN_AVERAGE + "/20 de moyenne exigée fin semaine " + RULES.MERIT_REVIEW_WEEK + ", sinon elle baisse de moitié.");
+  if (character.scholarship === 2) rules.push("Bourse au mérite : " + RULES.MERIT_MIN_SCORE + "/20 de scolarité exigée au contrôle de la semaine " + RULES.MERIT_REVIEW_WEEK + ", sinon elle baisse de moitié.");
   if (character.hasLongCommute) rules.push("Une heure de trajet : chaque cours te coûte du sommeil.");
   if (character.isLearningFrench) rules.push("Tu apprends le français : réviser et remplir des papiers te prend plus de temps.");
   if (character.permitWeek > 0) {
@@ -362,8 +346,14 @@ function rulesOf(character) {
   return rules;
 }
 
-function slotChoices(slot) {
-  return dayChoices.filter((choice) => (slot === "morning" ? choice.morning : choice.evening));
+// Choices of a moment of the day. With a character, the choices removed from their evening are left out
+// (the characters who have a job do not see the meal delivery in the evening)
+function slotChoices(slot, character, state) {
+  return dayChoices.filter((choice) => {
+    if (slot === "morning") return choice.morning;
+    if (!choice.evening) return false;
+    return !character || !(choice.eveningHiddenConditions || []).some((condition) => isMet(condition, character, state));
+  });
 }
 
 // ---------- Pieces of interface ----------
@@ -374,9 +364,9 @@ function moodColor(value) {
   return "#4cd964";
 }
 
-function averageColor(value) {
-  if (value < RULES.PASS_AVERAGE) return "#ff5959";
-  if (value < RULES.PASS_AVERAGE + 2) return "#ffa633";
+function schoolColor(value) {
+  if (!isPassing(value)) return "#ff5959";
+  if (value < RULES.PASS_SCORE + RULES.SCHOOL_CLOSE_MARGIN) return "#ffa633";
   return "#4cd964";
 }
 
@@ -393,30 +383,24 @@ function statRow(stat, value, after) {
     + "%;" + (changed ? "background:var(--stat-orange)" : "") + '"></div></div><span class="value ' + (changed ? "change" : "") + '">' + text + "</span></div>";
 }
 
-// The two scores of the game with their stats: school results and mood
-function scoresHtml(stats, after, schoolValue) {
+// The two scores of the game with their stats, like the panel of the game: "12,5 / 20" and "80 / 100"
+// The white mark of each bar is the minimum: 10/20 at the Friday test, 20 for the mood
+function scoresHtml(stats, after) {
+  const schoolBefore = schoolScore(stats);
+  const schoolAfter = after ? schoolScore(after) : schoolBefore;
+  const schoolText = after && formatScore(schoolAfter) !== formatScore(schoolBefore) ? formatScore(schoolBefore) + " → " + formatScore(schoolAfter) : formatScore(schoolBefore);
   const moodBefore = mood(stats);
   const moodAfter = after ? mood(after) : moodBefore;
   const moodText = (after && Math.trunc(moodAfter) !== Math.trunc(moodBefore) ? Math.trunc(moodBefore) + " → " + Math.trunc(moodAfter) : Math.trunc(moodBefore));
   let html = '<div class="score"><div class="score-row main"><span>Scolarité</span><div class="bar"><div class="fill" style="width:'
-    + schoolValue.percent + "%;background:" + schoolValue.color + '"></div>' + (schoolValue.isChance ? "" : '<div class="threshold" style="left:50%"></div>') + '</div><span class="value" style="color:'
-    + schoolValue.color + '">' + schoolValue.text + "</span></div>";
+    + (schoolAfter / RULES.MAX_SCORE) * 100 + "%;background:" + schoolColor(schoolAfter) + '"></div><div class="threshold" style="left:' + (RULES.PASS_SCORE / RULES.MAX_SCORE) * 100
+    + '%"></div></div><span class="value" style="color:' + schoolColor(schoolAfter) + '">' + schoolText + ' <span class="limit">/ ' + RULES.MAX_SCORE + "</span></span></div>";
   for (const stat of SCHOOL_STATS) html += statRow(stat, stats[stat], after ? after[stat] : undefined);
   html += '</div><div class="score"><div class="score-row main"><span>Moral</span><div class="bar"><div class="fill" style="width:' + moodAfter
     + "%;background:" + moodColor(moodAfter) + '"></div><div class="threshold" style="left:' + RULES.DEPRESSION_THRESHOLD + '%"></div></div><span class="value" style="color:'
-    + moodColor(moodAfter) + '">' + moodText + ' <span class="limit">/ ' + RULES.DEPRESSION_THRESHOLD + "</span></span></div>";
+    + moodColor(moodAfter) + '">' + moodText + ' <span class="limit">/ ' + RULES.MAX_MOOD + "</span></span></div>";
   for (const stat of MOOD_STATS) html += statRow(stat, stats[stat], after ? after[stat] : undefined);
   return html + "</div>";
-}
-
-// School score of the panel: the average when there are grades, otherwise the chance at the next test
-function schoolScore(state, stats) {
-  if (state.grades.length) {
-    const value = average(state.grades);
-    return { percent: value * 5, color: averageColor(value), text: formatAverage(value) + " / 20" };
-  }
-  const chance = successChance(stats, state.semester);
-  return { percent: chance * 100, color: "#3390f2", text: formatChance(chance), isChance: true };
 }
 
 // Card of a choice: category, name, cost or item, grey with the reason when it is not possible
@@ -457,9 +441,6 @@ function openChoiceWindow(choice, character, state, slot, onConfirm) {
       ? '<p><span class="why">Objet utilisé :</span> ' + escapeHtml(choice.item) + " (une unité disparaît).</p>"
       : '<p><span class="why">Objet :</span> ' + escapeHtml(choice.item) + " te sert, tu le gardes.</p>";
   }
-  const before = formatChance(successChance(state.stats, state.semester));
-  const afterChance = formatChance(successChance(after, state.semester));
-  if (before !== afterChance) text += '<p><span class="test-color">Prochain contrôle :</span> chance d\'avoir la moyenne ' + before + " → " + afterChance + "</p>";
   const money = view.money === 0
     ? state.money + " € (aucun changement)"
     : '<span class="' + (view.money > 0 ? "gain" : "loss") + '">' + state.money + " € → " + (state.money + view.money) + " €</span>";
@@ -472,7 +453,7 @@ function openChoiceWindow(choice, character, state, slot, onConfirm) {
   const modal = document.getElementById("modal");
   modal.innerHTML = '<div class="window"><div class="left-page paper"><span class="card-name">' + escapeHtml(view.name) + "</span>" + category + price + item
     + '</div><div class="right-page panel" style="margin:0"><h4>Description</h4><div class="text">' + text + "</div><h4>Porte-monnaie</h4><div class=\"text\">" + money + "</div>"
-    + scoresHtml(state.stats, after, schoolScore(state, after)) + '</div><div class="actions">' + actions + "</div></div>";
+    + scoresHtml(state.stats, after) + '</div><div class="actions">' + actions + "</div></div>";
   modal.classList.add("open");
   modal.onclick = (event) => {
     const action = event.target.closest("[data-action]");
@@ -620,12 +601,12 @@ function renderWeek(day) {
   const detail = document.getElementById("day-detail");
   if (day >= 5) {
     detail.innerHTML = '<div class="column"><div class="moment-title">Le week-end</div><p>Une activité dans la chambre, qui termine le week-end : <span class="tip">Réviser</span>, <span class="tip">Sortir</span> ou <span class="tip">Se reposer</span>. Avant, on peut passer à la <span class="tip">boutique</span> (ordinateur) et voir ses <span class="tip">résultats</span> (tableau).</p></div>'
-      + '<div class="column"><div class="moment-title">Entre deux semaines</div><ol style="margin:0;padding-left:20px;font-size:14px"><li>Toutes les 4 semaines : paiement (sinon défaite « loyer »).</li><li>Semaine 8 : contrôle de la bourse au mérite.</li><li>Date limite du titre de séjour (sinon OQTF).</li><li>Semaine 16 : moyenne ≥ 10/20 ?</li><li>Le temps efface un peu les stats, puis le moral est vérifié.</li><li>Nouvelle semaine, nouveaux objets en boutique.</li></ol></div>';
+      + '<div class="column"><div class="moment-title">Entre deux semaines</div><ol style="margin:0;padding-left:20px;font-size:14px"><li>Toutes les 4 semaines : paiement (sinon défaite « loyer »).</li><li>Semaine 8 : contrôle de la bourse au mérite.</li><li>Date limite du titre de séjour (sinon OQTF).</li><li>Après la semaine 16 : victoire (ou second semestre en mode année).</li><li>Le temps efface un peu les stats, puis le moral est vérifié.</li><li>Nouvelle semaine, nouveaux objets en boutique.</li></ol></div>';
     return;
   }
   const morning = '<div class="column"><div class="moment-title">' + DAY_NAMES[day] + " matin</div>" + chips("morning")
     + '<p style="margin-top:10px;font-size:13px">Tout choix qui n\'est pas <span class="tip">Aller en cours</span> est une <span class="absence">absence</span> : l\'assiduité baisse.</p></div>';
-  const friday = day === 4 ? '<div class="column" style="grid-column:1 / -1"><div class="moment-title">Vendredi après-midi : le contrôle</div><p style="margin:0">La chance d\'avoir la moyenne s\'affiche, puis la note est tamponnée sur la copie. Elle compte pour la moyenne du semestre.</p></div>' : "";
+  const friday = day === 4 ? '<div class="column" style="grid-column:1 / -1"><div class="moment-title">Vendredi après-midi : le contrôle</div><p style="margin:0">Le contrôle vérifie la scolarité : elle reste cachée jusqu\'au clic sur « Passer le contrôle », puis elle s\'écrit sur la copie avec le tampon <span class="gain">Réussi</span> ou <span class="loss">Échec</span>. Sous 10/20, la partie s\'arrête : échec scolaire.</p></div>' : "";
   const evening = '<div class="column"><div class="moment-title">' + DAY_NAMES[day] + " soir</div>" + chips("evening")
     + '<p style="margin-top:10px;font-size:13px">Le soir, un voile bleu tombe sur le décor. Avant chaque choix, un <span class="tip">imprévu</span> peut arriver (2 par semaine).</p></div>';
   detail.innerHTML = day === 4 ? morning + evening + friday : morning + evening;
@@ -647,7 +628,7 @@ function renderSemester(id) {
     if (week % RULES.RENT_FREQUENCY === 0) marks += '<span class="mark pay">' + formatMoney(balance) + "</span>";
     if (character.scholarship === 2 && week === RULES.MERIT_REVIEW_WEEK) marks += '<span class="mark merit">12/20</span>';
     if (character.permitWeek === week) marks += '<span class="mark permit">titre</span>';
-    if (week === RULES.SEMESTER_WEEKS) marks += '<span class="mark final">≥10</span>';
+    if (week === RULES.SEMESTER_WEEKS) marks += '<span class="mark final">fin</span>';
     html += '<div class="week">S' + week + '<div class="marks">' + marks + "</div></div>";
   }
   document.getElementById("semester").innerHTML = html;
@@ -682,8 +663,8 @@ function selectCharacter(id) {
   idle.canvas = document.getElementById("idle");
   idle.time = 0;
 
-  document.getElementById("character-scores").innerHTML = "<h3>Statistiques de départ</h3>" + scoresHtml(state.stats, undefined, schoolScore(state, state.stats))
-    + '<p class="soft" style="margin:0">Scolarité : chance d\'avoir la moyenne au premier contrôle (note attendue ' + formatAverage(expectedGrade(state.stats)) + "/20).</p>";
+  document.getElementById("character-scores").innerHTML = "<h3>Statistiques de départ</h3>" + scoresHtml(state.stats)
+    + '<p class="soft" style="margin:0">Scolarité = connaissances × moyenne de la méthodologie et de l\'assiduité ÷ 5. Il faut au moins ' + RULES.PASS_SCORE + "/20 à chaque contrôle du vendredi.</p>";
 
   const lines = monthlyLines(character, null);
   const total = lines.reduce((sum, line) => sum + line[1], 0);
@@ -696,7 +677,7 @@ function selectCharacter(id) {
     + '</ul><p class="difference"><strong>Conseil :</strong> ' + escapeHtml(notes.advice) + "</p></div></div>";
 
   for (const slot of ["morning", "evening"]) {
-    const choices = slotChoices(slot);
+    const choices = slotChoices(slot, character, state);
     const board = document.getElementById(slot + "-board");
     board.innerHTML = choices.map((choice, index) => cardHtml(choice, character, state, index, lockedReason(choice, character, state))).join("");
     board.onclick = (event) => {
@@ -734,7 +715,7 @@ function startTrial(id) {
   const character = characterById(id);
   Object.assign(trial, {
     character, state: newState(character), day: 0, slot: "morning", imprevuSlots: [], seen: [], phase: "choice",
-    event: null, isTestDone: false, grade: null, log: [], end: null, weekLog: [], hasStarted: false,
+    event: null, isTestDone: false, score: null, log: [], end: null, weekLog: [], hasStarted: false,
   });
   document.getElementById("trial-name").textContent = character.name;
   const tabs = document.getElementById("trial-tabs");
@@ -825,7 +806,7 @@ function nextTrialMoment() {
     trial.slot = "evening";
     if (trial.day === 4 && !trial.isTestDone) {
       trial.phase = "test";
-      trial.grade = null;
+      trial.score = null;
       renderTrial();
       return;
     }
@@ -858,19 +839,18 @@ function finishTrialWeek() {
     state.money += balance;
     addLog("Paiement des 4 semaines : " + formatMoney(balance));
   }
-  if (character.scholarship === 2 && state.week === RULES.MERIT_REVIEW_WEEK && average(state.grades) < RULES.MERIT_MIN_AVERAGE) {
+  if (character.scholarship === 2 && state.week === RULES.MERIT_REVIEW_WEEK && state.scores.length && state.scores[state.scores.length - 1] < RULES.MERIT_MIN_SCORE) {
     state.isReduced = true;
-    addLog("Moyenne sous 12 : bourse au mérite réduite de moitié.");
+    addLog("Scolarité sous 12 au contrôle : bourse au mérite réduite de moitié.");
   }
   if (character.permitWeek > 0 && !state.isPermitRenewed && state.week >= character.permitWeek) return endTrial("oqtf");
-  if (state.week >= RULES.SEMESTER_WEEKS) return endTrial(average(state.grades) >= RULES.PASS_AVERAGE ? "victoire" : "echec");
+  // Each Friday test was passed, otherwise the game would be over: at the end of the semester, it is validated
+  if (state.week >= RULES.SEMESTER_WEEKS) return endTrial("victoire");
   state.week += 1;
   const stats = state.stats;
   stats.social = clamp(stats.social - RULES.WEEKLY_DECAY, 0, 100);
   stats.leisure = clamp(stats.leisure - RULES.WEEKLY_DECAY, 0, 100);
-  for (const stat of ["science", "literature"]) {
-    if (stats[stat] > RULES.KNOWLEDGE_BASE) stats[stat] -= (stats[stat] - RULES.KNOWLEDGE_BASE) * RULES.KNOWLEDGE_FORGET_RATE;
-  }
+  if (stats.knowledge > RULES.KNOWLEDGE_BASE) stats.knowledge -= (stats.knowledge - RULES.KNOWLEDGE_BASE) * RULES.KNOWLEDGE_FORGET_RATE;
   for (const stat of ["methodology", "attendance"]) stats[stat] = clamp(stats[stat] - (stats[stat] - 1) * RULES.HABIT_RETURN_RATE, 0.5, 2);
   if (mood(stats) < RULES.DEPRESSION_THRESHOLD) return endTrial("depression");
   trial.phase = "summary";
@@ -907,7 +887,7 @@ function trialHud() {
     situation += "Bourse : " + (state.isSuspended ? '<span style="color:var(--red-pen)">suspendue</span>' : state.skipped + "/" + RULES.CROUS_MAX_ABSENCES + " absences");
   }
   if (character.scholarship === 2) {
-    situation += "Bourse : " + (state.isReduced ? '<span style="color:var(--red-pen)">réduite</span>' : state.week > RULES.MERIT_REVIEW_WEEK ? "maintenue" : "moy. 12 en sem. 8");
+    situation += "Bourse : " + (state.isReduced ? '<span style="color:var(--red-pen)">réduite</span>' : state.week > RULES.MERIT_REVIEW_WEEK ? "maintenue" : "scol. 12 en sem. 8");
   }
   return '<div class="hud"><div class="paper-tag">Semaine ' + state.week + "/" + RULES.SEMESTER_WEEKS + "<br>" + moment + '</div><div class="paper-tag hud-frieze">' + frieze
     + '</div><div><div class="paper-tag money-tag">Porte-monnaie : <span class="amount ' + moneyClass + '">' + state.money + " €</span><br>Par mois : <span class=\"" + (balance >= 0 ? "" : "loss") + "\" style=\"color:"
@@ -927,18 +907,12 @@ function renderTrial() {
       + '</div><div class="board" id="trial-board">' + choices.map((choice, index) => cardHtml(choice, character, state, index, lockedReason(choice, character, state))).join("") + "</div>";
   }
   if (trial.phase === "choice") {
-    const choices = slotChoices(trial.slot);
+    const choices = slotChoices(trial.slot, character, state);
     stage = '<div class="stage-title paper-wide">' + DAY_NAMES[trial.day] + " " + (trial.slot === "morning" ? "matin" : "soir") + '</div><div class="board" id="trial-board">'
       + choices.map((choice, index) => cardHtml(choice, character, state, index, lockedReason(choice, character, state))).join("") + "</div>";
   }
   if (trial.phase === "test") {
-    const chance = successChance(state.stats, state.semester);
-    const graded = trial.grade !== null;
-    const grades = state.grades.map((grade, index) => "Semaine " + (index + 1) + " : " + grade + "/20").join(" · ");
-    stage = '<div class="copy paper"><h3>Contrôle</h3><div class="chance-title ' + (graded ? "comment" : "") + '">' + (graded ? teacherComment(trial.grade) : "Chance d'avoir la moyenne") + "</div>"
-      + (graded ? '<div class="grade stamped ' + (trial.grade >= 10 ? "pass" : "fail") + '">' + trial.grade + "/20</div>" : '<div class="grade chance">' + formatChance(chance) + "</div>")
-      + '<p class="info">' + (graded ? "Moyenne du semestre : " + formatAverage(average(state.grades)) + "/20<br>" + grades : "Plus tes stats de scolarité sont hautes, plus tu as de chances d'avoir une bonne note.")
-      + '</p><button class="button small" id="test-action"><span>' + (graded ? "Continuer" : "Passer le contrôle") + "</span></button></div>";
+    stage = testCopyHtml(trial.score, testInfo(trial.score, state), "test-action", trial.score === null ? "Passer le contrôle" : "Continuer");
   }
   if (trial.phase === "weekend") {
     stage = '<div class="stage-title paper-wide">Week-end</div><p style="text-align:center">Choisis une activité : elle termine le week-end.</p><div class="activities" id="trial-weekend">'
@@ -946,38 +920,36 @@ function renderTrial() {
         const after = statsAfter(state.stats, activity.effects);
         return '<button class="activity" data-index="' + index + '" style="font-family:inherit;color:#fff;cursor:pointer;border:2px solid transparent;text-align:left"><h4>' + activity.name + "</h4>"
           + activity.effects.map(([stat, value]) => '<div class="line"><span>' + STAT_NAMES[stat] + '</span><span class="' + (value >= 0 ? "gain" : "loss") + '">' + formatEffect(stat, value).split(" ").pop() + "</span></div>").join("")
-          + '<div class="line" style="margin-top:6px"><span>Moral</span><span>' + Math.trunc(mood(state.stats)) + " → " + Math.trunc(mood(after)) + '</span></div><div class="line"><span>Prochain contrôle</span><span>'
-          + formatChance(successChance(state.stats)) + " → " + formatChance(successChance(after)) + '</span></div><div class="activity-note">' + activity.object + "</div></button>";
+          + '<div class="line" style="margin-top:6px"><span>Moral</span><span>' + Math.trunc(mood(state.stats)) + " → " + Math.trunc(mood(after)) + '</span></div><div class="line"><span>Scolarité</span><span>'
+          + formatScore(schoolScore(state.stats)) + " → " + formatScore(schoolScore(after)) + '</span></div><div class="activity-note">' + activity.object + "</div></button>";
       }).join("") + "</div>";
   }
   if (trial.phase === "summary") {
     const next = RULES.RENT_FREQUENCY - ((state.week - 1) % RULES.RENT_FREQUENCY);
     stage = '<div class="copy paper" style="max-width:620px;text-align:left"><h3 style="text-align:center">Bilan de la semaine ' + (state.week - 1) + "</h3><ul>"
-      + trial.weekLog.map((line) => "<li>" + escapeHtml(line) + "</li>").join("") + "</ul><p>Le temps a fait son œuvre : un peu de savoir oublié, les habitudes qui reviennent vers ×1,00, un peu moins de vie sociale et de loisirs.</p>"
+      + trial.weekLog.map((line) => "<li>" + escapeHtml(line) + "</li>").join("") + "</ul><p>Le temps a fait son œuvre : la moitié des connaissances au-dessus de 40 oubliée, les habitudes qui reviennent vers ×1,00, un peu moins de vie sociale et de loisirs.</p>"
       + "<p>Prochain paiement dans " + next + " semaine" + (next > 1 ? "s" : "") + " : " + formatMoney(monthlyBalance(character, state)) + ".</p>"
       + '<div style="text-align:center"><button class="button small" id="next-week"><span>Semaine suivante</span></button></div></div>';
   }
   if (trial.phase === "end") {
     const texts = {
-      victoire: ["Victoire", "Semestre validé avec " + formatAverage(average(state.grades)) + "/20 de moyenne", END_CARDS[0].advice],
+      victoire: ["Victoire", "Semestre validé : " + formatScore(state.scores[state.scores.length - 1] || 0) + "/20 de scolarité au dernier contrôle", END_CARDS[0].advice],
       loyer: ["Défaite", END_CARDS[1].reason, END_CARDS[1].advice],
       depression: ["Défaite", END_CARDS[2].reason, END_CARDS[2].advice],
-      echec: ["Défaite", "Tu n'as pas validé ton semestre : " + formatAverage(average(state.grades)) + "/20 de moyenne", END_CARDS[3].advice],
+      echec: ["Défaite", "Au contrôle de la semaine " + state.week + ", ta scolarité était de " + formatScore(state.scores[state.scores.length - 1] || 0) + "/20 : il fallait au moins " + RULES.PASS_SCORE + "/20", END_CARDS[3].advice],
       oqtf: ["Défaite", END_CARDS[4].reason, END_CARDS[4].advice],
     }[trial.end];
     stage = '<div class="copy paper" style="max-width:640px"><h3 style="color:' + (trial.end === "victoire" ? "var(--green-pen)" : "var(--red-pen)") + ';font-size:34px">' + texts[0] + "</h3><p>" + texts[1]
       + '</p><p class="info">' + escapeHtml(texts[2]) + '</p><button class="button small" id="restart"><span>Rejouer</span></button></div>';
   }
 
-  const school = schoolScore(state, state.stats);
-  const nextChance = formatChance(successChance(state.stats, state.semester));
-  container.innerHTML = trialHud() + '<div class="trial-layout"><div class="stage">' + stage + '</div><div class="column"><h3>Mes résultats</h3>' + scoresHtml(state.stats, undefined, school)
-    + '<p class="soft" style="font-size:12.5px;margin:0">Chance au prochain contrôle : <span class="test-color">' + nextChance + "</span> · Cours séchés : " + state.skipped
+  container.innerHTML = trialHud() + '<div class="trial-layout"><div class="stage">' + stage + '</div><div class="column"><h3>Mes résultats</h3>' + scoresHtml(state.stats)
+    + '<p class="soft" style="font-size:12.5px;margin:0">Contrôles réussis : <span class="test-color">' + state.scores.filter(isPassing).length + "</span> · Cours séchés : " + state.skipped
     + '</p><div class="log">' + trial.log.slice(0, 40).map((line) => "<div>" + escapeHtml(line) + "</div>").join("") + "</div></div></div>";
 
   const board = document.getElementById("trial-board");
   if (board) {
-    const choices = trial.phase === "imprevu" ? trial.event.choices : slotChoices(trial.slot);
+    const choices = trial.phase === "imprevu" ? trial.event.choices : slotChoices(trial.slot, character, state);
     board.onclick = (event) => {
       const card = event.target.closest(".card");
       if (!card || card.classList.contains("locked")) return;
@@ -999,15 +971,18 @@ function renderTrial() {
   const testAction = document.getElementById("test-action");
   if (testAction) {
     testAction.onclick = () => {
-      if (trial.grade === null) {
-        trial.grade = rollGrade(state.stats, state.semester);
-        state.grades.push(trial.grade);
+      if (trial.score === null) {
+        // The test only checks the school score: there is no luck
+        trial.score = schoolScore(state.stats);
+        state.scores.push(trial.score);
         trial.isTestDone = true;
         trial.hasStarted = true;
-        addLog("Contrôle : " + trial.grade + "/20");
+        addLog("Contrôle : " + formatScore(trial.score) + "/20, " + (isPassing(trial.score) ? "réussi" : "échec"));
         renderTrial();
-      } else {
+      } else if (isPassing(trial.score)) {
         showTrialStep();
+      } else {
+        endTrial("echec");
       }
     };
   }
@@ -1032,6 +1007,24 @@ function renderTrial() {
   if (restart) restart.onclick = () => startTrial(character.id);
 }
 
+// Copy of the Friday test, like the game: the score stays hidden ("?/20") until the test is taken,
+// then it is written with the stamp "Réussi" or "Échec" under it
+function testCopyHtml(score, info, buttonId, buttonText) {
+  const isTaken = score !== null;
+  const stamp = isTaken ? '<div><div class="grade stamped result ' + (isPassing(score) ? "pass" : "fail") + '">' + (isPassing(score) ? "Réussi" : "Échec") + "</div></div>" : "";
+  return '<div class="copy paper"><h3>Contrôle</h3><div class="chance-title">Ta scolarité</div><div><div class="grade chance">' + (isTaken ? formatScore(score) : "?") + "/20</div></div>" + stamp
+    + '<p class="info">' + info + '</p><button class="button small" id="' + buttonId + '"><span>' + buttonText + "</span></button></div>";
+}
+
+// Text under the copy of the trial: the rule before the test, then what happens next
+function testInfo(score, state) {
+  if (score === null) return "Il faut au moins " + RULES.PASS_SCORE + "/20 de scolarité pour réussir le contrôle. Sinon, la partie s'arrête.";
+  if (!isPassing(score)) return "Il fallait au moins " + RULES.PASS_SCORE + "/20 de scolarité : la partie s'arrête.";
+  const left = RULES.SEMESTER_WEEKS - state.week;
+  if (left <= 0) return "C'était le dernier contrôle : ton semestre est validé.";
+  return "Encore " + left + " contrôle" + (left > 1 ? "s" : "") + " avant la fin du semestre.";
+}
+
 // ---------- Compare ----------
 
 function renderCompare(index) {
@@ -1050,8 +1043,8 @@ function renderCompare(index) {
 }
 
 function renderStatCompare(key) {
-  const options = [...Object.keys(STAT_NAMES), "mood", "chance"];
-  const names = { ...STAT_NAMES, mood: "Moral", chance: "Chance au 1er contrôle" };
+  const options = [...Object.keys(STAT_NAMES), "mood", "school"];
+  const names = { ...STAT_NAMES, mood: "Moral", school: "Scolarité" };
   const tabs = document.getElementById("stat-tabs");
   tabs.innerHTML = options.map((option) => '<button class="tab ' + (option === key ? "active" : "") + '" data-key="' + option + '">' + names[option] + "</button>").join("");
   tabs.onclick = (event) => {
@@ -1067,15 +1060,16 @@ function renderStatCompare(key) {
       percent = value;
       text = formatAverage(value);
       color = moodColor(value);
-    } else if (key === "chance") {
-      const value = successChance(character.stats);
-      percent = value * 100;
-      text = formatChance(value);
+    } else if (key === "school") {
+      const value = schoolScore(character.stats);
+      percent = (value / RULES.MAX_SCORE) * 100;
+      text = formatScore(value) + "/20";
+      color = schoolColor(value);
     } else {
       percent = barPercent(key, character.stats[key]);
       text = formatStat(key, character.stats[key]);
     }
-    const threshold = key === "mood" ? '<div class="threshold" style="left:20%"></div>' : "";
+    const threshold = key === "mood" ? '<div class="threshold" style="left:20%"></div>' : key === "school" ? '<div class="threshold" style="left:50%"></div>' : "";
     return '<div class="score-row" style="margin-bottom:8px"><span class="who"><img class="pixel" src="' + portrait(character) + '" alt="">' + character.name + '</span><div class="bar"><div class="fill" style="width:'
       + percent + "%;background:" + color + '"></div>' + threshold + '</div><span class="value" style="color:' + color + '">' + text + "</span></div>";
   }).join("");
@@ -1108,6 +1102,7 @@ function renderMatrix() {
       if (choice.category === "Travail" && character.nationality === 2) text += " · 3/sem.";
       if (choice.permitStep === 1) text += " · " + permitFileEvenings(character) + " soir" + (permitFileEvenings(character) > 1 ? "s" : "");
       if (choice.permitStep === 2) text += " · après le dossier";
+      if (choice.evening && (choice.eveningHiddenConditions || []).some((condition) => isMet(condition, character, state))) text += " · matin seulement";
       html += '<td class="' + (isShown ? "variant" : "yes") + '" title="' + escapeHtml(view.explanation) + '">' + text + "</td>";
     }
     html += "</tr>";
@@ -1115,9 +1110,9 @@ function renderMatrix() {
   table.innerHTML = html + "</tbody>";
 }
 
-// ---------- Friday test and mood calculators ----------
+// ---------- School score and mood calculators ----------
 
-const calculator = { science: 60, literature: 50, methodology: 1, attendance: 1.2, semester: 1, grade: null };
+const calculator = { knowledge: 55, methodology: 1, attendance: 1.2, score: null };
 const moodValues = { social: 50, leisure: 30, sleep: 0.9 };
 
 function sliderHtml(group, stat, value, min, max, step) {
@@ -1127,12 +1122,13 @@ function sliderHtml(group, stat, value, min, max, step) {
 
 function renderCalculators() {
   const presets = characters.map((character) => '<button class="tab" data-preset="' + character.id + '">' + character.name + "</button>").join("");
-  document.getElementById("test-sliders").innerHTML = '<div class="tabs">' + presets + '<button class="tab" data-semester="1">Semestre 2 : non</button></div>'
+  document.getElementById("test-sliders").innerHTML = '<div class="tabs">' + presets + "</div>"
     + SCHOOL_STATS.map((stat) => (isMultiplier(stat) ? sliderHtml("test", stat, calculator[stat], 0.5, 2, 0.05) : sliderHtml("test", stat, calculator[stat], 0, 100, 1))).join("");
   document.getElementById("mood-sliders").innerHTML = MOOD_STATS.map((stat) => (isMultiplier(stat) ? sliderHtml("mood", stat, moodValues[stat], 0.5, 2, 0.05) : sliderHtml("mood", stat, moodValues[stat], 0, 100, 1))).join("");
-  document.getElementById("chance-scale").innerHTML = [6, 7, 8, 9, 10, 11, 12, 13, 14].map((grade) => {
-    const chance = clamp((grade + 4 - 9.5) / 8, 0, 1);
-    return '<div style="background:hsl(' + chance * 120 + ',65%,60%)">' + grade + "<br>" + formatChance(chance) + "</div>";
+  // Knowledge needed for 10/20, for each mean of the methodology and the attendance
+  document.getElementById("pass-scale").innerHTML = [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5].map((multiplier) => {
+    const needed = (RULES.PASS_SCORE * RULES.KNOWLEDGE_PER_POINT) / multiplier;
+    return '<div style="background:hsl(' + clamp((multiplier - 0.8) / 0.7, 0, 1) * 120 + ',65%,60%)">×' + multiplier.toFixed(1).replace(".", ",") + "<br>" + Math.ceil(needed) + "</div>";
   }).join("");
   document.getElementById("controle").addEventListener("input", (event) => {
     const input = event.target;
@@ -1140,12 +1136,11 @@ function renderCalculators() {
     const values = input.dataset.group === "test" ? calculator : moodValues;
     values[input.dataset.stat] = Number(input.value);
     document.getElementById(input.dataset.group + "-" + input.dataset.stat).textContent = formatStat(input.dataset.stat, Number(input.value));
-    calculator.grade = null;
+    calculator.score = null;
     updateCalculators();
   });
   document.getElementById("test-sliders").addEventListener("click", (event) => {
     const preset = event.target.closest("[data-preset]");
-    const semester = event.target.closest("[data-semester]");
     if (preset) {
       const stats = characterById(Number(preset.dataset.preset)).stats;
       for (const stat of SCHOOL_STATS) {
@@ -1153,14 +1148,7 @@ function renderCalculators() {
         document.querySelector('[data-group="test"][data-stat="' + stat + '"]').value = stats[stat];
         document.getElementById("test-" + stat).textContent = formatStat(stat, stats[stat]);
       }
-    }
-    if (semester) {
-      calculator.semester = calculator.semester === 1 ? 2 : 1;
-      semester.textContent = "Semestre 2 : " + (calculator.semester === 2 ? "oui" : "non");
-      semester.classList.toggle("active", calculator.semester === 2);
-    }
-    if (preset || semester) {
-      calculator.grade = null;
+      calculator.score = null;
       updateCalculators();
     }
   });
@@ -1169,24 +1157,24 @@ function renderCalculators() {
 
 function updateCalculators() {
   const stats = calculator;
-  const knowledge = (stats.science + stats.literature) / 2;
   const work = (stats.methodology + stats.attendance) / 2;
-  const expected = expectedGrade(stats, stats.semester);
-  const chance = successChance(stats, stats.semester);
-  document.getElementById("test-formula").innerHTML = "Niveau = savoir " + formatAverage(knowledge) + " × travail " + work.toFixed(2).replace(".", ",") + " = <span class=\"tip\">" + formatAverage(level(stats))
-    + "</span><br>Note attendue = niveau ÷ 5" + (stats.semester === 2 ? " − 1 (semestre 2)" : "") + " = <span class=\"tip\">" + formatAverage(expected) + "</span><br>Note = note attendue ± 4 au hasard, arrondie : entre "
-    + clamp(Math.round(expected - 4), 0, 20) + " et " + clamp(Math.round(expected + 4), 0, 20) + "<br>Chance d'avoir 10 ou plus : <span class=\"test-color\">" + formatChance(chance) + "</span>";
-  const graded = calculator.grade !== null;
-  document.getElementById("test-copy").innerHTML = '<h3>Contrôle</h3><div class="chance-title ' + (graded ? "comment" : "") + '">' + (graded ? teacherComment(calculator.grade) : "Chance d'avoir la moyenne") + "</div>"
-    + (graded ? '<div class="grade stamped ' + (calculator.grade >= 10 ? "pass" : "fail") + '">' + calculator.grade + "/20</div>" : '<div class="grade chance">' + formatChance(chance) + "</div>")
-    + '<p class="info">Plus tes stats de scolarité sont hautes, plus tu as de chances d\'avoir une bonne note.</p><button class="button small" id="calculator-test"><span>' + (graded ? "Repasser le contrôle" : "Passer le contrôle") + "</span></button>";
+  const score = schoolScore(stats);
+  document.getElementById("test-formula").innerHTML = "Travail = moyenne de " + formatStat("methodology", stats.methodology) + " et " + formatStat("attendance", stats.attendance) + " = <span class=\"tip\">×"
+    + work.toFixed(2).replace(".", ",") + "</span><br>Scolarité = connaissances " + stats.knowledge + " × travail ÷ 5 = <span class=\"tip\">" + formatScore(score) + "/20</span><br>"
+    + (isPassing(score) ? '<span class="gain">Contrôle réussi : il faut au moins ' + RULES.PASS_SCORE + "/20.</span>" : '<span class="loss">Échec scolaire : il faut au moins ' + RULES.PASS_SCORE + "/20.</span>");
+  const isTaken = calculator.score !== null;
+  const info = isTaken ? (isPassing(score) ? "Rien n'est tiré au hasard : avec ces stats, le contrôle est toujours réussi." : "Rien n'est tiré au hasard : avec ces stats, la partie s'arrête.")
+    : "Il faut au moins " + RULES.PASS_SCORE + "/20 de scolarité pour réussir le contrôle. Sinon, la partie s'arrête.";
+  // The copy of the page is already a paper: only its content is written in it
+  document.getElementById("test-copy").innerHTML = testCopyHtml(calculator.score, info, "calculator-test", isTaken ? "Cacher la note" : "Passer le contrôle")
+    .replace(/^<div class="copy paper">/, "").replace(/<\/div>$/, "");
   document.getElementById("calculator-test").onclick = () => {
-    calculator.grade = rollGrade(stats, stats.semester);
+    calculator.score = isTaken ? null : score;
     updateCalculators();
   };
   const value = mood(moodValues);
   document.getElementById("mood-result").innerHTML = '<div class="score-row main"><span>Moral</span><div class="bar"><div class="fill" style="width:' + value + "%;background:" + moodColor(value)
-    + '"></div><div class="threshold" style="left:20%"></div></div><span class="value" style="color:' + moodColor(value) + '">' + Math.trunc(value) + ' <span class="limit">/ 20</span></span></div>';
+    + '"></div><div class="threshold" style="left:20%"></div></div><span class="value" style="color:' + moodColor(value) + '">' + Math.trunc(value) + ' <span class="limit">/ ' + RULES.MAX_MOOD + "</span></span></div>";
   document.getElementById("mood-text").innerHTML = "(" + moodValues.social + " + " + moodValues.leisure + ") ÷ 2 × " + formatStat("sleep", moodValues.sleep) + " = " + formatAverage(value) + " · "
     + (value < 20 ? '<span class="loss">Dépression : la partie s\'arrête.</span>' : value < 30 ? '<span style="color:var(--stat-orange)">Fragile : tout près du seuil.</span>' : '<span class="gain">Ça tient.</span>');
 }
@@ -1289,7 +1277,7 @@ renderThumbs();
 selectCharacter(1);
 requestAnimationFrame(animateIdle);
 renderCompare(0);
-renderStatCompare("science");
+renderStatCompare("knowledge");
 renderMatrix();
 renderCalculators();
 document.getElementById("draw-event").addEventListener("click", drawEvent);

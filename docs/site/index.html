@@ -52,8 +52,8 @@
           <div class="goal paper" style="--tilt:-1.5deg">
             <h3>Études</h3>
             <span class="big">≥ 10/20</span>
-            <p>de moyenne aux contrôles du vendredi, à la fin du semestre.</p>
-            <p class="defeat">Sinon : échec scolaire</p>
+            <p>de scolarité à chaque contrôle du vendredi. La scolarité vient des connaissances, de la méthodologie et de l'assiduité.</p>
+            <p class="defeat">Sinon : échec scolaire, tout de suite</p>
           </div>
           <div class="goal paper" style="--tilt:1deg">
             <h3>Moral</h3>
@@ -86,7 +86,7 @@
     <section id="semaine" data-season="01_september_back_to_school">
       <h2 class="section-title paper-wide">Une semaine, un semestre</h2>
       <div class="panel">
-        <p>Du lundi au vendredi, le joueur fait <span class="tip">un choix le matin et un choix le soir</span>. Deux <span class="tip">imprévus</span> tombent chaque semaine, à des moments au hasard. Le <span class="tip">vendredi après-midi</span>, un contrôle donne une note sur 20. Le <span class="tip">week-end</span>, une activité dans la chambre, et la boutique. Clique sur un jour.</p>
+        <p>Du lundi au vendredi, le joueur fait <span class="tip">un choix le matin et un choix le soir</span>. Deux <span class="tip">imprévus</span> tombent chaque semaine, à des moments au hasard. Le <span class="tip">vendredi après-midi</span>, un contrôle vérifie la scolarité : il faut au moins 10/20. Le <span class="tip">week-end</span>, une activité dans la chambre, et la boutique. Clique sur un jour.</p>
         <div class="week-frieze paper-tag" id="week-frieze"></div>
         <div id="day-detail" class="day-detail"></div>
       </div>
@@ -99,7 +99,7 @@
           <span><span class="mark pay">€</span> paiement des 4 semaines</span>
           <span><span class="mark merit">12/20</span> contrôle de la bourse au mérite</span>
           <span><span class="mark permit">titre</span> date limite du titre de séjour</span>
-          <span><span class="mark final">≥10</span> moyenne exigée à la fin</span>
+          <span><span class="mark final">fin</span> fin du semestre</span>
         </div>
       </div>
     </section>
@@ -166,11 +166,12 @@
       <h2 class="section-title paper-wide">Le contrôle et le moral</h2>
       <div class="grid grid-2">
         <div class="panel">
-          <h3>La chance au contrôle du vendredi</h3>
-          <p class="soft">La note ne dépend que des stats de scolarité. Bouge les curseurs, puis passe le contrôle.</p>
+          <h3>La scolarité au contrôle du vendredi</h3>
+          <p class="soft">Le contrôle ne tire rien au hasard : il vérifie que la scolarité est d'au moins 10/20. Bouge les curseurs, puis passe le contrôle.</p>
           <div id="test-sliders"></div>
           <div class="formula" id="test-formula"></div>
-          <div class="chance-scale" id="chance-scale"></div>
+          <p class="soft" style="margin:14px 0 6px">Connaissances nécessaires pour 10/20, selon la moyenne de la méthodologie et de l'assiduité :</p>
+          <div class="chance-scale" id="pass-scale"></div>
         </div>
         <div>
           <div class="copy paper" id="test-copy"></div>
@@ -190,7 +191,7 @@
       <div class="panel">
         <h3>Ce que le temps efface</h3>
         <div class="grid grid-3">
-          <div class="column"><h3>Science, Littérature</h3><p>Chaque semaine, elles perdent <span class="tip">25 %</span> de ce qu'elles ont au-dessus de 30. Avec un cours chaque matin, la science tend vers 45 ; avec en plus une révision chaque soir, vers 60.</p></div>
+          <div class="column"><h3>Connaissances</h3><p>Chaque semaine, elles perdent <span class="tip">la moitié</span> de ce qu'elles ont au-dessus de 40. Avec un cours chaque matin, elles remontent à 60 au contrôle du vendredi ; avec en plus une révision chaque soir, à 78.</p></div>
           <div class="column"><h3>Méthodologie, Assiduité</h3><p>Elles reviennent de <span class="tip">25 %</span> vers ×1,00 chaque semaine : les bonnes habitudes s'entretiennent. Une absence le matin coûte 0,04 d'assiduité.</p></div>
           <div class="column"><h3>Vie sociale, Loisirs</h3><p>Elles perdent <span class="tip">0,5 point</span> par semaine. Le sommeil, lui, ne bouge qu'avec les choix.</p></div>
         </div>

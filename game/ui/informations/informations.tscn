@@ -113,7 +113,7 @@ text = "0%"
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_eudpk")
 theme_override_font_sizes/font_size = 28
-text = "Loisir"
+text = "Loisirs"
 
 [node name="HobbyProgressBar" type="ProgressBar" parent="StatsVBox/StatsGrid" unique_id=511405224]
 custom_minimum_size = Vector2(200, 24)

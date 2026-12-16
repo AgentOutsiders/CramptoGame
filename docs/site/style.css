@@ -759,7 +759,6 @@ p { margin: 0 0 16px; }
 
 .copy h3 { color: var(--ink); font-size: 26px; margin: 0 0 6px; font-weight: normal; }
 .copy .chance-title { color: var(--soft-ink); }
-.copy .chance-title.comment { color: var(--red-pen); }
 
 .grade {
   display: inline-block;
@@ -772,6 +771,7 @@ p { margin: 0 0 16px; }
 .grade.stamped { border: 4px solid currentColor; border-radius: 40px; transform: rotate(-7deg); animation: stamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .grade.pass { color: var(--green-pen); }
 .grade.fail { color: var(--red-pen); }
+.grade.result { font-size: 34px; margin: 0 0 12px; padding: 2px 20px; }
 
 @keyframes stamp {
   from { opacity: 0; transform: scale(2.4) rotate(-17deg); }

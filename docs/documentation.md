@@ -31,7 +31,7 @@
 
 CramptoGame est un jeu de gestion en pixel art sur la **santé mentale des étudiants**. Le joueur incarne un étudiant pendant **un semestre de 16 semaines**, de la rentrée de septembre jusqu'à Noël.
 
-Chaque jour de la semaine, il choisit ce qu'il fait **le matin** et **le soir** : aller en cours, réviser, travailler, voir des amis, dormir, appeler sa famille, faire ses démarches… Chaque choix modifie ses statistiques et son argent. Deux **imprévus** par semaine viennent perturber ses plans. Chaque **vendredi après-midi**, un contrôle lui donne une note sur 20. Le **week-end**, il choisit une activité dans sa chambre et peut faire des achats à la boutique.
+Chaque jour de la semaine, il choisit ce qu'il fait **le matin** et **le soir** : aller en cours, réviser, travailler, voir des amis, dormir, appeler sa famille, faire ses démarches… Chaque choix modifie ses statistiques et son argent. Deux **imprévus** par semaine viennent perturber ses plans. Chaque **vendredi après-midi**, un contrôle vérifie sa **scolarité** : il faut au moins 10/20. Le **week-end**, il choisit une activité dans sa chambre et peut faire des achats à la boutique.
 
 ### 1.2 Le but
 
@@ -39,7 +39,7 @@ Finir le semestre en tenant les trois équilibres à la fois :
 
 | Équilibre | Ce qu'il faut tenir | Sinon… |
 |---|---|---|
-| **Études** | Une moyenne des contrôles du vendredi d'au moins **10/20** à la fin de la semaine 16 | Défaite « échec scolaire » |
+| **Études** | Une scolarité d'au moins **10/20** à chaque contrôle du vendredi | Défaite immédiate « échec scolaire » |
 | **Moral** | Un moral qui ne descend **jamais sous 20** | Défaite immédiate « dépression » |
 | **Argent** | Assez d'argent à chaque échéance (toutes les **4 semaines**) pour payer le loyer et les abonnements | Défaite « loyer » |
 | **Titre de séjour** (3 personnages) | Renouveler son titre de séjour avant la date limite | Défaite « OQTF » |
@@ -66,10 +66,11 @@ La refonte de décembre 2026 suit les retours de l'enseignant. Les grandes diff�
 |---|---|
 | Une année scolaire | Un **semestre de 16 semaines** (mode semestre), ou **deux semestres** (mode année) |
 | Des événements libres pendant la semaine | **Deux choix par jour** (matin et soir), du lundi au vendredi, rangés en **catégories** |
-| Une scolarité à garder au-dessus de 50 | Un **contrôle chaque vendredi** et une **moyenne de 10/20** pour valider |
+| Une scolarité à garder au-dessus de 50 | Une **scolarité sur 20**, vérifiée par un **contrôle chaque vendredi** : sous 10/20, la partie s'arrête |
+| Deux stats de savoir (Science, Littérature) | Une seule : les **Connaissances** |
 | Des personnages qui diffèrent surtout par leurs stats | Des personnages qui diffèrent par leur **situation** : loyer, bourse, job, titre de séjour, trajet, langue |
 | Des événements propres à chaque personnage | **32 imprévus** communs, tirés au hasard (2 par semaine) ; la personnalisation passe par les choix du jour |
-| Un mode infini | Un **mode année** (deux semestres, le second plus exigeant) |
+| Un mode infini | Un **mode année** (deux semestres à la suite) |
 | — | Les règles tirées du réel sont signalées dans le code par **`TODO à vérifier`** |
 
 Le week-end n'a pas changé.
@@ -91,7 +92,7 @@ Le **menu principal** propose « Jouer », « Paramètres » (volume, couleur du
 Le **choix du mode** :
 
 - **Mode semestre** : « Réussis ton premier semestre, de la rentrée de septembre jusqu'à Noël. »
-- **Mode année** : « Enchaîne les deux semestres, de septembre à juin. Le second est plus exigeant. »
+- **Mode année** : « Enchaîne les deux semestres, de septembre à juin. »
 
 ![Choix du personnage](images/character_select.jpg)
 
@@ -99,22 +100,22 @@ Le **choix du personnage** : les six vignettes sont en bas, groupées par profil
 
 ![Briefing de Moussa](images/briefing_4.jpg)
 
-Le **briefing « Avant de commencer »** résume ce qu'il faut savoir avant de jouer :
+Le **briefing « Avant de commencer »** résume en quatre pages ce qu'il faut savoir avant de jouer :
 
-- **Scolarité** : les stats qui donnent les chances au contrôle du vendredi, et le rappel de la moyenne de 10/20 à atteindre.
+- **Scolarité** : les stats qui forment la scolarité, et la règle du contrôle : « Chaque vendredi, le contrôle vérifie ta scolarité : si elle est sous le trait, la partie s'arrête. Tu as toute la semaine pour la faire remonter. »
 - **Moral** : les stats qui forment le moral, et le trait à ne pas franchir.
 - **Ta situation** : l'argent de départ, un tableau de ce qui part et arrive **toutes les 4 semaines** (loyer, bourse, virement des parents) avec le total, puis les règles propres au personnage (job, limite de travail, bourse, titre de séjour, trajet, langue).
+- **Ce qui baisse tout seul chaque semaine** : le tableau de la partie 3.4.
 
 ---
 
 ## 3. Les jauges : scolarité, moral, argent
 
-### 3.1 Les sept statistiques
+### 3.1 Les six statistiques
 
 | Stat | Type | Valeurs | Sert à calculer |
 |---|---|---|---|
-| **Science** | Jauge | 0 à 100 | Scolarité (savoir) |
-| **Littérature** | Jauge | 0 à 100 | Scolarité (savoir) |
+| **Connaissances** | Jauge | 0 à 100 | Scolarité (ce qu'on sait) |
 | **Méthodologie** | Multiplicateur | ×0,50 à ×2,00 | Scolarité (travail) |
 | **Assiduité** | Multiplicateur | ×0,50 à ×2,00 | Scolarité (travail) |
 | **Vie sociale** | Jauge | 0 à 100 | Moral |
@@ -125,41 +126,34 @@ Les jauges vont de 0 à 100. Les multiplicateurs vont de ×0,50 à ×2,00 et mul
 
 ### 3.2 La scolarité et le contrôle du vendredi
 
-Chaque vendredi, entre le choix du matin et celui du soir, le joueur passe un **contrôle**. Sa note dépend uniquement de ses stats de scolarité (pas de matière, pas de stress, pas de fatigue).
+La **scolarité** est une note sur 20 qui résume les trois stats d'études :
 
-**Le calcul, étape par étape :**
+**Scolarité** = Connaissances × moyenne(Méthodologie, Assiduité) ÷ 5, bornée entre 0 et 20.
 
-1. **Niveau** = moyenne(Science, Littérature) × moyenne(Méthodologie, Assiduité), borné entre 0 et 100.
-2. **Note attendue** = Niveau ÷ 5 (un niveau de 100 donne 20/20). Au second semestre du mode année, la note attendue perd 1 point.
-3. **Note obtenue** = note attendue + un nombre tiré au hasard entre −4 et +4, arrondie, bornée entre 0 et 20.
+Des connaissances de 50 avec un travail de ×1,00 donnent 10/20. La méthode et l'assiduité multiplient ce qu'on sait : avec un travail de ×1,40, 36 de connaissances suffisent ; avec ×0,80, il en faut 63.
 
-Une bonne préparation ne garantit donc pas une bonne note, mais elle la rend très probable.
+**Exemple** (Moussa au départ) : Connaissances 55. Méthodologie ×1,00 et Assiduité ×1,20 donnent un travail de ×1,10. Sa scolarité vaut 55 × 1,10 ÷ 5 = **12,1/20**.
 
-**Exemple** (Moussa au départ) : Science 60 et Littérature 50 donnent un savoir de 55. Méthodologie ×1,00 et Assiduité ×1,20 donnent un travail de ×1,10. Le niveau vaut 55 × 1,10 = 60,5, donc la note attendue est 12,1. La note tombera entre 8 et 16, et la chance d'avoir au moins 10 est de 83 %.
+**Connaissances nécessaires pour 10/20, selon le travail :**
 
-**Chance d'avoir la moyenne (10/20 ou plus) selon la note attendue :**
+| Travail (moyenne de la méthodologie et de l'assiduité) | ×0,80 | ×0,90 | ×1,00 | ×1,10 | ×1,20 | ×1,30 | ×1,40 | ×1,50 |
+|---|---|---|---|---|---|---|---|---|
+| Connaissances | 63 | 56 | 50 | 46 | 42 | 39 | 36 | 34 |
 
-| Note attendue | 5,5 ou moins | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 13,5 ou plus |
-|---|---|---|---|---|---|---|---|---|---|
-| Chance d'avoir 10 ou plus | 0 % | 19 % | 31 % | 44 % | 56 % | 69 % | 81 % | 94 % | 100 % |
+Chaque vendredi, entre le choix du matin et celui du soir, le joueur passe un **contrôle**. Il n'y a **pas de hasard** : le contrôle vérifie la scolarité du moment.
 
-Cette chance est affichée en grand au début du contrôle, puis la note est « tamponnée » sur la copie, avec un commentaire du professeur au stylo rouge :
+- Une scolarité d'au moins **10/20** (arrondie au dixième, comme elle est écrite) : le contrôle est **réussi**, la semaine continue.
+- Une scolarité sous 10/20 : **échec**, la partie s'arrête sur la défaite **« échec scolaire »**, sans attendre la fin du semestre.
 
-| Note | Commentaire |
-|---|---|
-| 16 et plus | « Excellent travail ! » |
-| 13 à 15 | « Bien, continue comme ça. » |
-| 10 à 12 | « C'est juste, mais c'est validé. » |
-| 7 à 9 | « Insuffisant, il faut plus de travail. » |
-| 6 et moins | « Très insuffisant. Viens me voir. » |
+![Contrôle : avant de passer la copie](images/test_before.jpg)
 
-![Contrôle : la chance avant la copie](images/test_before.jpg)
+En arrivant sur l'écran, la copie ne montre pas la scolarité : elle affiche « ?/20 » et le rappel « Il faut au moins 10/20 de scolarité pour réussir le contrôle. Sinon, la partie s'arrête. » Le joueur clique sur **« Passer le contrôle »** : la copie tremble (« Tu écris ta copie... »), la scolarité s'écrit en comptant, puis un tampon **« Réussi »** (vert) ou **« Échec »** (rouge) tombe en dessous.
 
-![Contrôle : la note et le relevé](images/test_after.jpg)
+![Contrôle : la scolarité, le tampon et le relevé](images/test_after.jpg)
 
-À droite, le **relevé de notes** liste toutes les notes du semestre et la moyenne (rouge sous 10, verte au-dessus). Le semestre se valide avec **10/20 de moyenne sur les 16 contrôles**.
+À droite, le **relevé des contrôles** liste la scolarité de chaque vendredi du semestre (la dernière est surlignée, celles sous 10 sont en rouge), puis le nombre de contrôles réussis et le rappel « Chaque vendredi, il faut au moins 10/20 de scolarité. ». Sous le tampon, une ligne dit où en est le semestre : « Encore 11 contrôles avant la fin du semestre. », « C'était le dernier contrôle : ton semestre est validé. » ou, après un échec, « Il fallait au moins 10/20 de scolarité : la partie s'arrête. ». Le bouton devient « Continuer » : il mène au vendredi soir, ou à l'écran de défaite après un échec.
 
-Dans la fenêtre de chaque choix, une ligne indique comment ce choix change la chance au prochain contrôle, par exemple « Contrôle de vendredi : chance d'avoir la moyenne 89 % → 92 % ». La ligne apparaît dès que le choix touche une stat de scolarité, même quand le pourcentage ne bouge pas : Antoine et Linh, qui commencent à 100 %, voient « 100 % → 100 % ».
+La scolarité se voit à tout moment, avec sa valeur sur 20 (« 12,1 / 20 ») : dans la fenêtre « Mes résultats », dans la fenêtre de chaque choix (avant → après) et sur les cartes du week-end. Sa barre a un trait blanc à 10 ; elle est verte à partir de 12, orange entre 10 et 12, rouge sous 10. Le joueur sait donc avant le vendredi s'il est en danger, et il a toute la semaine pour se rattraper.
 
 ### 3.3 Le moral
 
@@ -175,14 +169,22 @@ Au début de chaque semaine, le temps fait son œuvre :
 
 | Stat | Ce qui se passe chaque semaine | Ce que ça veut dire |
 |---|---|---|
-| Science, Littérature | Elles perdent **25 % de ce qu'elles ont au-dessus de 30** | On oublie ce qu'on ne révise pas. Sans travail, elles redescendent vers 30 |
+| Connaissances | Elles perdent **50 % de ce qu'elles ont au-dessus de 40** | On oublie ce qu'on ne révise pas. Sans travail, elles redescendent vers 40 |
 | Méthodologie, Assiduité | Elles reviennent de **25 % vers ×1,00** | Les bonnes habitudes doivent être entretenues |
-| Vie sociale, Loisirs | Elles perdent **0,5 point** | On voit ses amis un peu moins |
+| Vie sociale, Loisirs | Elles perdent **0,5 point** | On voit un peu moins ses amis et on a moins de temps pour se détendre |
 | Sommeil | Ne change pas tout seul | Seuls les choix le font bouger |
 
-Les bonus des objets achetés à la boutique restent acquis : le « plancher » de 30 et la valeur normale de ×1,00 incluent ces bonus.
+Les bonus des objets achetés à la boutique restent acquis : le « plancher » de 40 et la valeur normale de ×1,00 incluent ces bonus.
 
-**Conséquence pratique** : si le joueur gagne chaque semaine *G* points de Science, sa Science se stabilise autour de **30 + 3 × G**. Avec un cours chaque matin (+5 par semaine), elle tend vers 45. Avec un cours chaque matin et une révision chaque soir (+10 par semaine), elle tend vers 60. Les stats de départ élevées fondent donc vite si on ne travaille pas.
+**Conséquence pratique** : si le joueur gagne chaque semaine *G* points de connaissances, elles repartent chaque lundi d'environ **40 + G** et montent jusqu'à **40 + 2 × G** à la fin de la semaine. Le contrôle tombe le vendredi après-midi, après les cinq cours mais avant la révision du vendredi soir et le week-end :
+
+| Rythme | Connaissances le lundi | Au contrôle | Scolarité au contrôle (travail ×1,00) |
+|---|---|---|---|
+| Ni cours ni révision | 40 | 40 | 8,0/20 : échec |
+| Un cours chaque matin (+10 par semaine) | 50 | 60 | 12,0/20 |
+| Un cours chaque matin et une révision chaque soir (+20 par semaine) | 60 | 78 | 15,6/20 |
+
+Les connaissances de départ (50 à 60) fondent donc vite si on ne travaille pas : en quelques semaines sans cours, la scolarité passe sous 10.
 
 ### 3.5 L'argent
 
@@ -201,7 +203,7 @@ En haut à droite de l'écran, l'**étiquette du porte-monnaie** montre :
 - la ligne **« Par mois »** : le total de ce qui part et arrive toutes les 4 semaines ;
 - au survol, une bulle qui détaille chaque ligne et dit quand tombe le prochain paiement.
 
-Sous le porte-monnaie, l'**étiquette de situation** n'apparaît que pour les personnages concernés : date limite du titre de séjour et prochaine étape à faire, état de la bourse (absences comptées ou moyenne exigée). Au survol, elle détaille les règles.
+Sous le porte-monnaie, l'**étiquette de situation** n'apparaît que pour les personnages concernés : date limite du titre de séjour et prochaine étape à faire, état de la bourse (absences comptées ou scolarité exigée). Au survol, elle détaille les règles.
 
 ![Étiquette de situation d'Antoine (bourse CROUS)](images/tooltip_situation_antoine.jpg)
 
@@ -216,11 +218,12 @@ Sous le porte-monnaie, l'**étiquette de situation** n'apparaît que pour les pe
 Un semestre dure **16 semaines**. Le décor change avec les saisons : rentrée de septembre, automne, pluie, nuit d'Halloween, brouillard de novembre, premières neiges et nuit de Noël au premier semestre ; hiver, dégel, printemps, arc-en-ciel, été et lucioles au second.
 
 ```
-Semaine :  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16
+Semaine :  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
+Contrôle : x  x  x  x  x  x  x  x  x  x  x  x  x  x  x  x  scolarité ≥ 10/20, sinon échec scolaire
 Paiement :          €           €           €           €
-Bourse au mérite (Linh) :       ▲ contrôle de la moyenne
-Titre de séjour :         Diego ▲     Moussa ▲   Linh ▲
-Fin :                                                   ▲ moyenne ≥ 10/20 ?
+Bourse au mérite (Linh) :       ▲ scolarité ≥ 12/20 au contrôle
+Titre de séjour :   Diego ▲    Moussa ▲   Linh ▲
+Fin :                                                   ▲ semestre validé
 ```
 
 ### 4.2 Une semaine
@@ -229,7 +232,7 @@ Fin :                                                   ▲ moyenne ≥ 10/20 ?
 |---|---|
 | **Lundi matin** | Animation « Semaine X ». Premier choix de la semaine |
 | **Chaque matin et chaque soir, du lundi au vendredi** | Parfois un **imprévu** d'abord, puis **un choix** parmi les cartes du moment |
-| **Vendredi après-midi** | Le **contrôle**, entre le choix du matin et celui du soir |
+| **Vendredi après-midi** | Le **contrôle**, entre le choix du matin et celui du soir : il faut au moins 10/20 de scolarité, sinon la partie s'arrête |
 | **Samedi-dimanche** | Le **week-end** : une activité dans la chambre (qui termine le week-end), plus la boutique et les résultats si on veut |
 
 Soit **10 choix par semaine**, **160 par semestre**, et **2 imprévus par semaine**.
@@ -246,12 +249,12 @@ En haut de l'écran : la semaine et le moment (« Semaine 1/16, Lundi matin »),
 
 ### 4.3 Ce qui se passe entre deux semaines
 
-Quand le joueur choisit son activité du week-end, le jeu vérifie, dans cet ordre :
+Le contrôle du vendredi a déjà vérifié la scolarité : un échec arrête la partie tout de suite. Quand le joueur choisit son activité du week-end, le jeu vérifie ensuite, dans cet ordre :
 
 1. **Paiement** (fin des semaines 4, 8, 12, 16) : si l'argent ne couvre pas l'échéance → défaite **« loyer »**.
-2. **Bourse au mérite** (fin de la semaine 8) : si la moyenne est sous 12/20, la bourse est réduite de moitié pour la suite du semestre.
+2. **Bourse au mérite** (fin de la semaine 8) : si la scolarité était sous 12/20 au contrôle de la semaine 8, la bourse est réduite de moitié pour la suite du semestre.
 3. **Titre de séjour** : si la date limite est atteinte et que le titre n'est pas renouvelé → défaite **« OQTF »**.
-4. **Fin du semestre** (semaine 16) : si la moyenne est sous 10/20 → défaite **« échec scolaire »** ; sinon victoire (ou passage au second semestre en mode année).
+4. **Fin du semestre** (semaine 16) : tous les contrôles ont été réussis, donc **victoire** (ou passage au second semestre en mode année).
 5. **Usure de la semaine** (voir 3.4), puis vérification du **moral**.
 6. Nouvelle semaine : la boutique change ses objets, les deux moments d'imprévu sont tirés au hasard.
 
@@ -260,9 +263,9 @@ Quand le joueur choisit son activité du week-end, le jeu vérifie, dans cet ord
 | | Mode semestre | Mode année |
 |---|---|---|
 | Durée | 16 semaines (septembre → Noël) | 2 × 16 semaines (septembre → juin) |
-| Victoire | Moyenne ≥ 10/20 à la semaine 16 | Moyenne ≥ 10/20 à la fin de **chaque** semestre |
-| Second semestre | — | Les contrôles sont plus durs : note attendue −1 point |
-| Ce qui repart à zéro au second semestre | — | Les notes (la moyenne du S1 est gardée pour l'écran de fin), les absences, les imprévus déjà vus, l'état des bourses |
+| Victoire | Les 16 contrôles réussis | Les contrôles réussis sur les **deux** semestres |
+| Second semestre | — | Les mêmes règles qu'au premier semestre |
+| Ce qui repart à zéro au second semestre | — | Le relevé des contrôles (la scolarité du dernier contrôle du S1 est gardée pour l'écran de fin), les absences, les imprévus déjà vus, l'état des bourses |
 | Ce qui continue | — | Les stats, l'argent, les objets, le titre de séjour (renouvelé au S1) |
 
 Les détails du mode année restent à décider (voir [Points ouverts](#14-points-ouverts)).
@@ -295,9 +298,8 @@ Un clic sur la carte ouvre la **fenêtre de détail**. Rien n'est appliqué avan
 - l'alerte **« Absence en cours »** si c'est un choix du matin qui n'est pas un cours (voir 5.3), avec le décompte des absences pour la bourse CROUS ;
 - **« Pourquoi : »**, une phrase qui explique les effets du choix pour ce personnage ;
 - l'**objet** utilisé (gardé ou consommé), s'il y en a un ;
-- l'effet sur la **chance au prochain contrôle** ;
 - le **porte-monnaie** avant → après ;
-- toutes les **stats** : celles qui changent clignotent, avec leur valeur avant → après, et le moral et la scolarité recalculés.
+- toutes les **stats** : celles qui changent clignotent, avec leur valeur avant → après, et la scolarité (« 16,2 → 16,9 / 20 ») et le moral (« 27 / 100 ») recalculés.
 
 ![Fenêtre de détail : Antoine veut sécher pour dormir](images/window_secher_antoine.jpg)
 
@@ -314,9 +316,9 @@ Les choix des imprévus ne sont jamais des absences.
 
 | Choix | Catégorie | Argent | Effets | Pour qui |
 |---|---|---|---|---|
-| **Aller en cours** | Cours | — | Science +1, Littérature +1, Assiduité +0,01, Sommeil −0,01 | Tout le monde (effets différents pour Inès et Diego, voir 5.7) |
+| **Aller en cours** | Cours | — | Connaissances +2, Assiduité +0,01, Sommeil −0,01 | Tout le monde (effets différents pour Inès et Diego, voir 5.7) |
 | **Sécher pour dormir** | Repos | — | Sommeil +0,04 · **absence** | Tout le monde |
-| **Réviser à la BU** | Révisions | — | Science +1, Méthodologie +0,02 · **absence** | Tout le monde |
+| **Réviser à la BU** | Révisions | — | Connaissances +1, Méthodologie +0,02 · **absence** | Tout le monde |
 | **Aller à la préfecture** | Administratif | −75 € | Loisirs −1, Sommeil −0,01 · **absence** · renouvelle le titre de séjour | Moussa, Diego, Linh, une fois le dossier envoyé depuis au moins une semaine |
 | **Livrer des repas** | Travail | +35 € | Sommeil −0,02, Loisirs −1 · **absence** | Tout le monde (3 fois par semaine au plus hors UE) |
 
@@ -324,12 +326,12 @@ Les choix des imprévus ne sont jamais des absences.
 
 | Choix | Catégorie | Argent | Effets | Pour qui |
 |---|---|---|---|---|
-| **Réviser** | Révisions | — | Science +1, Littérature +1, Méthodologie +0,01, Loisirs −1 | Tout le monde (Diego : Loisirs −2) |
+| **Réviser** | Révisions | — | Connaissances +2, Méthodologie +0,01, Loisirs −1 | Tout le monde (Diego : Loisirs −2) |
 | **Sortir avec des amis** | Loisirs | −15 € | Vie sociale +3, Loisirs +2, Sommeil −0,03 | Tout le monde (Diego et Linh : Vie sociale +4) |
 | **Se détendre chez toi** | Loisirs | — | Loisirs +3 | Tout le monde |
 | **Dormir tôt** | Repos | — | Sommeil +0,04 | Tout le monde |
 | **Faire ton service** | Travail | +45 € | Sommeil −0,03, Loisirs −1 | Antoine, Moussa (job fixe) ; Moussa 3 fois par semaine au plus |
-| **Livrer des repas** | Travail | +35 € | Sommeil −0,02, Loisirs −1 | Tout le monde (3 fois par semaine au plus hors UE) |
+| **Livrer des repas** | Travail | +35 € | Sommeil −0,02, Loisirs −1 | Inès, Elena, Diego, Linh : pas le soir pour ceux qui ont un job fixe (Antoine, Moussa, voir 8.2) ; 3 fois par semaine au plus hors UE |
 | **Préparer ton dossier en ligne** | Administratif | — | Loisirs −1 · envoie le dossier du titre de séjour | Moussa, Linh (1 soir) ; Diego (2 soirs, Loisirs −2 et Sommeil −0,01 chacun) |
 | **Appeler ta famille** | Famille | — | Vie sociale +2, Loisirs +1 | Antoine, Elena (les autres ont une variante, voir 5.7) |
 
@@ -345,6 +347,8 @@ Un choix impossible reste visible : sa carte est **grisée**, avec un tampon rou
 | Il manque un objet | « Il te faut : Plaid (boutique). » | Un imprévu sans l'objet |
 | Il manque de l'argent | « Pas assez d'argent : il te faut 75 €. » | La préfecture avec 60 € |
 
+Une seule carte est **cachée** au lieu d'être grisée : la livraison du soir pour Antoine et Moussa, qui ont déjà leur service (voir 8.2).
+
 ### 5.7 Les variantes selon la situation
 
 Un même choix peut changer de nom, de texte ou d'effets selon la situation du personnage. C'est ce qui rend chaque personnage différent au quotidien.
@@ -352,7 +356,7 @@ Un même choix peut changer de nom, de texte ou d'effets selon la situation du p
 | Choix | Situation | Ce qui change | Personnages |
 |---|---|---|---|
 | Aller en cours | Trajet d'une heure | « Une heure de RER à l'aller, une heure au retour. » Sommeil **−0,03** au lieu de −0,01 | Inès |
-| Aller en cours | Apprend le français | « Suivre le cours prépare le contrôle du vendredi, mais le prof parle vite : en français, tu ne saisis pas encore tout. » **Pas de +1 en Littérature** | Diego |
+| Aller en cours | Apprend le français | « Suivre le cours prépare le contrôle du vendredi, mais le prof parle vite : en français, tu ne saisis pas encore tout. » **Connaissances +1** au lieu de +2 | Diego |
 | Réviser | Apprend le français | « Tu relis tes cours avec un dictionnaire à côté. » Loisirs **−2** au lieu de −1 | Diego |
 | Préparer ton dossier en ligne | Apprend le français | **Deux soirées** au lieu d'une ; Loisirs −2 et Sommeil −0,01 par soirée | Diego |
 | Appeler ta famille | Vit chez ses parents | Devient **« Aider à la maison »** : « Courses, repas, ton petit frère à aller chercher… » Vie sociale +2, Loisirs **−1** | Inès, Moussa |
@@ -434,7 +438,7 @@ Certains objets sont **consommés** (une unité disparaît de l'inventaire), les
 | Frigo presque vide | Les courses ne sont pas avant plusieurs jours | Livre de recettes | Sommeil −0,03, Loisirs −2 |
 | Grève des transports | Plus de bus ni de tram pour la semaine | Vélo | Vie sociale −3, Loisirs −1 |
 | Gros rhume | Nez qui coule et mal à la tête | Trousse à pharmacie | Sommeil −0,04, Loisirs −2 |
-| Livre introuvable | La BU n'a plus d'exemplaire | Livre | Littérature −2 |
+| Livre introuvable | La BU n'a plus d'exemplaire | Livre | Connaissances −2 |
 | Téléphone à plat | Le téléphone sert de réveil | Réveil | Sommeil −0,03, Loisirs −1 |
 | Travaux à la BU | Des travaux bruyants | Casque audio | Méthodologie −0,03 |
 | Virus sur l'ordinateur | L'ordinateur rame | Antivirus | Méthodologie −0,03, Loisirs −1 |
@@ -452,13 +456,13 @@ Le week-end se passe dans la chambre du personnage. Le décor de la fenêtre sui
 
 | Objet | Action | Effets | Termine le week-end ? |
 |---|---|---|---|
-| Les livres | **Réviser** | Science +1, Littérature +1, Loisirs −2 | Oui |
+| Les livres | **Réviser** | Connaissances +2, Loisirs −2 | Oui |
 | La veste | **Sortir** | Vie sociale +5, Loisirs +2, Sommeil −0,03 | Oui |
 | Le lit | **Se reposer** | Sommeil +0,05, Loisirs +1 | Oui |
 | L'ordinateur | **Boutique** | Ouvre la boutique | Non |
 | Le tableau | **Mes résultats** | Ouvre la fenêtre des stats | Non |
 
-La carte d'une activité montre aussi le **moral avant → après** et la **chance au prochain contrôle avant → après**. Réviser le week-end rapporte moins qu'une révision du soir : il n'y a pas de bonus de méthodologie.
+La carte d'une activité montre aussi le **moral avant → après** et la **scolarité avant → après** (en rouge si elle passerait sous 10/20). Réviser le week-end rapporte moins qu'une révision du soir : il n'y a pas de bonus de méthodologie.
 
 ### 7.2 La boutique
 
@@ -482,10 +486,10 @@ La carte d'une activité montre aussi le **moral avant → après** et la **chan
 | Ballon | 15 € | Loisirs +3 | 3 | — |
 | Livre de recettes | 15 € | Vie sociale +2, Sommeil +0,05 | 1 | Frigo presque vide |
 | Trousse à pharmacie | 15 € | Sommeil +0,10 | 1 | Coupure au doigt, Gros rhume |
-| Livre | 20 € | Littérature +3 | 3 | Livre introuvable |
-| Assistant IA | 20 € + **20 € toutes les 4 semaines** | Science +5, Littérature +5, Méthodologie +0,15 | 1 | — |
+| Livre | 20 € | Connaissances +3 | 3 | Livre introuvable |
+| Assistant IA | 20 € + **20 € toutes les 4 semaines** | Connaissances +10, Méthodologie +0,15 | 1 | — |
 | Plaid | 25 € | Sommeil +0,10 | 1 | Chauffage en panne |
-| Calculatrice | 25 € | Science +5 | 1 | Comptes du mois |
+| Calculatrice | 25 € | Connaissances +5 | 1 | Comptes du mois |
 | Antivirus | 30 € | Méthodologie +0,05 | 1 | Virus sur l'ordinateur |
 | Oreiller | 30 € | Sommeil +0,15 | 1 | — |
 | Lampe de bureau | 35 € | Méthodologie +0,10, Sommeil −0,05 | 1 | Ampoule grillée |
@@ -496,9 +500,9 @@ La carte d'une activité montre aussi le **moral avant → après** et la **chan
 | Appareil photo | 150 € | Loisirs +6 | 1 | — |
 | Guitare | 150 € | Loisirs +6, Vie sociale +2 | 1 | — |
 | Trottinette | 200 € | Assiduité +0,15, Loisirs +2 | 1 | — |
-| Tablette | 300 € | Science +3, Littérature +3 | 1 | Chargeur cassé |
+| Tablette | 300 € | Connaissances +6 | 1 | Chargeur cassé |
 | Console de jeu | 350 € | Loisirs +10, Assiduité −0,10 | 1 | — |
-| Ordinateur | 500 € | Science +2, Littérature +2, Méthodologie +0,20 | 1 | — |
+| Ordinateur | 500 € | Connaissances +4, Méthodologie +0,20 | 1 | — |
 | Smartphone | 600 € | Vie sociale +8, Méthodologie −0,10 | 1 | — |
 | Voiture | 34 600 € | Sommeil +0,20, Vie sociale +2 | 1 | — |
 
@@ -525,7 +529,7 @@ S'y ajoutent, selon le personnage, la **bourse** (CROUS ou au mérite), le **vir
 ### 8.2 Le job du soir et la limite de travail
 
 - **Job fixe** (Antoine, Moussa) : le choix « Faire ton service », le soir, rapporte **45 €**.
-- **Livrer des repas** est ouvert à tous, matin et soir, pour **35 €**. Le matin, c'est une absence.
+- **Livrer des repas** rapporte **35 €**. Le matin, c'est ouvert à tous, mais c'est une absence. Le soir, la livraison n'apparaît pas pour ceux qui ont un job fixe : Antoine et Moussa ont déjà « Faire ton service », qui paie mieux (45 €) pour la même fatigue.
 - **Hors UE** (Moussa, Diego, Linh) : **3 travaux par semaine au plus**, services et livraisons confondus. Au-delà, les cartes Travail sont grisées jusqu'à la semaine suivante.
 
 ### 8.3 La bourse CROUS (Antoine)
@@ -539,9 +543,9 @@ S'y ajoutent, selon le personnage, la **bourse** (CROUS ou au mérite), le **vir
 ### 8.4 La bourse au mérite (Linh)
 
 - **420 €** toutes les 4 semaines.
-- À la **fin de la semaine 8**, il faut au moins **12/20 de moyenne** aux contrôles. Sinon, la bourse est **réduite de moitié** (210 €) jusqu'à la fin du semestre. La ligne devient « Bourse au mérite (réduite) ».
+- Au **contrôle de la semaine 8**, il faut au moins **12/20 de scolarité**. Sinon, à la fin de la semaine, la bourse est **réduite de moitié** (210 €) jusqu'à la fin du semestre. La ligne devient « Bourse au mérite (réduite) ».
 - Le paiement de la semaine 8 est encore complet : la réduction touche les paiements des semaines 12 et 16.
-- L'étiquette affiche « moy. 12 en sem. 8 » (orange si la moyenne est en dessous), puis « maintenue » ou « réduite ».
+- L'étiquette affiche « scol. 12 en sem. 8 » (orange si la scolarité du moment est sous 12), puis « maintenue » ou « réduite ». Au survol, la bulle rappelle la règle et la scolarité actuelle.
 
 ### 8.5 Le titre de séjour et l'OQTF (Moussa, Diego, Linh)
 
@@ -571,8 +575,9 @@ Elena est italienne : **citoyenne de l'UE**, elle n'a **pas de titre de séjour*
 | Situation | Effet dans le jeu | Personnages |
 |---|---|---|
 | **Trajet long** (une heure de RER) | Chaque cours coûte Sommeil −0,03 au lieu de −0,01 | Inès |
-| **Apprend le français** | Le cours ne fait pas monter la Littérature ; réviser coûte plus de loisirs ; le dossier en ligne prend 2 soirs | Diego |
+| **Apprend le français** | Le cours ne donne que +1 en connaissances (au lieu de +2) ; réviser coûte plus de loisirs ; le dossier en ligne prend 2 soirs | Diego |
 | **Famille à l'étranger** | « Appel vidéo avec ta famille » (plus de vie sociale, moins de sommeil) ; sortir avec des amis rapporte plus de vie sociale | Diego, Linh |
+| **Job fixe** | « Faire ton service » le soir (45 €) ; pas de livraison le soir | Antoine, Moussa |
 | **Vit chez ses parents** | « Aider à la maison » remplace « Appeler ta famille » : on compte sur lui le soir | Inès, Moussa |
 | **Loyer payé par les parents** | Travailler n'est pas une obligation | Elena |
 
@@ -584,10 +589,10 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 | Fin | Quand | Texte | Conseil donné |
 |---|---|---|---|
-| **Victoire** | Moyenne ≥ 10/20 à la fin du semestre (ou des deux en mode année) | « Semestre validé avec 12,0/20 de moyenne » | « Tu as su garder l'équilibre entre tes études, ton moral et ton budget… » |
+| **Victoire** | Tous les contrôles réussis jusqu'à la fin du semestre (ou des deux en mode année) | « Semestre validé : 13,2/20 de scolarité au dernier contrôle » (mode année : « Année validée · S1 : … · S2 : … ») | « Tu as su garder l'équilibre entre tes études, ton moral et ton budget… » |
 | **Loyer** | L'argent ne couvre pas un paiement des 4 semaines | « Tu n'as pas pu payer ton loyer » | Garder de côté le montant de l'échéance, attention aux abonnements ; rappelle si la bourse a été suspendue ou réduite ; les petits boulots aident |
 | **Dépression** | Le moral passe sous 20 | « Ta santé mentale a lâché » | Ne pas sacrifier ses nuits, garder du temps pour ses amis ; « dans la vraie vie, si ça ne va pas, parles-en à un proche ou au service de santé de ta fac » |
-| **Échec scolaire** | Moyenne < 10/20 à la fin du semestre | « Tu n'as pas validé ton semestre : 8,5/20 de moyenne » | La chance au contrôle dépend de la science et de la littérature, multipliées par la méthodologie et l'assiduité |
+| **Échec scolaire** | Scolarité sous 10/20 au contrôle d'un vendredi | « Au contrôle de la semaine 4, ta scolarité était de 8,1/20 : il fallait au moins 10/20 » | La scolarité dépend des connaissances, multipliées par la méthodologie et l'assiduité ; on oublie chaque semaine une partie de ce qu'on a appris : aller en cours et réviser régulièrement la font remonter avant le contrôle |
 | **OQTF** | Titre de séjour non renouvelé à la date limite | « Ton titre de séjour n'a pas été renouvelé à temps : tu as reçu une OQTF » | Les deux étapes (ANEF puis préfecture) ; dans la vraie vie, la demande se fait 2 à 4 mois avant la fin du titre, et le service international de la fac ou une association peuvent aider |
 
 ![Victoire](images/end_victoire.jpg)
@@ -614,7 +619,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 | **Logement** | Résidence CROUS, paie son loyer | Chez ses parents | Ses parents paient le loyer | Chez sa mère, participe | Paie son loyer | Paie son loyer |
 | **Revenus** | Bourse CROUS + job du soir | — | Virement des parents | Job du soir | Virement des parents | Bourse au mérite |
 | **Titre de séjour** | — | — | — (UE) | Fin semaine 10 | Fin semaine 6 | Fin semaine 13 |
-| **Particularités** | Bourse perdue au 4ᵉ cours séché | 1 h de trajet ; aide à la maison | Aucune contrainte | Limite de travail ; aide à la maison | Apprend le français ; famille au loin ; limite de travail | 12/20 exigé en semaine 8 ; seule, famille au loin ; limite de travail |
+| **Particularités** | Bourse perdue au 4ᵉ cours séché | 1 h de trajet ; aide à la maison | Aucune contrainte | Limite de travail ; aide à la maison | Apprend le français ; famille au loin ; limite de travail | 12/20 de scolarité exigés en semaine 8 ; seule, famille au loin ; limite de travail |
 
 ### 10.2 Antoine — natif, boursier CROUS
 
@@ -628,7 +633,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 **Ce qui le rend différent :**
 
-- C'est le meilleur élève au départ : Méthodologie ×1,30 et Assiduité ×1,50, une note attendue de 16 et 100 % de chances au premier contrôle.
+- C'est le meilleur élève au départ : Connaissances 58, Méthodologie ×1,30 et Assiduité ×1,50, soit une scolarité de **16,2/20**, loin du seuil de 10.
 - Mais son moral est fragile : Vie sociale 35, Loisirs 30, Sommeil ×0,85, soit un **moral de 27,6** au départ, tout près du seuil de 20.
 - **Il ne peut pas sécher** : au 4ᵉ cours séché du semestre, il perd 260 € toutes les 4 semaines. Sa marge disparaît et la défaite « loyer » le guette. Même « Sécher pour dormir » quand il est épuisé a un coût.
 - Le job du soir l'aide à payer, mais coûte du sommeil (−0,03) : c'est un cercle difficile entre fatigue, moral et argent.
@@ -667,10 +672,10 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 - **Aucune contrainte de situation** : pas de titre de séjour (citoyenne de l'UE), pas de limite de travail, pas de bourse à protéger, et de l'argent qui rentre.
 - Le **meilleur moral** du jeu : 84 au départ (Loisirs 75, Sommeil ×1,30).
-- Mais la **scolarité la plus faible** : Méthodologie ×0,90, Assiduité ×0,90, note attendue 9,5, soit 49 % de chances au premier contrôle. Elle doit travailler pour valider.
+- Mais la **scolarité la plus faible** : Connaissances 58, Méthodologie ×0,90 et Assiduité ×0,90, soit **10,4/20** au départ, tout juste au-dessus du seuil. Si elle sèche dès la première semaine, elle peut échouer au premier contrôle.
 - Elle montre qu'**à profil de mobilité égal** (pré-bac, comme Moussa), la nationalité et l'argent de la famille changent tout.
 
-**Conseil de jeu :** aller en cours et réviser beaucoup ; elle a de la marge pour le moral et l'argent.
+**Conseil de jeu :** aller en cours et réviser dès la première semaine ; elle a de la marge pour le moral et l'argent.
 
 ### 10.5 Moussa — mobilité pré-bac, hors UE, aide sa mère
 
@@ -704,11 +709,11 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 **Ce qui le rend différent :**
 
-- **La langue** : le cours ne fait pas monter sa Littérature (déjà la plus basse, 30) ; réviser lui coûte deux fois plus de loisirs.
+- **La langue** : le cours ne lui donne que +1 en connaissances au lieu de +2, et réviser lui coûte deux fois plus de loisirs. Ses connaissances de départ sont aussi les plus basses (50).
 - **Le titre de séjour le plus urgent** : fin **semaine 6**, et son dossier en ligne prend **deux soirs**.
 - **Un capital qui fond** : 1 200 € semblent confortables, mais l'argent baisse de 200 € par échéance, plus 75 € de préfecture.
 - **La solitude** : Vie sociale 25. L'appel vidéo avec sa famille et les sorties lui rapportent plus de vie sociale, mais l'appel finit tard (sommeil).
-- Bon en sciences (70) : il compense la littérature.
+- Assidu (×1,30) : sa scolarité de départ tient (12,0/20), mais c'est la plus juste du jeu sur le semestre : environ 11/20 au dernier contrôle, même en jouant sérieusement.
 
 **Conseil de jeu :** commencer le dossier dès la semaine 1 ou 2, aller en cours, sortir pour tenir le moral, livrer quelques repas.
 
@@ -716,7 +721,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 ![Briefing de Linh](images/briefing_6.jpg)
 
-> « Linh vient du Vietnam avec une bourse au mérite : elle doit garder de bonnes notes. Hors UE, elle doit renouveler son titre de séjour. »
+> « Linh vient du Vietnam avec une bourse au mérite : elle doit garder une bonne scolarité. Hors UE, elle doit renouveler son titre de séjour. »
 
 **Statut :** vietnamienne, hors UE, paie son loyer, bourse au mérite, famille au Vietnam.
 
@@ -724,12 +729,12 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 **Ce qui la rend différente :**
 
-- **La pression des notes** : 12/20 de moyenne exigés à la fin de la semaine 8, sinon la moitié de sa bourse disparaît.
-- **La meilleure en sciences** (75) et très assidue (×1,40) : 100 % de chances au premier contrôle.
+- **La pression des résultats** : au contrôle de la semaine 8, il lui faut au moins 12/20 de scolarité, sinon la moitié de sa bourse disparaît.
+- **Méthodique et très assidue** (×1,20 et ×1,40) : **14,3/20** de scolarité au départ.
 - **La plus seule** : Vie sociale **20**, la plus basse du jeu, moral de 27,5 au départ. Sortir et appeler sa famille sont vitaux.
 - **Le titre de séjour** expire fin semaine 13 : le plus de marge des trois.
 
-**Conseil de jeu :** viser 12 de moyenne sur les 8 premières semaines, sans négliger le moral.
+**Conseil de jeu :** garder sa scolarité au-dessus de 12 jusqu'au contrôle de la semaine 8, sans négliger le moral.
 
 ---
 
@@ -739,17 +744,14 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 | Stat | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| Science | 60 | 55 | 50 | 60 | 70 | **75** |
-| Littérature | 55 | **65** | 55 | 50 | 30 | 35 |
+| Connaissances | 58 | **60** | 58 | 55 | 50 | 55 |
 | Méthodologie | **×1,30** | ×1,10 | ×0,90 | ×1,00 | ×1,10 | ×1,20 |
 | Assiduité | **×1,50** | ×1,00 | ×0,90 | ×1,20 | ×1,30 | ×1,40 |
 | Vie sociale | 35 | **60** | 55 | 50 | 25 | 20 |
 | Loisirs | 30 | 45 | **75** | 30 | 40 | 35 |
 | Sommeil | ×0,85 | ×0,90 | **×1,30** | ×0,90 | ×1,00 | ×1,00 |
 | **Moral de départ** | 27,6 | 47,3 | **84,5** | 36,0 | 32,5 | 27,5 |
-| **Niveau scolaire** | **80,5** | 63,0 | 47,3 | 60,5 | 60,0 | 71,5 |
-| **Note attendue** | **16,1** | 12,6 | 9,5 | 12,1 | 12,0 | 14,3 |
-| **Chance au 1ᵉʳ contrôle** | 100 % | 89 % | 49 % | 83 % | 81 % | 100 % |
+| **Scolarité de départ** | **16,2** | 12,6 | 10,4 | 12,1 | 12,0 | 14,3 |
 
 ### 11.2 L'argent
 
@@ -762,7 +764,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 | **Total toutes les 4 semaines** | **−40 €** | **0 €** | **+100 €** | **−150 €** | **−200 €** | **+70 €** |
 | Préfecture | — | — | — | −75 € | −75 € | −75 € |
 | Job fixe (soir) | 45 € | — | — | 45 € | — | — |
-| Livraisons (35 €) | Oui | Oui | Oui | Oui | Oui | Oui |
+| Livraisons (35 €) | Le matin | Oui | Oui | Le matin | Oui | Oui |
 | Limite de travail | Aucune | Aucune | Aucune | 3 / semaine | 3 / semaine | 3 / semaine |
 
 ### 11.3 Ce qui arrive dans les mêmes situations
@@ -770,10 +772,10 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 | Situation | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
 | **Ne jamais travailler ni rien acheter du semestre** (argent à la fin) | 140 € | 300 € | 900 € | **Défaite avant la fin** : « loyer » en semaine 8 s'il paie la préfecture, sinon « OQTF » en semaine 10 faute de 75 € | 325 € | 705 € (285 € si bourse réduite) |
-| **Sécher 4 cours dans le semestre** | **Bourse suspendue** : −300 € par échéance ensuite | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse, et risque pour la moyenne de la semaine 8 |
-| **Moyenne de 11/20 fin semaine 8** | Rien | Rien | Rien | Rien | Rien | **Bourse réduite** : 210 € au lieu de 420 € |
+| **Sécher 4 cours dans le semestre** | **Bourse suspendue** : −300 € par échéance ensuite | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse, et risque pour le contrôle de la semaine 8 |
+| **Scolarité de 11/20 au contrôle de la semaine 8** | Rien | Rien | Rien | Rien | Rien | **Bourse réduite** : 210 € au lieu de 420 € |
 | **Vouloir travailler 5 soirs dans la semaine** | 5 services (225 €) | 5 livraisons (175 €) | 5 livraisons (175 €) | **3 au plus** (135 €) | **3 au plus** (105 €) | **3 au plus** (105 €) |
-| **Aller en cours** | Effets normaux | Sommeil −0,03 (trajet) | Effets normaux | Effets normaux | Pas de Littérature (langue) | Effets normaux |
+| **Aller en cours** | Effets normaux | Sommeil −0,03 (trajet) | Effets normaux | Effets normaux | Connaissances +1 au lieu de +2 (langue) | Effets normaux |
 | **Réviser le soir** | Loisirs −1 | Loisirs −1 | Loisirs −1 | Loisirs −1 | **Loisirs −2** | Loisirs −1 |
 | **Le soir « famille »** | Appeler ta famille (VS +2, Lois. +1) | Aider à la maison (VS +2, Lois. −1) | Appeler ta famille (VS +2, Lois. +1) | Aider à la maison (VS +2, Lois. −1) | Appel vidéo (VS +3, Lois. +1, Somm. −0,02) | Appel vidéo (VS +3, Lois. +1, Somm. −0,02) |
 | **Sortir avec des amis** | VS +3 | VS +3 | VS +3 | VS +3 | **VS +4** | **VS +4** |
@@ -790,7 +792,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 | Sécher pour dormir (matin) | 🔁 CROUS | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Réviser à la BU (matin) | 🔁 CROUS | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Aller à la préfecture (matin) | ⛔ pas de titre | ⛔ pas de titre | ⛔ citoyenne de l'UE | ✅ après le dossier | ✅ après le dossier | ✅ après le dossier |
-| Livrer des repas (matin et soir) | ✅ | ✅ | ✅ | ✅ 3/sem. | ✅ 3/sem. | ✅ 3/sem. |
+| Livrer des repas (matin et soir) | ✅ matin seulement | ✅ | ✅ | ✅ 3/sem., matin seulement | ✅ 3/sem. | ✅ 3/sem. |
 | Réviser (soir) | ✅ | ✅ | ✅ | ✅ | 🔁 langue | ✅ |
 | Sortir avec des amis (soir) | ✅ | ✅ | ✅ | ✅ | 🔁 famille au loin | 🔁 famille au loin |
 | Se détendre chez toi (soir) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -798,17 +800,19 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 | Faire ton service (soir) | 🔁 CROUS | ⛔ pas de job | ⛔ pas de job | ✅ 3/sem. | ⛔ pas de job | ⛔ pas de job |
 | Préparer ton dossier en ligne (soir) | ⛔ pas de titre | ⛔ pas de titre | ⛔ citoyenne de l'UE | ✅ 1 soir | 🔁 2 soirs | ✅ 1 soir |
 | Famille (soir) | Appeler ta famille | 🔁 Aider à la maison | Appeler ta famille | 🔁 Aider à la maison | 🔁 Appel vidéo | 🔁 Appel vidéo |
-| **Cartes accessibles (matin + soir), sur 5 + 8** | 4 + 7 | 4 + 6 | 4 + 6 | 5 + 8 | 5 + 7 | 5 + 7 |
+| **Cartes accessibles (matin + soir)** | 4 + 6 | 4 + 6 | 4 + 6 | 5 + 7 | 5 + 7 | 5 + 7 |
+
+Le matin compte 5 cartes et le soir 8, sauf pour Antoine et Moussa : leur soir n'a que 7 cartes, car la livraison n'y apparaît pas.
 
 ### 11.5 Les difficultés de chacun
 
 | | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| Scolarité | Facile | Moyenne | **Difficile** | Moyenne | Moyenne | Facile |
+| Scolarité | Facile | Moyenne | **Difficile** au début | Moyenne | **Difficile** | Facile |
 | Moral | **Fragile** | Moyen | Facile | Moyen | Fragile | **Fragile** |
 | Argent | Juste | Facile | Facile | **Difficile** | Moyen | Moyen |
 | Administratif | — | — | — | Moyen | **Urgent** | Facile |
-| Principal piège | Sécher 4 fois | La fatigue du trajet | Ne pas travailler ses cours | Ne pas travailler assez | Oublier le dossier | Moins de 12 en semaine 8 |
+| Principal piège | Sécher 4 fois | La fatigue du trajet | Sécher dès le début | Ne pas travailler assez | Oublier le dossier | Moins de 12 en semaine 8 |
 
 ---
 
@@ -820,39 +824,40 @@ L'équilibre du jeu a été vérifié avec un **simulateur** qui joue des semest
 
 | Style | Comment il joue |
 |---|---|
-| **Sérieux** | Va toujours en cours. Le soir, dans l'ordre : dossier du titre de séjour s'il reste 3 semaines ou moins, travail s'il manque d'argent pour la prochaine échéance (+120 € de marge), loisirs si le moral est sous 32, dormir tôt si le sommeil est sous ×0,85, puis révisions tant que la chance au contrôle est sous 85 %. Va à la préfecture dès que possible. Utilise les objets ou paie les imprévus quand il peut |
-| **Équilibré** | Comme le sérieux, mais révise seulement si la chance est sous 65 %, et sèche pour dormir quand le sommeil passe sous ×0,80 |
+| **Sérieux** | Va toujours en cours. Le soir, dans l'ordre : dossier du titre de séjour s'il reste 3 semaines ou moins, travail s'il manque d'argent pour la prochaine échéance (+120 € de marge), loisirs si le moral est sous 32, dormir tôt si le sommeil est sous ×0,85, dossier s'il n'est pas fait, puis révisions tant que la scolarité est sous 13/20. Va à la préfecture dès que possible. Utilise les objets ou paie les imprévus quand il peut |
+| **Équilibré** | Comme le sérieux, mais révise seulement si la scolarité est sous 11/20, et sèche pour dormir quand le sommeil passe sous ×0,80 (si sa scolarité est d'au moins 12/20) |
 | **Hasard** | Prend un choix disponible au hasard, matin et soir, et répond aux imprévus au hasard |
 
 Le week-end, les styles sérieux et équilibré sortent si le moral est sous 35, se reposent si le sommeil est sous ×0,95, sinon révisent.
 
-**Résultats (20 parties par case, après les derniers réglages) :**
+**Résultats (20 parties par case, avec les règles actuelles) :**
 
 | Personnage | Sérieux | Équilibré | Hasard |
 |---|---|---|---|
-| Antoine | **100 %** de victoires · moy. 13,3 | **55 %** · moy. 10,7 (7 échecs scolaires, 2 loyers) | **0 %** · moy. 9,3 (14 échecs, 4 dépressions, 2 loyers) |
-| Inès | **100 %** · moy. 12,3 | **100 %** · moy. 11,7 | **0 %** · moy. 7,5 (20 échecs) |
-| Elena | **100 %** · moy. 13,0 | **100 %** · moy. 11,7 | **0 %** · moy. 7,2 (20 échecs) |
-| Moussa | **100 %** · moy. 11,8 | **95 %** · moy. 10,8 (1 échec) | **0 %** · moy. 7,5 (20 échecs) |
-| Diego | **90 %** · moy. 10,9 (1 loyer, 1 échec) | **95 %** · moy. 10,8 (1 échec) | **0 %** · moy. 7,3 (20 échecs) |
-| Linh | **100 %** · moy. 13,1 | **100 %** · moy. 12,1 | **5 %** · moy. 8,0 (19 échecs) |
+| Antoine | **100 %** de victoires · scolarité finale 14,4 | **90 %** · 12,4 (2 loyers) | **0 %** (20 échecs scolaires, semaines 3 à 7) |
+| Inès | **100 %** · 12,9 | **100 %** · 12,7 | **0 %** (20 échecs, semaines 2 à 7) |
+| Elena | **100 %** · 14,5 | **100 %** · 13,0 | **0 %** (20 échecs, semaines 1 à 5) |
+| Moussa | **100 %** · 14,2 | **100 %** · 13,1 | **0 %** (20 échecs, semaines 2 à 5) |
+| Diego | **100 %** · 11,1 | **100 %** · 11,6 | **0 %** (20 échecs, semaines 2 à 5) |
+| Linh | **100 %** · 14,4 | **100 %** · 12,8 | **0 %** (20 échecs, semaines 3 à 6) |
 
 **Le détail des parties du joueur sérieux (moyennes sur 20 parties) :**
 
 | | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| Moyenne au semestre | 13,3 | 12,3 | 13,0 | 11,8 | 10,9 | 13,1 |
-| Argent à la fin | 126 € | 145 € | 244 € | 144 € | 110 € | 197 € |
-| Moral le plus bas | 25 | 25 | 56 | 25 | 26 | 27 |
-| Travaux par semaine | 1,1 | 0,9 | 0,2 | 1,7 | 1,1 | 0,5 |
+| Scolarité au dernier contrôle | 14,4 | 12,9 | 14,5 | 14,2 | 11,1 | 14,4 |
+| Scolarité la plus basse à un contrôle | 13,7 | 12,8 | 13,8 | 12,7 | 10,9 | 13,9 |
+| Argent à la fin | 127 € | 132 € | 226 € | 145 € | 109 € | 201 € |
+| Moral le plus bas | 25 | 25 | 63 | 25 | 26 | 27 |
+| Travaux par semaine | 1,1 | 0,9 | 0,2 | 1,8 | 1,1 | 0,5 |
 
 **Ce que montrent ces résultats :**
 
 - Un joueur qui joue sérieusement gagne avec tous les personnages : le jeu est **faisable**.
-- Un joueur au hasard perd presque toujours, le plus souvent par échec scolaire : les **choix comptent**.
-- Le style équilibré montre le personnage le plus **exigeant** : Antoine. Le joueur équilibré sèche pour dormir quand il est épuisé, et chez Antoine ces absences coûtent la bourse, puis l'argent et les notes.
-- Diego a la moyenne la plus juste (10,9 en jouant sérieusement) et le moins d'argent à la fin : la langue et le loyer pèsent.
-- Le moral le plus bas tourne autour de 25 pour presque tous, tout près du seuil de 20. Seule Elena n'est jamais inquiétée (56) : c'est l'effet de sa situation, pas de son jeu.
+- Un joueur au hasard perd toujours, par échec scolaire, entre la semaine 1 et la semaine 7 : le contrôle ne laisse rien au hasard, et sans cours ni révision les connaissances fondent. Les **choix comptent**.
+- Le style équilibré montre le personnage le plus **exigeant** : Antoine. Le joueur équilibré sèche pour dormir quand il est épuisé, et chez Antoine ces absences coûtent la bourse, puis l'argent.
+- Diego a la scolarité la plus juste (environ 11/20 en jouant sérieusement) et le moins d'argent à la fin : la langue et le loyer pèsent.
+- Le moral le plus bas tourne autour de 25 pour presque tous, tout près du seuil de 20. Seule Elena n'est jamais inquiétée (63) : c'est l'effet de sa situation, pas de son jeu.
 
 **Réglages faits grâce aux simulations :**
 
@@ -860,6 +865,7 @@ Le week-end, les styles sérieux et équilibré sortent si le moral est sous 35,
 |---|---|---|---|
 | Antoine | Loisirs 20, Sommeil ×0,80 | Loisirs 30, Sommeil ×0,85 | Il commençait avec un moral de 22, à 2 points de la dépression : 15 % de dépressions même en jouant sérieusement |
 | Diego | 1 000 € au départ, virement de 200 € | 1 200 €, virement de 250 € | 55 % de défaites « loyer » en jouant sérieusement |
+| Elena | Connaissances 52,5 (moyenne de son ancienne science et de son ancienne littérature) | Connaissances 58 | Avec un travail de ×0,90, elle aurait commencé à 9,5/20 de scolarité, sous le seuil : défaite possible dès le premier contrôle |
 
 ---
 
@@ -872,8 +878,8 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 | Limite de travail hors UE | 3 travaux par semaine | 964 heures par an (60 % de la durée légale), soit environ 20 h par semaine avec un titre de séjour étudiant | `game_manager.gd` |
 | Bourse CROUS et assiduité | Suspendue au 4ᵉ cours séché | Le boursier doit être assidu aux cours et aux examens, sinon le versement peut être suspendu et le CROUS peut demander le remboursement. Le chiffre de 4 est un choix de jeu | `game_manager.gd` |
 | Montant de la bourse CROUS | 260 € toutes les 4 semaines | En 2025-2026, de 1 450 € à 6 300 € par an selon l'échelon, versés sur 10 mois : 260 € correspond à un échelon moyen | `character_data.gd` |
-| Bourse au mérite | 12/20 en semaine 8, sinon −50 % | Les bourses d'excellence (gouvernement du pays d'origine, universités) demandent souvent une moyenne minimale. Le seuil et la baisse sont des choix de jeu | `game_manager.gd` |
-| Validation du semestre | 10/20 de moyenne | À l'université, un semestre se valide avec 10/20 de moyenne, avec compensation entre les matières | `game_manager.gd` |
+| Bourse au mérite | 12/20 de scolarité au contrôle de la semaine 8, sinon −50 % | Les bourses d'excellence (gouvernement du pays d'origine, universités) demandent souvent une moyenne minimale. Le seuil et la baisse sont des choix de jeu | `game_manager.gd` |
+| Validation du semestre | 10/20 de scolarité à chaque contrôle | À l'université, un semestre se valide avec 10/20 de moyenne, avec compensation entre les matières. Le jeu simplifie : un contrôle par semaine, sans compensation | `friday_test.gd` |
 | Délai avant la préfecture | 1 semaine après le dossier | Le délai pour obtenir un rendez-vous après le dépôt sur l'ANEF varie selon les préfectures | `game_manager.gd` |
 | Prix du renouvellement | 75 € | 50 € de taxe + 25 € de droit de timbre pour un titre de séjour étudiant | `game_manager.gd` |
 | Quand renouveler | Avant la semaine limite | La demande se fait sur l'ANEF, entre 4 et 2 mois avant la fin du titre de séjour | `end_game.gd` |
@@ -883,7 +889,7 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 
 ## 14. Points ouverts
 
-- **Mode année** : les détails restent à décider (ce qui change au second semestre au-delà du −1 point aux contrôles, deuxième titre de séjour, nouveaux décors…).
+- **Mode année** : les détails restent à décider (ce qui pourrait changer au second semestre, deuxième titre de séjour, nouveaux décors…). Pour l'instant, le second semestre a les mêmes règles que le premier.
 - **Événements propres aux personnages** : les 24 anciens événements personnalisés ont été supprimés à l'étape (e). Leurs idées (bourse en retard, garant, chute du peso, cours trop rapide…) sont en partie devenues des règles. Les fichiers restent dans l'historique git.
 - **« Semaine sans loisirs »** : une idée non retenue, car le week-end devait rester inchangé.
 - **Boutique** : elle n'a pas encore le style final.
@@ -904,14 +910,14 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 | Fichier | Contenu |
 |---|---|
 | `core/autoload/game_manager.gd` | **Le cœur du jeu** (autoload `GameManager`) : toutes les constantes de règles, l'état de la partie, le déroulé des semaines, les paiements, les bourses, le titre de séjour, l'usure, les défaites |
-| `models/friday_test.gd` | Le calcul du niveau, de la note attendue, de la chance et de la note du contrôle |
+| `models/friday_test.gd` | Le calcul de la scolarité (sur 20) et la règle du contrôle (au moins 10/20 pour le réussir) |
 | `models/situation.gd` | Les situations (`Situation.Type`) qui débloquent ou modifient les choix, et les raisons affichées sur les cartes grisées |
-| `models/choice.gd` | Un choix : texte, effets, catégorie, moments, conditions, variantes, étape du titre de séjour, raison d'indisponibilité |
+| `models/choice.gd` | Un choix : texte, effets, catégorie, moments, conditions, situations qui le retirent du soir, variantes, étape du titre de séjour, raison d'indisponibilité |
 | `models/choice_variant.gd` | Une variante d'un choix pour une situation donnée |
 | `models/choice_category.gd` | Les 7 catégories : nom, couleur, icône |
 | `models/event.gd` | Un imprévu : titre, description, deux choix |
 | `models/item/item.gd` | Un objet de la boutique |
-| `models/stat/stat_type.gd`, `stat_modifier.gd` | Les 7 stats et les modificateurs (points ou multiplicateur) |
+| `models/stat/stat_type.gd`, `stat_modifier.gd` | Les 6 stats et les modificateurs (points ou multiplicateur) |
 | `data/character/characterX.tres` | Les six personnages (stats, situation, argent) |
 | `data/choice/*.tres` | Les 12 choix du jour |
 | `data/event/*.tres` | Les 32 imprévus |
@@ -942,25 +948,24 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 | `MAX_WORK_SLOTS_PER_WEEK` | 3 | Travaux par semaine hors UE |
 | `RENT_FREQUENCY_WEEKS` | 4 | Fréquence des paiements |
 | `CROUS_MAX_ABSENCES` | 4 | Cours séchés avant la suspension de la bourse CROUS |
-| `MERIT_REVIEW_WEEK` / `MERIT_MIN_AVERAGE` / `MERIT_REDUCED_RATE` | 8 / 12,0 / 0,5 | Contrôle de la bourse au mérite |
+| `MERIT_REVIEW_WEEK` / `MERIT_MIN_SCORE` / `MERIT_REDUCED_RATE` | 8 / 12,0 / 0,5 | Contrôle de la bourse au mérite |
 | `PERMIT_FILE_EVENINGS` / `..._LEARNING_FRENCH` | 1 / 2 | Soirs pour le dossier en ligne |
 | `PERMIT_APPOINTMENT_DELAY_WEEKS` | 1 | Semaines entre le dossier et la préfecture |
 | `DEPRESSION_THRESHOLD` | 20 | Seuil du moral |
-| `SEMESTER_PASS_AVERAGE` | 10 | Moyenne pour valider |
 | `TEST_DAY` | 4 (vendredi) | Jour du contrôle |
 | `WEEKLY_STAT_DECAY` | 0,5 | Perte hebdomadaire de vie sociale et loisirs |
-| `KNOWLEDGE_BASE` / `KNOWLEDGE_FORGET_RATE` | 30 / 0,25 | Oubli de la science et de la littérature |
+| `KNOWLEDGE_BASE` / `KNOWLEDGE_FORGET_RATE` | 40 / 0,5 | Oubli des connaissances |
 | `HABIT_NORMAL` / `HABIT_RETURN_RATE` | 1,0 / 0,25 | Retour de la méthodologie et de l'assiduité |
 | `ABSENCE_ATTENDANCE_LOSS` | −0,04 | Assiduité perdue par absence |
 | `SHOP_ITEMS_PER_WEEK` | 6 | Objets en boutique |
 
-Dans `models/friday_test.gd` : `LEVEL_PER_POINT` = 5, `SECOND_SEMESTER_POINTS` = 1, `GRADE_RANGE` = 4, `PASS_GRADE` = 10.
+Dans `models/friday_test.gd` : `KNOWLEDGE_PER_POINT` = 5 (connaissances pour un point de scolarité), `PASS_SCORE` = 10 (scolarité pour réussir le contrôle), `MAX_SCORE` = 20.
 
 ### A.5 Modifier un personnage
 
 Ouvrir `data/character/characterX.tres` dans l'inspecteur de Godot :
 
-- **Stats** : `scientific`, `literature`, `social_life`, `hobby` (0 à 100) ; `methodology`, `attendance`, `sleep` (×0,5 à ×2).
+- **Stats** : `knowledge`, `social_life`, `hobby` (0 à 100) ; `methodology`, `attendance`, `sleep` (×0,5 à ×2).
 - **Situation** : `mobility` (profil), `nationality` (Française, Citoyen de l'UE, Hors UE), `rent_payer` (lui-même, ses parents, vit chez ses parents), `has_job`, `scholarship` (aucune, CROUS, mérite), `is_learning_french`, `is_family_abroad`, `has_long_commute`, `residence_permit_week` (0 = pas de titre de séjour).
 - **Money** : `starting_money`, `rent_amount`, `scholarship_amount`, `family_support`.
 
@@ -975,6 +980,7 @@ Le briefing, l'étiquette du porte-monnaie, l'étiquette de situation et les rè
    - `_moments` : Matin, Soir, ou les deux ;
    - `_order` : la place de la carte (plus petit = plus à gauche) ;
    - `_conditions` : les situations nécessaires (toutes doivent être vraies) ;
+   - `_evening_hidden_conditions` : les situations qui retirent le choix du soir (une seule suffit), comme la livraison pour un job fixe ;
    - `_explanation` : la phrase « Pourquoi : » ;
    - `_variants` : les versions pour certaines situations (une `ChoiceVariant` par situation ; `_has_own_effects` à vrai pour remplacer l'argent et les stats) ;
    - `_permit_step` : seulement pour les deux étapes du titre de séjour.
@@ -1034,4 +1040,5 @@ python docs/build_pdf.py
 | **Timbre fiscal** | Taxe payée pour une démarche administrative, ici le renouvellement du titre de séjour |
 | **Titre de séjour** | Document qui autorise un étranger hors UE à vivre en France pour une durée donnée |
 | **Imprévu** | Tracas du quotidien qui arrive deux fois par semaine dans le jeu |
-| **Moral** | Score du jeu : moyenne de la vie sociale et des loisirs, multipliée par le sommeil |
+| **Moral** | Score du jeu sur 100 : moyenne de la vie sociale et des loisirs, multipliée par le sommeil |
+| **Scolarité** | Score du jeu sur 20 : les connaissances, multipliées par la moyenne de la méthodologie et de l'assiduité, divisées par 5. Il faut au moins 10/20 à chaque contrôle du vendredi |
