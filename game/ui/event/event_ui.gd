@@ -237,6 +237,9 @@ func _go_to_next_step(is_new_moment: bool) -> void:
 		await _flip_papers(true)
 		_update_header()
 		_show_current_step()
+		# The new cards are hidden while the papers turn, so they do not show up before being dealt
+		for card: Control in choice_container.get_children():
+			card.modulate.a = 0.0
 		await _flip_papers(false)
 		_show_imprevu_tag(is_showing_imprevu, true)
 		_deal_cards()
@@ -295,6 +298,9 @@ func _show_imprevu_tag(is_tag_shown: bool, animate: bool) -> void:
 	imprevu_tag.visible = is_tag_shown
 	if not is_tag_shown:
 		return
+	# The tag is hidden while it waits for its place, so it does not show up before its animation
+	if animate:
+		imprevu_tag.modulate.a = 0.0
 	await get_tree().process_frame
 	imprevu_tag.reset_size()
 	imprevu_tag.position = title_panel.global_position + Vector2(-60, -imprevu_tag.size.y * 0.6)

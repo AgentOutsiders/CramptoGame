@@ -54,6 +54,8 @@ const BLINK_DURATION: float = 0.5
 # Multipliers go from 0.5 to 2, their bar is filled with this range
 const MIN_MULTIPLIER: float = 0.5
 const MAX_MULTIPLIER: float = 2.0
+# The mood goes from 0 to 100
+const MAX_MOOD: int = 100
 
 # All the small stat bars are blue, and orange when a choice changes them
 const STAT_COLOR: Color = Color(0.2, 0.55, 0.95)
@@ -74,7 +76,7 @@ var _bars: Dictionary = {}
 var _labels: Dictionary = {}
 # White mark at the minimum of each score bar: SCHOOL or MOOD -> ColorRect
 var _marks: Dictionary = {}
-# Grey minimum written after each score: SCHOOL or MOOD -> Label
+# Grey maximum written after each score: SCHOOL or MOOD -> Label
 var _headers: Dictionary = {}
 # Row of the framed columns in the two columns mode, a screen can add its own column in it
 var _columns: HBoxContainer = null
@@ -294,17 +296,17 @@ func _add_section(grid: GridContainer, key: String, title: String, types: Array)
 	_add_limit_mark(score_bar, key)
 	var score_label: Label = _make_label("", score_font_size, _safe_color())
 	score_label.custom_minimum_size.x = value_width
-	# The minimum is written in grey after the value: "80 / 50"
+	# The maximum is written in grey after the value: "80 / 100"
 	var value_box: HBoxContainer = HBoxContainer.new()
 	value_box.add_theme_constant_override("separation", 0)
 	grid.add_child(value_box)
 	score_label.custom_minimum_size.x = 0
 	value_box.add_child(score_label)
-	# Its text is written in _update_rows, because the minimum can change each year
-	var minimum_label: Label = _make_label("", score_font_size, _minimum_color())
-	value_box.add_child(minimum_label)
-	_headers[key] = minimum_label
-	# The value width is kept for the whole "80 / 50", so nothing moves during a preview
+	# Its text is written in _update_rows
+	var maximum_label: Label = _make_label("", score_font_size, _maximum_color())
+	value_box.add_child(maximum_label)
+	_headers[key] = maximum_label
+	# The value width is kept for the whole "80 / 100", so nothing moves during a preview
 	value_box.custom_minimum_size.x = value_width
 	_bars[key] = score_bar
 	_labels[key] = score_label
@@ -371,8 +373,8 @@ func _update_rows() -> void:
 		_color_stat(type, STAT_COLOR)
 	var mood: float = GameManager.compute_well_being_score(_values)
 	_set_bar(_bars[MOOD], mood)
-	# The minimum of the mood is written in grey after the value: "80 / 20"
-	_headers[MOOD].text = " / %d" % GameManager.DEPRESSION_THRESHOLD
+	# The maximum of the mood is written in grey after the value: "80 / 100"
+	_headers[MOOD].text = " / %d" % MAX_MOOD
 	_labels[MOOD].text = "%d" % mood
 	_labels[MOOD].modulate.a = 1.0
 	_color_score(MOOD, mood, GameManager.DEPRESSION_THRESHOLD, CLOSE_MARGIN)
@@ -380,13 +382,13 @@ func _update_rows() -> void:
 	_place_limit_mark(MOOD, GameManager.DEPRESSION_THRESHOLD)
 
 
-# Writes the school score computed from the stats: "12,5 / 10"
+# Writes the school score computed from the stats: "12,5 / 20"
 # The white mark is at 10, the minimum to pass the Friday test
 func _update_school_row() -> void:
 	var score: float = FridayTest.get_score(_values)
 	_set_bar(_bars[SCHOOL], score)
-	# The minimum of the school score is written in grey after the value, like the mood
-	_headers[SCHOOL].text = " / %d" % FridayTest.PASS_SCORE
+	# The maximum of the school score is written in grey after the value, like the mood
+	_headers[SCHOOL].text = " / %d" % FridayTest.MAX_SCORE
 	_labels[SCHOOL].text = FridayTest.format_score(score)
 	_labels[SCHOOL].modulate.a = 1.0
 	_color_score(SCHOOL, score, FridayTest.PASS_SCORE, SCHOOL_CLOSE_MARGIN)
@@ -509,8 +511,8 @@ func _text_color() -> Color:
 	return Color(0.78, 0.83, 0.93)
 
 
-# Color of the minimum written after a score
-func _minimum_color() -> Color:
+# Color of the maximum written after a score
+func _maximum_color() -> Color:
 	return Color(0.55, 0.62, 0.75)
 
 

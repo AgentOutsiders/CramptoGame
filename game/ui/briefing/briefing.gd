@@ -137,7 +137,7 @@ func _get_weekly_text() -> String:
 	text += _make_weekly_row(habits, "Elles reviennent de %d\u00a0%% vers %s" % [return_percent, normal],
 		"Les bonnes habitudes doivent être entretenues.", "")
 	text += _make_weekly_row(decaying, "Elles perdent %s point" % decay,
-		"On voit ses amis un peu moins.", ROW_BACKGROUND)
+		"On voit un peu moins ses amis et on a moins de temps pour se détendre.", ROW_BACKGROUND)
 	text += _make_weekly_row(sleep, "Il ne change pas tout seul",
 		"Seuls tes choix le font bouger.", "")
 	return text + "[/table]"
