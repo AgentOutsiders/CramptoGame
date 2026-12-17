@@ -73,6 +73,8 @@ const DAY_SCENE_PATH: String = "res://ui/event/event.tscn"
 const CHOICE_FOLDER: String = "res://data/choice/"
 # "Imprévus": everyday problems that can happen to everyone
 const EVENT_FOLDER: String = "res://data/event/"
+# Objects sold in the shop
+const ITEM_FOLDER: String = "res://data/item/"
 const TEST_SCENE_PATH: String = "res://ui/test/friday_test.tscn"
 const WEEKEND_SCENE_PATH: String = "res://ui/weekend/weekend.tscn"
 const END_SCENE_PATH: String = "res://ui/end/end_game.tscn"
@@ -99,8 +101,9 @@ var current_slot: DaySlot = DaySlot.MORNING
 # True once a week has been started, false when the day screen is launched alone for a test
 var is_week_started: bool = false
 # Moments of the week with an "Imprévu", each one is day * SLOTS_PER_DAY + slot
-# An "Imprévu" is removed from the list once the player has answered it
-var imprevu_slots: Array[int] = []
+# They are in a queue (FIFO), in the order of the week: the next "Imprévu" is always at the front,
+# and it leaves the queue once the player has answered it
+var imprevu_queue: Queue = Queue.new()
 # What the player did this week: number of choices of each category (ChoiceCategory.Type)
 var week_category_counts: Dictionary = {}
 # Classes followed and skipped this week, and skipped since the start of the semester
@@ -125,7 +128,11 @@ var end_reason: String = ""
 # True when the week-end screen must play its intro, false when we come back from the shop
 var show_weekend_intro: bool = false
 # Paths of the "Imprévus" already seen, so the same one does not come back before the others
-var seen_imprevus: Array[String] = []
+# It is a hash table used as a set (the value is always true): checking a path is O(1) on average
+var seen_imprevus: StringHashMap = StringHashMap.new()
+# Resources already loaded, for each folder: folder -> Array[Resource]
+# The files of a folder do not change during the game, so each folder is read only once
+var resource_cache: StringHashMap = StringHashMap.new()
 # Residence permit: week where the online file was sent (0 when it is not sent yet), and true once it is renewed
 # Number of evenings already spent on the online file, it is sent when they reach get_permit_file_evenings()
 var permit_file_evenings: int = 0
@@ -213,13 +220,18 @@ func start_week() -> void:
 	is_test_done_this_week = false
 	check_permit_file_by_parents()
 
-	imprevu_slots.clear()
+	imprevu_queue.clear()
 	var slots: Array[int] = []
 	for index in range(SCHOOL_DAYS_PER_WEEK * SLOTS_PER_DAY):
 		slots.append(index)
 	slots.shuffle()
+	var picked_slots: Array[int] = []
 	for index in range(IMPREVUS_PER_WEEK):
-		imprevu_slots.append(slots[index])
+		picked_slots.append(slots[index])
+	# The moments are put in the queue in the order of the week, the first one first
+	picked_slots.sort()
+	for slot in picked_slots:
+		imprevu_queue.enqueue(slot)
 
 
 # Number of the current moment of the week, from 0 (Monday morning) to 9 (Friday evening)
@@ -228,13 +240,16 @@ func get_slot_index() -> int:
 
 
 # True when an "Imprévu" happens now, before the choices of this moment
+# The moments of the week come in order and each "Imprévu" is answered before the next moment,
+# so only the front of the queue has to be checked
 func has_imprevu_now() -> bool:
-	return imprevu_slots.has(get_slot_index())
+	return not imprevu_queue.is_empty() and imprevu_queue.front() == get_slot_index()
 
 
 # Called when the player has answered the "Imprévu" of this moment
 func complete_imprevu() -> void:
-	imprevu_slots.erase(get_slot_index())
+	if has_imprevu_now():
+		imprevu_queue.dequeue()
 
 
 # Choices of the current moment of the day, in the order of their cards
@@ -244,8 +259,10 @@ func get_slot_choices() -> Array[Choice]:
 	for resource in load_resources(CHOICE_FOLDER):
 		if resource is Choice and resource.is_for_slot(current_slot):
 			choices.append(resource)
-	choices.sort_custom(func(first: Choice, second: Choice) -> bool: return first.get_order() < second.get_order())
-	return choices
+	# The cards are sorted by their order with a heap sort, the smallest order first
+	var sorted_choices: Array[Choice] = []
+	sorted_choices.assign(Heap.heap_sort(choices, func(first: Choice, second: Choice) -> bool: return first.get_order() < second.get_order()))
+	return sorted_choices
 
 
 # Counts what the player did with the choice of this moment: classes followed or skipped, work...
@@ -392,13 +409,13 @@ func pick_event() -> Event:
 	# The events not seen yet come first: when all of them were seen, the list starts again
 	var new_events: Array[Event] = []
 	for event in common_events:
-		if not seen_imprevus.has(event.resource_path):
+		if not seen_imprevus.contains(event.resource_path):
 			new_events.append(event)
 	if new_events.is_empty():
 		seen_imprevus.clear()
 		new_events = common_events
 	var picked_event: Event = new_events.pick_random()
-	seen_imprevus.append(picked_event.resource_path)
+	seen_imprevus.set_value(picked_event.resource_path, true)
 	return picked_event
 
 
@@ -412,7 +429,10 @@ func load_events(folder: String) -> Array[Event]:
 
 
 # Loads all the resources (.tres files) of a folder, without its sub folders
+# The folder is read once, then its resources come from the cache: the Array must not be changed
 func load_resources(folder: String) -> Array[Resource]:
+	if resource_cache.contains(folder):
+		return resource_cache.get_value(folder)
 	var resources: Array[Resource] = []
 	var directory: DirAccess = DirAccess.open(folder)
 	if directory == null:
@@ -428,23 +448,17 @@ func load_resources(folder: String) -> Array[Resource]:
 				resources.append(resource)
 		file_name = directory.get_next()
 	directory.list_dir_end()
+	resource_cache.set_value(folder, resources)
 	return resources
 
 
 func renew_shop_items() -> void:
 	current_shop_items.clear()
 	var available_items: Array[Item] = []
-	var item_directory: DirAccess = DirAccess.open("res://data/item")
-	if item_directory != null:
-		item_directory.list_dir_begin()
-		var file_name: String = item_directory.get_next()
-		while file_name != "":
-			if not item_directory.current_is_dir() and file_name.ends_with(".tres"):
-				var item_resource: Resource = load("res://data/item/" + file_name)
-				if item_resource is Item:
-					available_items.append(item_resource)
-			file_name = item_directory.get_next()
-		item_directory.list_dir_end()
+	# load_resources also finds the files renamed .tres.remap in the exported game
+	for resource in load_resources(ITEM_FOLDER):
+		if resource is Item:
+			available_items.append(resource)
 
 	available_items.shuffle()
 	var item_count: int = min(SHOP_ITEMS_PER_WEEK, available_items.size())
