@@ -4,110 +4,418 @@ skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty members
 
-' Package contenant les éléments natifs de Godot
+skinparam nodesep 50
+skinparam ranksep 60
+
+title CramptoGame : diagramme de classes (version finale, décembre 2026)
+
+' Éléments natifs de Godot utilisés par le jeu
 package godot {
     class Resource
-    class Node2D
+    class Node
+    class Control
+    class Button
+    class PanelContainer
+    class VBoxContainer
+    class PopupPanel
     class Texture2D
 }
 
-enum StatType <<enumerate>> {
-    SCIENTIFIC
-    LITERATURE
-    METHODOLOGY
-    ATTENDANCE
-    SLEEP
-    SOCIAL_LIFE
-    LEISURE
+' ============================================================
+' Les types énumérés et les classes utilitaires (fonctions statiques)
+' ============================================================
+package models {
+    enum "StatType.Type" as StatTypeEnum <<enumerate>> {
+        KNOWLEDGE
+        METHODOLOGY
+        ATTENDANCE
+        SLEEP
+        SOCIAL_LIFE
+        LEISURE
+    }
+
+    enum "ChoiceCategory.Type" as CategoryEnum <<enumerate>> {
+        NONE
+        COURS
+        REVISIONS
+        TRAVAIL
+        ADMINISTRATIF
+        LOISIRS
+        REPOS
+        FAMILLE
+    }
+
+    enum "Situation.Type" as SituationEnum <<enumerate>> {
+        NONE
+        HAS_RESIDENCE_PERMIT
+        IS_EU_CITIZEN
+        IS_FRENCH
+        PAYS_OWN_RENT
+        RENT_PAID_BY_PARENTS
+        LIVES_WITH_PARENTS
+        HAS_JOB
+        HAS_CROUS_SCHOLARSHIP
+        HAS_MERIT_SCHOLARSHIP
+        IS_LEARNING_FRENCH
+        IS_FAMILY_ABROAD
+        HAS_LONG_COMMUTE
+        HAS_WORK_LIMIT
+        CAN_WORK_MORE
+        LIVES_IN_HOST_FAMILY
+        PERMIT_FILE_BY_PARENTS
+    }
+
+    ' Les connaissances, la vie sociale et les loisirs sont des jauges de 0 à 100,
+    ' la méthodologie, l'assiduité et le sommeil des multiplicateurs de 0,5 à 2
+    class StatType <<utility>> {
+        + {static} display_name(type : StatType.Type) : String
+        + {static} is_multiplier(type : StatType.Type) : Boolean
+    }
+
+    class ChoiceCategory <<utility>> {
+        + {static} display_name(type : ChoiceCategory.Type) : String
+        + {static} get_color(type : ChoiceCategory.Type) : Color
+        + {static} get_icon(type : ChoiceCategory.Type) : Texture2D
+    }
+
+    ' Traduit une situation en un test sur le personnage choisi
+    class Situation <<utility>> {
+        + {static} is_met(type : Situation.Type) : Boolean
+        + {static} get_missing_reason(type : Situation.Type) : String
+    }
+
+    ' Scolarité sur 20 = connaissances x moyenne(méthodologie, assiduité) / 5
+    ' values : une valeur par StatType.Type
+    class FridayTest <<utility>> {
+        + {static} PASS_SCORE : Real = 10
+        + {static} MAX_SCORE : Real = 20
+        + {static} get_score(values : Real[6]) : Real
+        + {static} get_current_score() : Real
+        + {static} is_passing(score : Real) : Boolean
+        + {static} format_score(score : Real) : String
+    }
+
+    StatType .> StatTypeEnum : <<use>>
+    ChoiceCategory .> CategoryEnum : <<use>>
+    Situation .> SituationEnum : <<use>>
+    FridayTest .> StatTypeEnum : <<use>>
 }
 
-enum GamePhase <<enumerate>> {
-    WEEKDAY
-    WEEKEND
-}
+' ============================================================
+' Les données fixes du jeu : des fichiers .tres dans data/
+' ============================================================
+package data {
+    ' Un des 6 personnages jouables
+    class CharacterData extends godot.Resource {
+        + character_name : String
+        + mobility : Integer {natif, pré-bac, post-bac}
+        + description : String
+        .. Stats de départ ..
+        + knowledge : Integer
+        + methodology : Real
+        + attendance : Real
+        + sleep : Real
+        + social_life : Integer
+        + hobby : Integer
+        .. Situation ..
+        + nationality : Integer {française, UE, hors UE}
+        + rent_payer : Integer {lui-même, parents, chez ses parents, famille d'accueil}
+        + has_job : Boolean
+        + scholarship : Integer {aucune, CROUS, mérite, aide au logement}
+        + is_learning_french : Boolean
+        + is_family_abroad : Boolean
+        + has_long_commute : Boolean
+        + residence_permit_week : Integer
+        + permit_file_by_parents_week : Integer
+        .. Argent ..
+        + starting_money : Integer
+        + rent_amount : Integer
+        + scholarship_amount : Integer
+        + family_support : Integer
+    }
 
-enum WeekendAction <<enumerate>> {
-    RELAX
-    STUDY
-    WORK
-}
-
-package item {
-    class Item extends godot.Resource {
-        - _price : Real
-        - _monthly_price : Real
+    ' Un choix du jour (une carte) ou une réponse à un imprévu
+    class Choice extends godot.Resource {
         - _name : String
+        - _description : String
+        - _explanation : String
+        - _money_impact : Integer
+        - _is_item_used_up : Boolean
+        - _moments : Integer {bits : 1 matin, 2 soir}
+        - _order : Integer
+        - _permit_step : Integer {aucune, dossier, préfecture}
+        + get_active_variant() : ChoiceVariant
+        + get_choice_name() : String
+        + get_money_impact() : Integer
+        + get_stat_modifiers() : StatModifier[*]
+        + is_for_slot(slot : GameManager.DaySlot) : Boolean
+        + get_locked_reason() : String
+        + is_available() : Boolean
     }
 
-    class StatModifier extends godot.Resource {
-        - _flat_bonus : Integer
-        - _multiplier_bonus : Real
-    }
-
-    Item "1" *--> "0..7\n- _stat_modifiers" StatModifier : contains >
-    Item "1" --> "1\n- _texture" godot.Texture2D : uses >
-    StatModifier "*" --> "1\n- _stat_type" StatType : modifies >
-}
-
-package player {
-    class Player {
+    ' Une autre version d'un choix, pour une situation donnée
+    class ChoiceVariant extends godot.Resource {
         - _name : String
-        - _social_status : String
+        - _description : String
+        - _explanation : String
+        - _has_own_effects : Boolean
+        - _money_impact : Integer
+        + get_condition() : Situation.Type
+        + has_own_effects() : Boolean
     }
-    
-    class PlayerStat {
-        - _current_value : Integer
-    }
-    
-    Player "1" *--> "*\n- _stats" PlayerStat : tracks >
-    PlayerStat "*" --> "1\n- _type" StatType : represents >
-    Player "1" *--> "*\n- _inventory" item.Item : owns >
-}
 
-package core_game {
-    class GameManager extends godot.Node2D {
-        - _current_week : Integer
-        - _max_weeks : Integer
-        - _weekend_time_pool : Integer
-        - _current_money : Integer
-        
-        + start_week()
-        + trigger_event()
-        + process_choice(choice_index : Integer)
-        + start_weekend()
-        + allocate_time(action : String, hours : Integer)
-        + buy_item(item_name : String)
-        + end_week()
-    }
-    
-    ' La carte d'événement (ex: "Un ami te propose de sortir")
+    ' Un imprévu : un problème du quotidien avec deux réponses
     class Event extends godot.Resource {
         - _title : String
         - _description : String
+        + get_title() : String
+        + get_description() : String
+        + get_choices() : Choice[*]
+        + is_for_character(character : CharacterData) : Boolean
     }
 
-    ' Les choix spécifique (ex: "Accepter" ou "Refuser")
-    class Choice extends godot.Resource {
+    ' Un objet de la boutique
+    class Item extends godot.Resource {
+        - _name : String
+        - _price : Real
+        - _monthly_price : Real
         - _description : String
-        - _money_impact : Integer
+        - _max_owned : Integer
+        - _can_be_used_in_events : Boolean
+        + {static} SELL_PRICE_RATIO : Real = 0.65
+        + get_price() : Real
+        + get_sell_price() : Real
+        + get_monthly_price() : Real
+        + get_stat_modifiers() : StatModifier[*]
     }
-    
-    ' Le GameManager gère le joueur et la pioche de cartes
-    GameManager "1" *--> "1\n- _player" player.Player : manages >
-    GameManager "1" *--> "*\n- _event_cards" Event : handles >
-    GameManager "1" --> "1\n- _current_phase" GamePhase : is in >
-    
-    ' Une carte possède 2 choix ou plus (selon le type Reigns)
-    Event "1" *--> "2..*\n- _choices" Choice : proposes >
-    Event "1" --> "1\n- _image" godot.Texture2D : uses >
-    
-    ' Un choix modifie potentiellement plusieurs stats (ex: +Social, -Sommeil)
-    Choice "1" *--> "*\n- _stats_modifiers" item.StatModifier : applies >
-    
-    ' Un choix peut nécessiter un item spécifique pour être cliquable (0..1 car optionnel)
-    Choice "*" --> "0..1\n- _required_item" item.Item : requires >
+
+    ' Un effet sur une stat : des points, ou un bonus de multiplicateur
+    class StatModifier extends godot.Resource {
+        - _flat_bonus : Integer
+        - _multiplier_bonus : Real
+        + get_stat_type() : StatType.Type
+        + display_text() : String
+    }
+
+    CharacterData "*" --> "1\n+ portrait" godot.Texture2D : est représenté par >
+    CharacterData "*" --> "1\n+ idle_sheet" godot.Texture2D : est animé par >
+
+    Choice "1" *--> "*\n- _stats_modifiers" StatModifier : applique >
+    Choice "1" *--> "*\n- _variants" ChoiceVariant : propose >
+    Choice "*" --> "0..1\n- _required_item" Item : demande >
+    Choice "*" --> "1\n- _category" models.CategoryEnum : appartient à >
+    Choice "*" --> "*\n- _conditions" models.SituationEnum : n'est jouable que si >
+    Choice "*" --> "*\n- _evening_hidden_conditions" models.SituationEnum : est caché le soir si >
+    Choice "*" --> "0..1\n- _image" godot.Texture2D : est illustré par >
+
+    ChoiceVariant "*" --> "1\n- _condition" models.SituationEnum : remplace le choix si >
+    ChoiceVariant "1" *--> "*\n- _stats_modifiers" StatModifier : applique >
+
+    ' Une liste vide de personnages veut dire : l'imprévu concerne tout le monde
+    Event "1" *--> "2\n- _choices" Choice : propose >
+    Event "*" --> "*\n- _characters" CharacterData : concerne >
+
+    Item "1" *--> "*\n- _stat_modifiers" StatModifier : donne >
+    Item "*" --> "1\n- _texture" godot.Texture2D : est illustré par >
+
+    StatModifier "*" --> "1\n- _stat_type" models.StatTypeEnum : modifie >
+
+    Choice .> models.Situation : <<use>>
 }
 
-GameManager ..> WeekendAction : <<use>>
+' ============================================================
+' Le cœur du jeu : les autoloads (un seul objet, accessible partout)
+' ============================================================
+package core {
+    enum "GameManager.GameMode" as GameMode <<enumerate>> {
+        SEMESTER
+        YEAR
+    }
+
+    enum "GameManager.DaySlot" as DaySlot <<enumerate>> {
+        MORNING
+        EVENING
+    }
+
+    ' Garde l'état de la partie et applique toutes les règles.
+    ' stats : une valeur par StatType.Type ; week_category_counts : un compteur par ChoiceCategory.Type
+    class GameManager <<autoload>> extends godot.Node {
+        .. Temps ..
+        + current_week : Integer
+        + current_semester : Integer
+        + current_day : Integer
+        + imprevu_slots : Integer[0..2]
+        .. Scores et argent ..
+        + stats : Real[6]
+        + money : Integer
+        + test_scores : Real[*]
+        + semester_scores : Real[*]
+        + week_category_counts : Integer[8]
+        .. Titre de séjour et bourse ..
+        + permit_file_evenings : Integer
+        + permit_file_week : Integer
+        + is_permit_renewed : Boolean
+        + is_scholarship_suspended : Boolean
+        .. Fin de partie ..
+        + is_game_over : Boolean
+        + has_won : Boolean
+        + end_reason : String
+        .. Imprévus déjà vus ..
+        + seen_imprevus : String[*]
+        --
+        + start_new_run(character : CharacterData, mode : GameMode)
+        + start_week()
+        + has_imprevu_now() : Boolean
+        + pick_event() : Event
+        + get_slot_choices() : Choice[*]
+        + record_day_choice(choice : Choice)
+        + apply_stat_modifier(modifier : StatModifier)
+        + apply_money_change(amount : Integer)
+        + complete_slot() : Boolean
+        + take_friday_test() : Boolean
+        + start_next_week()
+        + apply_weekly_decay()
+        + pay_rent() : Boolean
+        + get_monthly_balance() : Integer
+        + get_stats_after(modifiers : StatModifier[*]) : Real[6]
+        + get_well_being_score() : Real
+        + buy_item(item : Item, quantity : Integer) : Boolean
+        + sell_item(item : Item, quantity : Integer) : Boolean
+        + use_item(item : Item)
+        + get_permit_locked_reason(step : Integer) : String
+        + check_residence_permit() : Boolean
+        + load_resources(folder : String) : Resource[*]
+        + end_run(did_win : Boolean, reason : String)
+        --
+        + <<signal>> stats_updated()
+        + <<signal>> money_updated(current_money : Integer)
+    }
+
+    class AudioManager <<autoload>> extends godot.Node {
+        + sfx_volume : Real
+        + play_click()
+        + play_cash()
+        + set_sfx_volume(value : Real)
+    }
+
+    ' Met la couleur de surligneur choisie sur tous les boutons d'une scène
+    class Highlighter <<autoload>> extends godot.Node {
+        + current_index : Integer
+        + get_color() : Color
+        + get_image(file_name : String) : Texture2D
+        + apply(node : Node)
+    }
+
+    GameManager "1" --> "0..1\n+ selected_character" data.CharacterData : joue >
+    GameManager "1" --> "1\n+ selected_mode" GameMode : est dans >
+    GameManager "1" --> "1\n+ current_slot" DaySlot : est au >
+    ' L'inventaire associe à chaque objet possédé sa quantité
+    GameManager "1" o--> "*\n+ inventory" data.Item : possède >
+    GameManager "1" o--> "0..6\n+ current_shop_items" data.Item : vend >
+    ' Le cache garde, pour chaque dossier de data/, les ressources déjà chargées
+    GameManager "1" o--> "*\n+ resource_cache" godot.Resource : garde en mémoire >
+
+    GameManager .> data.Event : <<use>>
+    GameManager .> models.FridayTest : <<call>>
+    GameManager .> models.Situation : <<call>>
+    models.Situation .> GameManager : <<use>>
+}
+
+' ============================================================
+' Les principaux écrans (scènes Godot et leurs scripts)
+' Tous lisent et modifient l'état de la partie par GameManager
+' ============================================================
+package ui {
+    ' La scène lancée au démarrage du jeu (main scene du projet)
+    class MainMenu extends godot.Control {
+        + _ready()
+    }
+
+    class EventUI extends godot.Control {
+        + is_showing_imprevu : Boolean
+    }
+
+    ' Une carte de choix
+    class ChoiceUI extends godot.Button {
+        + <<signal>> clicked(choice : Choice)
+    }
+
+    class Shop extends godot.Control {
+        + <<signal>> item_purchased(item : Item, quantity : Integer)
+        + <<signal>> item_sold(item : Item, quantity : Integer)
+    }
+
+    class ItemButton extends godot.Button {
+        + <<signal>> item_selected(item : Item)
+    }
+
+    class OwnedItemSlot extends godot.VBoxContainer {
+        + <<signal>> sell_confirmed(item : Item, quantity : Integer)
+    }
+
+    class PurchaseConfirmationPopup extends godot.PopupPanel {
+        + <<signal>> purchase_confirmed(item : Item, quantity : Integer)
+    }
+
+    class SellConfirmationPopup extends godot.PopupPanel {
+        + <<signal>> sell_confirmed(item : Item, quantity : Integer)
+    }
+
+    class FridayTestUI extends godot.Control
+    class GradeChart extends godot.Control {
+        + scores : Real[*]
+    }
+
+    class Weekend extends godot.Control
+    class RoomHotspot extends godot.Control {
+        + <<signal>> pressed()
+    }
+
+    class CharacterSelect extends godot.Control
+    class Briefing extends godot.Control
+    class PageCarousel extends godot.Node {
+        + <<signal>> page_changed(index : Integer)
+        + <<signal>> all_pages_seen()
+    }
+
+    class ScoresPanel extends godot.VBoxContainer
+    class WeekFrieze extends godot.PanelContainer
+    class MoneyTag extends godot.PanelContainer
+
+    ' Les cartes et les objets sont créés à partir de scènes (PackedScene)
+    EventUI .> ChoiceUI : <<instantiate>>
+    Shop .> ItemButton : <<instantiate>>
+    Shop .> OwnedItemSlot : <<instantiate>>
+
+    EventUI "1" --> "0..1\n+ selected_choice" data.Choice : affiche le détail de >
+    EventUI "1" *--> "1\n+ full_info_scores_panel" ScoresPanel : contient >
+    EventUI "1" *--> "1\n+ week_frieze" WeekFrieze : contient >
+    EventUI "1" *--> "1\n+ money_tag" MoneyTag : contient >
+    ChoiceUI "*" --> "1\n- _choice" data.Choice : montre >
+
+    Shop "1" *--> "1\n- _purchase_confirmation_popup" PurchaseConfirmationPopup : contient >
+    OwnedItemSlot "1" *--> "1\n- _sell_confirmation_popup" SellConfirmationPopup : contient >
+    ItemButton "*" --> "1\n- _item" data.Item : montre >
+    OwnedItemSlot "*" --> "1\n- _item" data.Item : montre >
+    PurchaseConfirmationPopup "*" --> "0..1\n- _item" data.Item : achète >
+    SellConfirmationPopup "*" --> "0..1\n- _item" data.Item : vend >
+
+    FridayTestUI "1" *--> "1\n+ grade_chart" GradeChart : contient >
+    Weekend "1" *--> "1\n+ bed_hotspot" RoomHotspot : contient >
+    Weekend "1" *--> "1\n+ jacket_hotspot" RoomHotspot : contient >
+    Weekend "1" *--> "1\n+ books_hotspot" RoomHotspot : contient >
+    Weekend "1" *--> "1\n+ computer_hotspot" RoomHotspot : contient >
+    Weekend "1" *--> "1\n+ board_hotspot" RoomHotspot : contient >
+    Briefing "1" *--> "1\n+ carousel" PageCarousel : contient >
+    Briefing "1" *--> "1\n+ scores_panel" ScoresPanel : contient >
+    CharacterSelect "1" o--> "6\n+ characters" data.CharacterData : propose >
+    CharacterSelect "1" --> "0..1\n+ selected_character" data.CharacterData : a choisi >
+
+    EventUI .> core.GameManager : <<call>>
+    Shop .> core.GameManager : <<call>>
+    FridayTestUI .> core.GameManager : <<call>>
+    Weekend .> core.GameManager : <<call>>
+    CharacterSelect .> core.GameManager : <<call>>
+}
 
 @enduml
