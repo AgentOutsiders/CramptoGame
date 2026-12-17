@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/highlighter/bleu/nav_confirm_highlight.png" id="9_confirm_hl"]
 [ext_resource type="PackedScene" path="res://ui/common/scores_button.tscn" id="10_scores_button"]
 [ext_resource type="PackedScene" path="res://ui/common/screen_intro.tscn" id="11_intro"]
+[ext_resource type="Script" path="res://ui/test/grade_chart.gd" id="12_chart"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tag"]
 content_margin_left = 52.0
@@ -200,14 +201,14 @@ autowrap_mode = 3
 
 [node name="ReportPanel" type="PanelContainer" parent="PapersHBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(600, 460)
+custom_minimum_size = Vector2(760, 520)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_report")
 
 [node name="ReportVBoxContainer" type="VBoxContainer" parent="PapersHBoxContainer/ReportPanel"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 24
 alignment = 1
 
 [node name="ReportTitleLabel" type="Label" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
@@ -218,12 +219,11 @@ theme_override_font_sizes/font_size = 34
 text = "Relevé des contrôles"
 horizontal_alignment = 1
 
-[node name="GradesGridContainer" type="GridContainer" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
+[node name="GradeChart" type="Control" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 240)
 layout_mode = 2
-theme_override_constants/h_separation = 24
-theme_override_constants/v_separation = 4
-columns = 2
+script = ExtResource("12_chart")
 
 [node name="AverageLabel" type="Label" parent="PapersHBoxContainer/ReportPanel/ReportVBoxContainer"]
 unique_name_in_owner = true

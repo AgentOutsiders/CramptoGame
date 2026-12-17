@@ -1,4 +1,4 @@
-# Paper button that opens a window with the school results, the mood and all the stats
+# Blue button with a school icon that opens a window with the school results, the mood and all the stats
 # It is put on the game screens, so the player can always check the two scores
 extends Button
 class_name ScoresButton

@@ -4,14 +4,11 @@
 # the test is passed with at least 10/20, otherwise the game is lost
 extends Control
 
-# Ink colors on the paper: blue pen for the texts, green and red for a good or a bad grade
+# Ink colors on the paper: blue pen for the texts, green for a good grade
 const INK_COLOR: Color = Color(0.11, 0.14, 0.3)
-const SOFT_INK_COLOR: Color = Color(0.35, 0.4, 0.55)
 const GAIN_COLOR: Color = Color(0.2, 0.55, 0.25)
-const LOSS_COLOR: Color = Color(0.75, 0.2, 0.2)
 # Red pen of the teacher, for a failed test
 const RED_PEN_COLOR: Color = Color(0.72, 0.13, 0.13)
-const REPORT_FONT_SIZE: int = 22
 # Space between two lines of the paper images, in pixels
 const PAPER_LINE_SPACING: int = 28
 # Times of the animations, in seconds
@@ -33,7 +30,8 @@ const STAMP_TIME: float = 0.35
 @onready var result_label: Label = %ResultLabel
 @onready var info_label: Label = %InfoLabel
 @onready var report_title_label: Label = %ReportTitleLabel
-@onready var grades_grid: GridContainer = %GradesGridContainer
+# Curve of all the scores of the semester
+@onready var grade_chart: GradeChart = %GradeChart
 @onready var average_label: Label = %AverageLabel
 @onready var minimum_label: Label = %MinimumLabel
 @onready var action_button: Button = %ActionButton
@@ -97,31 +95,14 @@ func _write_score(value: float) -> void:
 	grade_label.text = FridayTest.format_score(value) + "/20"
 
 
-# Writes the school score of each test of the semester on the report
+# Draws the curve of the scores of the semester on the report
 # When has_new_score is true, the last score is the one of this week and gets a highlight
 func _fill_report(has_new_score: bool) -> void:
-	for child in grades_grid.get_children():
-		grades_grid.remove_child(child)
-		child.queue_free()
 	report_title_label.text = "Relevé des contrôles"
 	if GameManager.selected_mode == GameManager.GameMode.YEAR:
 		report_title_label.text += " · S%d" % GameManager.current_semester
 	var scores: Array[float] = GameManager.test_scores
-	for index in range(scores.size()):
-		var week_text: String = "Semaine %d" % (index + 1)
-		var score_text: String = FridayTest.format_score(scores[index]) + "/20"
-		var color: Color = INK_COLOR if FridayTest.is_passing(scores[index]) else LOSS_COLOR
-		grades_grid.add_child(_make_label(week_text, REPORT_FONT_SIZE, SOFT_INK_COLOR))
-		var score_value: Label = _make_label(score_text, REPORT_FONT_SIZE, color)
-		# The column takes the free space, but the score keeps the width of its text at the right,
-		# so the highlight of the new score is only behind the score
-		score_value.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
-		if has_new_score and index == scores.size() - 1:
-			score_value.add_theme_stylebox_override("normal", _make_report_highlight_box())
-		grades_grid.add_child(score_value)
-	if scores.is_empty():
-		var empty_label: Label = _make_label("Pas encore de contrôle.", REPORT_FONT_SIZE, SOFT_INK_COLOR)
-		grades_grid.add_child(empty_label)
+	grade_chart.show_scores(scores, GameManager.SEMESTER_DURATION_WEEKS, has_new_score)
 
 	# The number of tests passed, out of the tests of the semester
 	average_label.text = "Contrôles réussis : %d/%d" % [_count_passed(scores), GameManager.SEMESTER_DURATION_WEEKS]
@@ -236,16 +217,6 @@ func _pop(label: Label) -> void:
 	tween.tween_property(label, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-# Label written on the paper, without the margins of the theme
-func _make_label(text: String, font_size: int, color: Color) -> Label:
-	var label: Label = Label.new()
-	label.text = text
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", color)
-	label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	return label
-
-
 # Pen circle around the result, like a teacher does on a copy
 func _make_circle_box(color: Color) -> StyleBoxFlat:
 	var box: StyleBoxFlat = StyleBoxFlat.new()
@@ -257,20 +228,6 @@ func _make_circle_box(color: Color) -> StyleBoxFlat:
 	box.content_margin_right = 20
 	box.content_margin_top = 12
 	box.content_margin_bottom = 12
-	return box
-
-
-# Highlighter stroke behind the new score of the report
-# The ends of the highlighter image are transparent (32 px on the left, 40 px on the right),
-# so the stroke is drawn a bit wider and taller than the score, without moving it
-func _make_report_highlight_box() -> StyleBoxTexture:
-	var box: StyleBoxTexture = _make_highlight_box(0)
-	box.content_margin_left = 0
-	box.content_margin_right = 0
-	box.expand_margin_left = 36
-	box.expand_margin_right = 44
-	box.expand_margin_top = 4
-	box.expand_margin_bottom = 4
 	return box
 
 
