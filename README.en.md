@@ -19,11 +19,6 @@
 CramptoGame is a pixel art management game about the mental health of students. The player plays a student during a semester of 16 weeks, from the start of school in September to Christmas. Every day, they make choices that change their grades, their morale and their money. Their goal is to finish the semester without breaking down. The game itself is in French. The project is made for the T3 project of the BUT Informatique at the IUT Robert Schuman.
 </p>
 
-<<<<<<< HEAD
-> The game itself is in French.
-
-=======
->>>>>>> 511cacfc3f693731f6c17eb20b4aaf3c8efdf9f6
 <!-- |-------------------------------------------------------------------------------------------| -->
 <!-- |                                         ABOUT                                             | -->
 <!-- |-------------------------------------------------------------------------------------------| -->
@@ -89,7 +84,7 @@ The game has two modes. The semester mode asks to pass the first semester, from 
 ### Technologies: 
 
 <p align="justify">
-The game is made with the Godot engine, in GDScript. The animated backgrounds change with the seasons, and the color of the menu highlighter can be chosen in the settings. The code also uses data structures written by hand: a stack, a queue, a linked list, a heap and a hash table. For example, the unexpected events of the week are stored in a queue.
+The game is made with the Godot engine, in GDScript. The animated backgrounds change with the seasons, and the color of the menu highlighter can be chosen in the settings.
 </p>
 
 | Technology | Use |
@@ -223,8 +218,7 @@ cramptogame/
 │   │   ├── sounds/              # Sound effects
 │   │   └── ui/                  # Paper, highlighters, icons, flags, tutorial and theme
 │   ├── core/
-│   │   ├── autoload/            # Global scripts GameManager, AudioManager and Highlighter
-│   │   └── containers/          # Stack, queue, linked list, heap and hash table
+│   │   └── autoload/            # Global scripts GameManager, AudioManager and Highlighter
 │   ├── data/                    # Characters, daily choices, events and items
 │   ├── models/                  # Data classes like Choice, Event, Situation or Item
 │   ├── ui/                      # One folder per screen, and ui/common for shared elements
