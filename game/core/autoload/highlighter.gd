@@ -39,22 +39,8 @@ func get_image(file_name: String) -> Texture2D:
 
 
 # Puts the current color on a node and on all its children
-# The nodes of a scene make a tree: we go through it with a stack (depth first),
-# the same order as a function that calls itself on each child
-func apply(root: Node) -> void:
-	var nodes_to_visit: Stack = Stack.new()
-	nodes_to_visit.push(root)
-	while not nodes_to_visit.is_empty():
-		var node: Node = nodes_to_visit.pop()
-		_apply_to_node(node)
-		# The children are pushed from the last to the first, so the first child is the next one taken
-		var children: Array[Node] = node.get_children()
-		for index in range(children.size() - 1, -1, -1):
-			nodes_to_visit.push(children[index])
-
-
-# Puts the current color on the styles of one node
-func _apply_to_node(node: Node) -> void:
+# The function calls itself on each child, so it goes through the whole scene
+func apply(node: Node) -> void:
 	# Only Control nodes like buttons have styles
 	if node is Control:
 		var control: Control = node as Control
@@ -69,3 +55,7 @@ func _apply_to_node(node: Node) -> void:
 					# If the image is a highlighter image, we take the same file in the new color folder
 					if path.begins_with(IMAGES_PATH):
 						box.texture = get_image(path.get_file())
+
+	# We do the same thing for every child of the node
+	for child in node.get_children():
+		apply(child)

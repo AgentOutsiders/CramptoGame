@@ -19,8 +19,6 @@
 CramptoGame est un jeu de gestion en pixel art sur la santé mentale des étudiants. Le joueur incarne un étudiant pendant un semestre de 16 semaines, de la rentrée de septembre jusqu'à Noël. Chaque jour, il fait des choix qui influencent sa scolarité, son moral et son argent, avec un seul but : finir le semestre sans craquer. Le projet est réalisé dans le cadre du T3 du BUT Informatique à l'IUT Robert Schuman, en reprise du sujet PET-H (dépôt de référence : <a href="https://git.unistra.fr/erdal-salmane-boudraa-roche/sonic-team">sonic-team</a>).
 </p>
 
-> **Ce projet est en cours de développement et n'est pas terminé.** La boutique n'a pas encore son style final, et les détails du mode année restent à décider.
-
 <!-- |-------------------------------------------------------------------------------------------| -->
 <!-- |                                       À PROPOS                                            | -->
 <!-- |-------------------------------------------------------------------------------------------| -->
@@ -37,7 +35,7 @@ La santé mentale dépend de nombreux facteurs. Le stress et l'anxiété sont co
 | **Mobilité post-bac** | Est arrivé en France après le bac, pour ses études | Diego, Linh |
 
 <p align="justify">
-Dans chaque profil, les deux personnages ont des situations très différentes : loyer, bourse, job du soir, titre de séjour, trajet ou langue. Le profil de mobilité ne suffit donc pas à dire si l'année sera facile.
+Dans chaque profil, les deux personnages ont des situations très différentes : logement, aide des parents, job du soir, nationalité, titre de séjour ou langue. Le profil de mobilité ne suffit donc pas à dire si l'année sera facile.
 </p>
 
 Déroulement d'une partie :
@@ -54,7 +52,7 @@ Les statistiques du jeu :
 
 - **Scolarité** : une note sur 20, calculée à partir des connaissances, de la méthodologie et de l'assiduité. Les connaissances s'oublient un peu chaque semaine.
 - **Moral** : calculé à partir de la vie sociale, des loisirs et du sommeil. S'il passe sous 20, c'est la dépression.
-- **Argent** : toutes les 4 semaines, il faut payer le loyer et les abonnements. On reçoit aussi la bourse et l'aide des parents, s'il y en a.
+- **Argent** : toutes les 4 semaines, il faut payer le loyer et les abonnements. On reçoit aussi l'aide au logement ou la part payée par les parents, s'il y en a.
 
 <br>
 
@@ -195,7 +193,6 @@ cramptogame/
 │   ├── build_pdf.py             # Création du PDF de la documentation
 │   ├── documentation.md         # Documentation complète du jeu
 │   ├── naming_rules.md          # Règles de nommage du code
-│   ├── reste_a_faire.md         # Ce qu'il reste à faire
 │   └── uml.puml                 # Diagramme UML
 ├── game/                        # Projet Godot
 │   ├── assets/
@@ -206,8 +203,7 @@ cramptogame/
 │   │   ├── sounds/              # Effets sonores
 │   │   └── ui/                  # Papier, surligneurs, icônes, drapeaux, images du tutoriel et thème
 │   ├── core/
-│   │   ├── autoload/            # Scripts globaux (GameManager, AudioManager, Highlighter)
-│   │   └── containers/          # Structures de données (pile, file, liste chaînée, tas, table de hachage)
+│   │   └── autoload/            # Scripts globaux (GameManager, AudioManager, Highlighter)
 │   ├── data/                    # Ressources du jeu (personnages, choix du jour, imprévus, objets)
 │   ├── models/                  # Classes de données (Choice, Event, Situation, FridayTest, Item, Stat…)
 │   ├── ui/                      # Un dossier par écran, ui/common/ pour les éléments partagés
@@ -219,24 +215,6 @@ cramptogame/
 ├── LICENSE                      # Licence du jeu
 ├── README.md                    # Documentation du projet
 └── README.en.md                 # Documentation du projet en anglais
-```
-
-<!-- |-------------------------------------------------------------------------------------------| -->
-<!-- |                                       À VENIR                                             | -->
-<!-- |-------------------------------------------------------------------------------------------| -->
-## 🛠️ Reste à faire
-
-<p align="justify">
-Le jeu est encore en cours de développement. Voici les principaux points restant à faire. La liste complète est dans <a href="docs/reste_a_faire.md">docs/reste_a_faire.md</a>.
-</p>
-
-```
-- Décider ce que change le mode année au second semestre.
-- Mettre la boutique au même style que le reste du jeu.
-- Vérifier les sources des règles tirées du réel (bourses, titre de séjour, travail
-des étudiants hors UE).
-
-- Fusionner la branche Rework vers main.
 ```
 
 <!-- |-------------------------------------------------------------------------------------------| -->

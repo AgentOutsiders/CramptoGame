@@ -1,6 +1,6 @@
 # CramptoGame — Documentation du jeu
 
-> **À qui s'adresse ce document ?** À toute l'équipe, pour comprendre le jeu tel qu'il est après la refonte de décembre 2026 (branche `Rework`) : son but, ses règles, le déroulé d'une partie, les six personnages et ce qui les distingue. Une annexe technique explique où se trouvent les règles dans le code et comment les modifier.
+> **À qui s'adresse ce document ?** À toute l'équipe, pour comprendre le jeu dans sa version finale (décembre 2026) : son but, ses règles, le déroulé d'une partie, les six personnages et ce qui les distingue. Une annexe technique explique où se trouvent les règles dans le code et comment les modifier.
 >
 > Tous les chiffres de ce document viennent directement des fichiers du jeu (`core/autoload/game_manager.gd`, `data/…`). Si un chiffre change dans le jeu, il faut le changer ici aussi.
 
@@ -19,7 +19,7 @@
 11. [Les personnages comparés](#11-les-personnages-comparés)
 12. [L'équilibrage](#12-léquilibrage)
 13. [Les règles tirées du réel (« TODO à vérifier »)](#13-les-règles-tirées-du-réel-todo-à-vérifier)
-14. [Points ouverts](#14-points-ouverts)
+14. [Limites et pistes](#14-limites-et-pistes)
 15. [Annexe A — Documentation technique](#annexe-a-documentation-technique)
 16. [Annexe B — Glossaire](#annexe-b-glossaire)
 
@@ -42,7 +42,7 @@ Finir le semestre en tenant les trois équilibres à la fois :
 | **Études** | Une scolarité d'au moins **10/20** à chaque contrôle du vendredi | Défaite immédiate « échec scolaire » |
 | **Moral** | Un moral qui ne descend **jamais sous 20** | Défaite immédiate « dépression » |
 | **Argent** | Assez d'argent à chaque échéance (toutes les **4 semaines**) pour payer le loyer et les abonnements | Défaite « loyer » |
-| **Titre de séjour** (3 personnages) | Renouveler son titre de séjour avant la date limite | Défaite « OQTF » |
+| **Titre de séjour** (Moussa et Diego) | Renouveler son titre de séjour avant la date limite | Défaite « OQTF » |
 
 ### 1.3 Le message du jeu
 
@@ -68,7 +68,7 @@ La refonte de décembre 2026 suit les retours de l'enseignant. Les grandes diff�
 | Des événements libres pendant la semaine | **Deux choix par jour** (matin et soir), du lundi au vendredi, rangés en **catégories** |
 | Une scolarité à garder au-dessus de 50 | Une **scolarité sur 20**, vérifiée par un **contrôle chaque vendredi** : sous 10/20, la partie s'arrête |
 | Deux stats de savoir (Science, Littérature) | Une seule : les **Connaissances** |
-| Des personnages qui diffèrent surtout par leurs stats | Des personnages qui diffèrent par leur **situation** : loyer, bourse, job, titre de séjour, trajet, langue |
+| Des personnages qui diffèrent surtout par leurs stats | Des personnages qui diffèrent par leur **situation** : logement, aide des parents, job, titre de séjour, langue |
 | Des événements propres à chaque personnage | **32 imprévus** communs, tirés au hasard (2 par semaine) ; la personnalisation passe par les choix du jour |
 | Un mode infini | Un **mode année** (deux semestres à la suite) |
 | — | Les règles tirées du réel sont signalées dans le code par **`TODO à vérifier`** |
@@ -96,15 +96,15 @@ Le **choix du mode** :
 
 ![Choix du personnage](images/character_select.jpg)
 
-Le **choix du personnage** : les six vignettes sont en bas, groupées par profil de mobilité. Le personnage sélectionné apparaît en grand, avec son nom, son profil, sa description et ses statistiques de départ.
+Le **choix du personnage** : les six vignettes sont en bas, groupées par profil de mobilité (Antoine, Inès · Elena, Moussa · Linh, Diego). Le personnage sélectionné apparaît en grand, avec son nom, son profil, sa description, ses statistiques de départ et son argent de départ. À côté du profil, un **drapeau de l'Union européenne** : barré pour les personnages hors UE. Au survol, il rappelle ce que ça change (titre de séjour, limite de travail).
 
-![Briefing de Moussa](images/briefing_4.jpg)
+![Briefing de Moussa : la page « Ta situation »](images/briefing_4.jpg)
 
 Le **briefing « Avant de commencer »** résume en quatre pages ce qu'il faut savoir avant de jouer :
 
 - **Scolarité** : les stats qui forment la scolarité, et la règle du contrôle : « Chaque vendredi, le contrôle vérifie ta scolarité : si elle est sous le trait, la partie s'arrête. Tu as toute la semaine pour la faire remonter. »
 - **Moral** : les stats qui forment le moral, et le trait à ne pas franchir.
-- **Ta situation** : l'argent de départ, un tableau de ce qui part et arrive **toutes les 4 semaines** (loyer, bourse, virement des parents) avec le total, puis les règles propres au personnage (job, limite de travail, bourse, titre de séjour, trajet, langue).
+- **Ta situation** : l'argent de départ, un tableau de ce qui part et arrive **toutes les 4 semaines** (loyer ou famille d'accueil, aide au logement, part payée par les parents) avec le total, puis les règles propres au personnage (logement, job, limite de travail, titre de séjour, langue).
 - **Ce qui baisse tout seul chaque semaine** : le tableau de la partie 3.4.
 
 ---
@@ -132,7 +132,7 @@ La **scolarité** est une note sur 20 qui résume les trois stats d'études :
 
 Des connaissances de 50 avec un travail de ×1,00 donnent 10/20. La méthode et l'assiduité multiplient ce qu'on sait : avec un travail de ×1,40, 36 de connaissances suffisent ; avec ×0,80, il en faut 63.
 
-**Exemple** (Moussa au départ) : Connaissances 55. Méthodologie ×1,00 et Assiduité ×1,20 donnent un travail de ×1,10. Sa scolarité vaut 55 × 1,10 ÷ 5 = **12,1/20**.
+**Exemple** (Moussa au départ) : Connaissances 55. Méthodologie ×1,00 et Assiduité ×1,10 donnent un travail de ×1,05. Sa scolarité vaut 55 × 1,05 ÷ 5 = **11,6/20**.
 
 **Connaissances nécessaires pour 10/20, selon le travail :**
 
@@ -161,7 +161,7 @@ La scolarité se voit à tout moment, avec sa valeur sur 20 (« 12,1 / 20 ») : 
 
 Si le moral passe **sous 20**, c'est la **dépression** : la partie s'arrête tout de suite. Le moral est vérifié après chaque changement de stat et au début de chaque semaine.
 
-**Exemple** (Antoine au départ) : Vie sociale 35 et Loisirs 30 donnent 32,5. Avec un sommeil de ×0,95, le moral vaut 30,9 : Antoine commence assez près du seuil.
+**Exemple** (Diego au départ) : Vie sociale 25 et Loisirs 40 donnent 32,5. Avec un sommeil de ×0,95, le moral vaut 30,9 : Diego commence assez près du seuil.
 
 ### 3.4 Ce qui baisse tout seul chaque semaine
 
@@ -184,18 +184,18 @@ Les bonus des objets achetés à la boutique restent acquis : le « plancher » 
 | Un cours chaque matin (+10 par semaine) | 50 | 60 | 12,0/20 |
 | Un cours chaque matin et une révision chaque soir (+20 par semaine) | 60 | 78 | 15,6/20 |
 
-Les connaissances de départ (50 à 60) fondent donc vite si on ne travaille pas : en quelques semaines sans cours, la scolarité passe sous 10.
+Les connaissances de départ (52 à 60) fondent donc vite si on ne travaille pas : en quelques semaines sans cours, la scolarité passe sous 10.
 
 ### 3.5 L'argent
 
 L'argent sert à payer les sorties, certains imprévus, le rendez-vous à la préfecture et les achats de la boutique. Surtout, **toutes les 4 semaines** (à la fin des semaines 4, 8, 12 et 16), le jeu fait les comptes :
 
-- on paie le **loyer** (ou la participation à la maison) et les **abonnements** de la boutique ;
-- on reçoit la **bourse** et le **virement des parents**, s'il y en a.
+- on paie le **loyer** (ou la famille d'accueil) et les **abonnements** de la boutique ;
+- on reçoit l'**aide au logement** ou la **part payée par les parents**, s'il y en a.
 
 Si l'argent ne suffit pas pour ce paiement, c'est la défaite **« loyer »**.
 
-![Étiquette du porte-monnaie et sa bulle](images/tooltip_money_antoine.jpg)
+![Étiquette du porte-monnaie d'Elena et sa bulle](images/tooltip_money_elena.jpg)
 
 En haut à droite de l'écran, l'**étiquette du porte-monnaie** montre :
 
@@ -203,11 +203,11 @@ En haut à droite de l'écran, l'**étiquette du porte-monnaie** montre :
 - la ligne **« Par mois »** : le total de ce qui part et arrive toutes les 4 semaines ;
 - au survol, une bulle qui détaille chaque ligne et dit quand tombe le prochain paiement.
 
-Sous le porte-monnaie, l'**étiquette de situation** n'apparaît que pour les personnages concernés : date limite du titre de séjour et prochaine étape à faire, état de la bourse (absences comptées ou scolarité exigée). Au survol, elle détaille les règles.
+Sous le porte-monnaie, l'**étiquette de situation** n'apparaît que pour les personnages qui ont un titre de séjour à renouveler (Moussa et Diego) : la date limite et la prochaine étape à faire. Au survol, elle détaille les deux étapes.
 
-![Étiquette de situation d'Antoine (bourse CROUS)](images/tooltip_situation_antoine.jpg)
+![Étiquette de situation de Moussa : ses parents ont envoyé le dossier](images/tooltip_situation_moussa.jpg)
 
-![Étiquette de situation de Linh (titre de séjour et bourse au mérite)](images/tooltip_situation_linh.jpg)
+![Étiquette de situation de Diego : deux soirs de dossier à faire seul](images/tooltip_situation_diego.jpg)
 
 ---
 
@@ -221,8 +221,7 @@ Un semestre dure **16 semaines**. Le décor change avec les saisons : rentrée d
 Semaine :  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
 Contrôle : x  x  x  x  x  x  x  x  x  x  x  x  x  x  x  x  scolarité ≥ 10/20, sinon échec scolaire
 Paiement :          €           €           €           €
-Bourse au mérite (Linh) :       ▲ scolarité ≥ 12/20 au contrôle
-Titre de séjour :   Diego ▲    Moussa ▲   Linh ▲
+Titre de séjour :         Diego ▲     Moussa ▲
 Fin :                                                   ▲ semestre validé
 ```
 
@@ -252,11 +251,10 @@ En haut de l'écran : la semaine et le moment (« Semaine 1/16, Lundi matin »),
 Le contrôle du vendredi a déjà vérifié la scolarité : un échec arrête la partie tout de suite. Quand le joueur choisit son activité du week-end, le jeu vérifie ensuite, dans cet ordre :
 
 1. **Paiement** (fin des semaines 4, 8, 12, 16) : si l'argent ne couvre pas l'échéance → défaite **« loyer »**.
-2. **Bourse au mérite** (fin de la semaine 8) : si la scolarité était sous 12/20 au contrôle de la semaine 8, la bourse est réduite de moitié pour la suite du semestre.
-3. **Titre de séjour** : si la date limite est atteinte et que le titre n'est pas renouvelé → défaite **« OQTF »**.
-4. **Fin du semestre** (semaine 16) : tous les contrôles ont été réussis, donc **victoire** (ou passage au second semestre en mode année).
-5. **Usure de la semaine** (voir 3.4), puis vérification du **moral**.
-6. Nouvelle semaine : la boutique change ses objets, les deux moments d'imprévu sont tirés au hasard.
+2. **Titre de séjour** : si la date limite est atteinte et que le titre n'est pas renouvelé → défaite **« OQTF »**.
+3. **Fin du semestre** (semaine 16) : tous les contrôles ont été réussis, donc **victoire** (ou passage au second semestre en mode année).
+4. **Usure de la semaine** (voir 3.4), puis vérification du **moral**.
+5. Nouvelle semaine : la boutique change ses objets, les deux moments d'imprévu sont tirés au hasard. Pour Moussa, les parents envoient le dossier du titre de séjour au début de la semaine 1.
 
 ### 4.4 Mode semestre et mode année
 
@@ -265,10 +263,10 @@ Le contrôle du vendredi a déjà vérifié la scolarité : un échec arrête la
 | Durée | 16 semaines (septembre → Noël) | 2 × 16 semaines (septembre → juin) |
 | Victoire | Les 16 contrôles réussis | Les contrôles réussis sur les **deux** semestres |
 | Second semestre | — | Les mêmes règles qu'au premier semestre |
-| Ce qui repart à zéro au second semestre | — | Le relevé des contrôles (la scolarité du dernier contrôle du S1 est gardée pour l'écran de fin), les absences, les imprévus déjà vus, l'état des bourses |
+| Ce qui repart à zéro au second semestre | — | Le relevé des contrôles (la scolarité du dernier contrôle du S1 est gardée pour l'écran de fin), les absences, les imprévus déjà vus |
 | Ce qui continue | — | Les stats, l'argent, les objets, le titre de séjour (renouvelé au S1) |
 
-Les détails du mode année restent à décider (voir [Points ouverts](#14-points-ouverts)).
+Le second semestre n'a pas de règle en plus (voir [Limites et pistes](#14-limites-et-pistes)).
 
 ---
 
@@ -286,7 +284,7 @@ Chaque choix appartient à une catégorie, écrite en couleur sur sa carte avec 
 | **Administratif** | Gris-bleu | Préparer ton dossier en ligne, Aller à la préfecture |
 | **Loisirs** | Vert | Sortir avec des amis, Se détendre chez toi |
 | **Repos** | Bleu-vert | Dormir tôt, Sécher pour dormir |
-| **Famille** | Rose | Appeler ta famille, Aider à la maison, Appel vidéo |
+| **Famille** | Rose | Appeler ta famille, Aider à la maison |
 
 ### 5.2 La carte et la fenêtre de détail
 
@@ -295,7 +293,7 @@ Une **carte** montre la catégorie, le nom du choix et, en dessous, ce qu'il co�
 Un clic sur la carte ouvre la **fenêtre de détail**. Rien n'est appliqué avant d'avoir cliqué sur « Valider ». La fenêtre affiche :
 
 - la **description** du choix ;
-- l'alerte **« Absence en cours »** si c'est un choix du matin qui n'est pas un cours (voir 5.3), avec le décompte des absences pour la bourse CROUS ;
+- l'alerte **« Absence en cours »** si c'est un choix du matin qui n'est pas un cours (voir 5.3) ;
 - **« Pourquoi : »**, une phrase qui explique les effets du choix pour ce personnage ;
 - l'**objet** utilisé (gardé ou consommé), s'il y en a un ;
 - le **porte-monnaie** avant → après ;
@@ -305,10 +303,7 @@ Un clic sur la carte ouvre la **fenêtre de détail**. Rien n'est appliqué avan
 
 ### 5.3 Les absences
 
-**Le matin, tout choix qui n'est pas « Aller en cours » est une absence**, même aller à la préfecture ou livrer des repas. Une absence :
-
-- fait perdre **0,04** d'assiduité, en plus des effets du choix ;
-- compte dans les **cours séchés du semestre**, ce qui compte pour la bourse CROUS d'Antoine (voir 8.3).
+**Le matin, tout choix qui n'est pas « Aller en cours » est une absence**, même aller à la préfecture ou livrer des repas. Une absence fait perdre **0,04** d'assiduité, en plus des effets du choix. Le jeu compte aussi les cours séchés du semestre : ce compteur servait à la bourse CROUS, qu'aucun personnage n'a plus (voir 8.7).
 
 Les choix des imprévus ne sont jamais des absences.
 
@@ -316,24 +311,24 @@ Les choix des imprévus ne sont jamais des absences.
 
 | Choix | Catégorie | Argent | Effets | Pour qui |
 |---|---|---|---|---|
-| **Aller en cours** | Cours | — | Connaissances +2, Assiduité +0,01, Sommeil −0,01 | Tout le monde (effets différents pour Inès et Diego, voir 5.7) |
+| **Aller en cours** | Cours | — | Connaissances +2, Assiduité +0,01, Sommeil −0,01 | Tout le monde (effets différents pour Diego, voir 5.7) |
 | **Sécher pour dormir** | Repos | — | Sommeil +0,04 · **absence** | Tout le monde |
 | **Réviser à la BU** | Révisions | — | Connaissances +1, Méthodologie +0,02 · **absence** | Tout le monde |
-| **Aller à la préfecture** | Administratif | −75 € | Loisirs −1, Sommeil −0,01 · **absence** · renouvelle le titre de séjour | Moussa, Diego, Linh, une fois le dossier envoyé depuis au moins une semaine |
-| **Livrer des repas** | Travail | +35 € | Sommeil −0,02, Loisirs −1 · **absence** | Tout le monde (3 fois par semaine au plus hors UE) |
+| **Aller à la préfecture** | Administratif | −75 € | Loisirs −1, Sommeil −0,01 · **absence** · renouvelle le titre de séjour | Moussa et Diego, une fois le dossier envoyé depuis au moins une semaine |
+| **Livrer des repas** | Travail | +35 € | Sommeil −0,02, Loisirs −1 · **absence** | Tout le monde (3 fois par semaine au plus hors UE : Moussa, Diego) |
 
 ### 5.5 Les choix du soir
 
 | Choix | Catégorie | Argent | Effets | Pour qui |
 |---|---|---|---|---|
 | **Réviser** | Révisions | — | Connaissances +2, Méthodologie +0,01, Loisirs −1 | Tout le monde (Diego : Loisirs −2) |
-| **Sortir avec des amis** | Loisirs | −15 € | Vie sociale +3, Loisirs +2, Sommeil −0,03 | Tout le monde (Diego et Linh : Vie sociale +4) |
+| **Sortir avec des amis** | Loisirs | −15 € | Vie sociale +3, Loisirs +2, Sommeil −0,03 | Tout le monde (Elena, Moussa, Diego et Linh : Vie sociale +4) |
 | **Se détendre chez toi** | Loisirs | — | Loisirs +3 | Tout le monde |
 | **Dormir tôt** | Repos | — | Sommeil +0,04 | Tout le monde |
-| **Faire ton service** | Travail | +45 € | Sommeil −0,03, Loisirs −1 | Antoine, Moussa (job fixe) ; Moussa 3 fois par semaine au plus |
-| **Livrer des repas** | Travail | +35 € | Sommeil −0,02, Loisirs −1 | Inès, Elena, Diego, Linh : pas le soir pour ceux qui ont un job fixe (Antoine, Moussa, voir 8.2) ; 3 fois par semaine au plus hors UE |
-| **Préparer ton dossier en ligne** | Administratif | — | Loisirs −1 · envoie le dossier du titre de séjour | Moussa, Linh (1 soir) ; Diego (2 soirs, Loisirs −2 et Sommeil −0,01 chacun) |
-| **Appeler ta famille** | Famille | — | Vie sociale +2, Loisirs +1 | Antoine, Elena (les autres ont une variante, voir 5.7) |
+| **Faire ton service** | Travail | +45 € | Sommeil −0,03, Loisirs −1 | Elena, Moussa (job fixe) ; Moussa 3 fois par semaine au plus |
+| **Livrer des repas** | Travail | +35 € | Sommeil −0,02, Loisirs −1 | Antoine, Inès, Diego, Linh : pas le soir pour ceux qui ont un job fixe (Elena, Moussa, voir 8.2) ; 3 fois par semaine au plus pour Diego (hors UE) |
+| **Préparer ton dossier en ligne** | Administratif | — | Loisirs −1 · envoie le dossier du titre de séjour | Diego (2 soirs, Loisirs −2 et Sommeil −0,01 chacun). Pour Moussa, ses parents envoient le dossier : la carte n'apparaît pas |
+| **Appeler ta famille** | Famille | — | Vie sociale +2, Loisirs +1 | Elena, Moussa, Diego, Linh (Antoine et Inès ont « Aider à la maison », voir 5.7) |
 
 ### 5.6 Les choix indisponibles
 
@@ -343,11 +338,11 @@ Un choix impossible reste visible : sa carte est **grisée**, avec un tampon rou
 |---|---|---|
 | La situation ne le permet pas | « Tu n'as pas de job fixe. » · « Réservé aux étudiants qui ont un titre de séjour. » · « Les citoyens de l'UE n'ont pas besoin de titre de séjour. » | « Faire ton service » pour Inès |
 | La limite de travail est atteinte | « Limite d'heures de travail atteinte cette semaine (3 services). » | Moussa au 4ᵉ travail de la semaine |
-| L'étape du titre de séjour n'est pas possible | « Envoie d'abord ton dossier en ligne (le soir). » · « Termine d'abord ton dossier en ligne (1/2 soirs). » · « Ton rendez-vous est la semaine prochaine. » · « Ton dossier est déjà envoyé. » · « Ton titre de séjour est déjà renouvelé. » | La préfecture le lundi matin |
+| L'étape du titre de séjour n'est pas possible | « Envoie d'abord ton dossier en ligne (le soir). » · « Tes parents n'ont pas encore envoyé ton dossier en ligne. » · « Termine d'abord ton dossier en ligne (1/2 soirs). » · « Ton rendez-vous est la semaine prochaine. » · « Ton dossier est déjà envoyé. » · « Ton titre de séjour est déjà renouvelé. » | La préfecture le lundi matin |
 | Il manque un objet | « Il te faut : Plaid (boutique). » | Un imprévu sans l'objet |
 | Il manque de l'argent | « Pas assez d'argent : il te faut 75 €. » | La préfecture avec 60 € |
 
-Une seule carte est **cachée** au lieu d'être grisée : la livraison du soir pour Antoine et Moussa, qui ont déjà leur service (voir 8.2).
+Deux cartes sont **cachées** au lieu d'être grisées : la livraison du soir pour Elena et Moussa, qui ont déjà leur service (voir 8.2), et le dossier en ligne pour Moussa, que ses parents envoient pour lui (voir 8.5).
 
 ### 5.7 Les variantes selon la situation
 
@@ -355,28 +350,27 @@ Un même choix peut changer de nom, de texte ou d'effets selon la situation du p
 
 | Choix | Situation | Ce qui change | Personnages |
 |---|---|---|---|
-| Aller en cours | Trajet d'une heure | « Une heure de RER à l'aller, une heure au retour. » Sommeil **−0,03** au lieu de −0,01 | Inès |
 | Aller en cours | Apprend le français | « Suivre le cours prépare le contrôle du vendredi, mais le prof parle vite : en français, tu ne saisis pas encore tout. » **Connaissances +1** au lieu de +2 | Diego |
 | Réviser | Apprend le français | « Tu relis tes cours avec un dictionnaire à côté. » Loisirs **−2** au lieu de −1 | Diego |
 | Préparer ton dossier en ligne | Apprend le français | **Deux soirées** au lieu d'une ; Loisirs −2 et Sommeil −0,01 par soirée | Diego |
-| Appeler ta famille | Vit chez ses parents | Devient **« Aider à la maison »** : « Courses, repas, ton petit frère à aller chercher… » Vie sociale +2, Loisirs **−1** | Inès, Moussa |
-| Appeler ta famille | Famille à l'étranger | Devient **« Appel vidéo avec ta famille »** : « Avec le décalage horaire, l'appel finit souvent tard. » Vie sociale **+3**, Loisirs +1, Sommeil **−0,02** | Diego, Linh |
-| Sortir avec des amis | Famille à l'étranger | « Loin de ta famille, tes amis d'ici comptent encore plus. » Vie sociale **+4** au lieu de +3 | Diego, Linh |
-| Livrer des repas | Paie son loyer | « Ton loyer, c'est toi qui le paies : chaque livraison compte. » | Antoine, Diego, Linh |
-| Livrer des repas | Loyer payé par les parents | « Tes parents paient ton loyer : travailler est un choix, pas une obligation. » | Elena |
-| Livrer des repas | Vit chez ses parents | « Tu vis chez tes parents : cet argent est un plus, pas une obligation. » | Inès, Moussa |
-| Sécher pour dormir | Bourse CROUS | « Tu récupères, mais tu rates le cours : le contrôle sera plus dur, et l'absence compte pour ta bourse CROUS. » | Antoine |
-| Réviser à la BU | Bourse CROUS | « Tu avances à ton rythme, mais c'est quand même une absence : elle compte pour ta bourse CROUS. » | Antoine |
-| Faire ton service | Bourse CROUS | « La bourse ne suffit pas : ton job du soir paie le reste. » | Antoine |
+| Appeler ta famille | Vit chez ses parents | Devient **« Aider à la maison »** : « Courses, repas, ton petit frère à aller chercher… » Vie sociale +2, Loisirs **−1** | Antoine, Inès |
+| Sortir avec des amis | Famille à l'étranger | « Loin de ta famille, tes amis d'ici comptent encore plus. » Vie sociale **+4** au lieu de +3 | Elena, Moussa, Diego, Linh |
+| Livrer des repas | Paie son loyer | « Ton loyer, c'est toi qui le paies : chaque livraison compte. » | Diego, Linh |
+| Livrer des repas | Vit chez ses parents | « Tu vis chez tes parents : cet argent est un plus, pas une obligation. » | Antoine, Inès |
+| Livrer des repas | Famille d'accueil | « Tes parents ne paient qu'une partie de ta famille d'accueil : le reste, c'est toi qui le paies. » (le matin seulement) | Elena, Moussa |
 | Faire ton service | Hors UE | « Hors UE : tes heures de travail sont limitées par la loi. » | Moussa |
+
+Les fichiers des choix gardent aussi des variantes pour des situations qu'aucun personnage n'a plus (bourse CROUS, trajet long, loyer payé par les parents) : voir 8.7.
 
 Quand plusieurs variantes pourraient s'appliquer, c'est la première de la liste du choix qui gagne.
 
-![Fenêtre de détail : le cours d'Inès lui coûte du sommeil](images/window_cours_ines.jpg)
+![Fenêtre de détail : en cours, Diego ne gagne que +1 en connaissances](images/window_cours_diego.jpg)
 
 ![Fenêtre de détail : le dossier en ligne de Diego](images/window_dossier_diego.jpg)
 
 ![Fenêtre de détail : le service de Moussa](images/window_service_moussa.jpg)
+
+![Fenêtre de détail : Elena livre des repas pour payer sa famille d'accueil](images/window_livrer_elena.jpg)
 
 ---
 
@@ -506,7 +500,7 @@ La carte d'une activité montre aussi le **moral avant → après** et la **scol
 | Smartphone | 600 € | Vie sociale +8, Méthodologie −0,10 | 1 | — |
 | Voiture | 34 600 € | Sommeil +0,20, Vie sociale +2 | 1 | — |
 
-La boutique n'a pas encore le style final des autres écrans.
+La boutique a un style à part (fond bleu) : elle n'a pas reçu le papier des autres écrans.
 
 ---
 
@@ -514,72 +508,79 @@ La boutique n'a pas encore le style final des autres écrans.
 
 Ces règles viennent de la situation de chaque personnage (fichier `data/character/characterX.tres`). Elles sont rappelées dans le briefing, sur les cartes (« Pourquoi : … ») et dans l'étiquette de situation.
 
-### 8.1 Le loyer et les revenus
+### 8.1 Le logement et ce qu'il coûte
 
 Tout se paie et se reçoit **toutes les 4 semaines**, soit 4 fois par semestre (fin des semaines 4, 8, 12 et 16).
 
-| Qui paie le logement | Lignes du paiement | Personnages |
-|---|---|---|
-| Le personnage lui-même | « Loyer » −X € | Antoine, Diego, Linh |
-| Ses parents | « Loyer » −X € puis « Loyer payé par tes parents » +X € (le total est nul) | Elena |
-| Il vit chez ses parents | « Participation à la maison » −X €, ou « Loyer (chez tes parents) » 0 € | Moussa (−200 €), Inès (0 €) |
+| Logement | Lignes du paiement | Total | Personnages |
+|---|---|---|---|
+| **Chez ses parents** | « Loyer (chez tes parents) » 0 € | **0 €** | Antoine, Inès |
+| **Famille d'accueil** | « Famille d'accueil » −450 €, « Part payée par tes parents » +250 € | **−200 €** | Elena, Moussa |
+| **Colocation** | « Loyer » −450 €, « Aide au logement (CAF) » +200 € | **−250 €** | Diego, Linh |
 
-S'y ajoutent, selon le personnage, la **bourse** (CROUS ou au mérite), le **virement des parents** et les **abonnements** de la boutique.
+S'y ajoutent les **abonnements** de la boutique.
+
+Le logement suit les trois profils : les natifs vivent chez leurs parents, les mobilités pré-bac arrivées mineures vivent en famille d'accueil, les mobilités post-bac paient une colocation.
 
 ### 8.2 Le job du soir et la limite de travail
 
-- **Job fixe** (Antoine, Moussa) : le choix « Faire ton service », le soir, rapporte **45 €**.
-- **Livrer des repas** rapporte **35 €**. Le matin, c'est ouvert à tous, mais c'est une absence. Le soir, la livraison n'apparaît pas pour ceux qui ont un job fixe : Antoine et Moussa ont déjà « Faire ton service », qui paie mieux (45 €) pour la même fatigue.
-- **Hors UE** (Moussa, Diego, Linh) : **3 travaux par semaine au plus**, services et livraisons confondus. Au-delà, les cartes Travail sont grisées jusqu'à la semaine suivante.
+- **Job fixe** (Elena, Moussa) : le choix « Faire ton service », le soir, rapporte **45 €**.
+- **Livrer des repas** rapporte **35 €**. Le matin, c'est ouvert à tous, mais c'est une absence. Le soir, la livraison n'apparaît pas pour ceux qui ont un job fixe : Elena et Moussa ont déjà « Faire ton service », qui paie mieux (45 €) pour la même fatigue.
+- **Hors UE** (Moussa, Diego) : **3 travaux par semaine au plus**, services et livraisons confondus. Au-delà, les cartes Travail sont grisées jusqu'à la semaine suivante.
 
-### 8.3 La bourse CROUS (Antoine)
+### 8.3 L'aide au logement (Diego, Linh)
 
-- **260 €** toutes les 4 semaines.
-- Le boursier doit être assidu : chaque absence du matin est comptée sur le semestre.
-- Au **4ᵉ cours séché** du semestre, la bourse est **suspendue jusqu'à la fin du semestre** (0 € aux paiements suivants). La ligne devient « Bourse CROUS (suspendue) ».
-- L'étiquette affiche « Bourse : X/4 absences » (orange à 2, rouge à 3), et la fenêtre de chaque choix du matin prévient : « Ce serait ton 3ᵉ cours séché ce semestre : au 4ᵉ, ta bourse CROUS est suspendue. »
-- Au semestre suivant (mode année), la bourse repart normalement.
+- **200 €** toutes les 4 semaines, sans condition. La ligne s'appelle « Aide au logement (CAF) ».
+- Elle ne couvre pas tout le loyer de la colocation (450 €) : il reste **250 €** à trouver à chaque échéance.
 
-### 8.4 La bourse au mérite (Linh)
+### 8.4 La famille d'accueil (Elena, Moussa)
 
-- **350 €** toutes les 4 semaines : juste le montant de son loyer.
-- Au **contrôle de la semaine 8**, il faut au moins **12/20 de scolarité**. Sinon, à la fin de la semaine, la bourse est **réduite de moitié** (175 €) jusqu'à la fin du semestre. La ligne devient « Bourse au mérite (réduite) ».
-- Le paiement de la semaine 8 est encore complet : la réduction touche les paiements des semaines 12 et 16.
-- L'étiquette affiche « scol. 12 en sem. 8 » (orange si la scolarité du moment est sous 12), puis « maintenue » ou « réduite ». Au survol, la bulle rappelle la règle et la scolarité actuelle.
+- La famille d'accueil coûte **450 €** toutes les 4 semaines. Les parents en paient **250 €** : il reste **200 €** pour le personnage.
+- Les deux personnages ont un **job fixe le soir** pour payer le reste. La livraison du matin explique : « Tes parents ne paient qu'une partie de ta famille d'accueil : le reste, c'est toi qui le paies. »
+- Elena et Moussa ont exactement la même situation d'argent : seule la **nationalité** les sépare (voir 8.5).
 
-### 8.5 Le titre de séjour et l'OQTF (Moussa, Diego, Linh)
+### 8.5 Le titre de séjour et l'OQTF (Moussa, Diego)
 
-Les étudiants **hors Union européenne** doivent renouveler leur titre de séjour pendant le premier semestre, avant une **date limite** : fin de la **semaine 6** pour Diego, **10** pour Moussa, **13** pour Linh.
+Les étudiants **hors Union européenne** doivent renouveler leur titre de séjour pendant le premier semestre, avant une **date limite** : fin de la **semaine 6** pour Diego, **10** pour Moussa.
 
 | Étape | Quand | Coût | Détail |
 |---|---|---|---|
-| 1. **Préparer ton dossier en ligne** | Un soir | Loisirs −1 | Sur le site de l'ANEF. Diego, qui apprend le français, a besoin de **2 soirs** |
+| 1. **Préparer ton dossier en ligne** | Un soir | Loisirs −1 | Sur le site de l'ANEF. Diego, qui apprend le français, a besoin de **2 soirs**. Pour Moussa, **ses parents l'envoient** au début de la semaine 1 : la carte n'apparaît pas |
 | 2. **Aller à la préfecture** | Un matin, **au moins une semaine après** l'envoi du dossier | **75 €** (timbre fiscal), Loisirs −1, Sommeil −0,01, et c'est une **absence** | Empreintes, photo, timbre fiscal |
 
 Si le titre n'est pas renouvelé à la fin de la semaine limite, c'est la défaite **« OQTF »** (obligation de quitter le territoire français).
 
-L'étiquette de situation suit le dossier : « Titre de séjour : fin sem. 10 » (vert, puis orange à 2 semaines de la limite, rouge « cette semaine »), et « À faire : dossier en ligne » (« dossier en ligne 1/2 » pour Diego), puis « préfecture sem. 7 », « préfecture » et enfin « renouvelé ».
+L'étiquette de situation suit le dossier : « Titre de séjour : fin sem. 10 » (vert, puis orange à 2 semaines de la limite, rouge « cette sem. »), et « À faire : dossier en ligne 1/2 » pour Diego, « dossier (tes parents) » pour Moussa avant l'envoi, puis « préfecture sem. 2 », « préfecture » et enfin « renouvelé ».
 
-**Calendrier au plus tard :**
+**Calendrier :**
 
-| | Dossier envoyé au plus tard | Préfecture au plus tard |
+| | Dossier en ligne | Préfecture |
 |---|---|---|
-| Diego (2 soirs) | Semaine 5 | Un matin de la semaine 6 |
-| Moussa | Semaine 9 | Un matin de la semaine 10 |
-| Linh | Semaine 12 | Un matin de la semaine 13 |
+| Diego (seul, 2 soirs) | Fini au plus tard en semaine 5 | Un matin, au plus tard en semaine 6 |
+| Moussa (dossier fait par ses parents) | Envoyé par ses parents en semaine 1 | Un matin entre la semaine 2 et la semaine 10 |
 
-Elena est italienne : **citoyenne de l'UE**, elle n'a **pas de titre de séjour** à renouveler. Pour elle, les cartes du titre de séjour sont grisées avec « Les citoyens de l'UE n'ont pas besoin de titre de séjour. »
+Elena (venue d'Italie) et Linh (qui a grandi en Allemagne) sont **citoyennes de l'UE** : elles n'ont **pas de titre de séjour** à renouveler. Pour elles, les cartes du titre de séjour sont grisées avec « Les citoyens de l'UE n'ont pas besoin de titre de séjour. »
 
 ### 8.6 Les autres situations
 
 | Situation | Effet dans le jeu | Personnages |
 |---|---|---|
-| **Trajet long** (une heure de RER) | Chaque cours coûte Sommeil −0,03 au lieu de −0,01 | Inès |
 | **Apprend le français** | Le cours ne donne que +1 en connaissances (au lieu de +2) ; réviser coûte plus de loisirs ; le dossier en ligne prend 2 soirs | Diego |
-| **Famille à l'étranger** | « Appel vidéo avec ta famille » (plus de vie sociale, moins de sommeil) ; sortir avec des amis rapporte plus de vie sociale | Diego, Linh |
-| **Job fixe** | « Faire ton service » le soir (45 €) ; pas de livraison le soir | Antoine, Moussa |
-| **Vit chez ses parents** | « Aider à la maison » remplace « Appeler ta famille » : on compte sur lui le soir | Inès, Moussa |
-| **Loyer payé par les parents** | Travailler n'est pas une obligation | Elena |
+| **Famille à l'étranger** | Sortir avec des amis rapporte plus de vie sociale : loin de la famille, les amis d'ici comptent plus | Elena, Moussa, Diego, Linh |
+| **Job fixe** | « Faire ton service » le soir (45 €) ; pas de livraison le soir | Elena, Moussa |
+| **Vit chez ses parents** | « Aider à la maison » remplace « Appeler ta famille » : on compte sur lui le soir | Antoine, Inès |
+
+### 8.7 Les règles gardées dans le code, mais plus utilisées
+
+Une version précédente des personnages utilisait d'autres situations. Leurs règles sont restées dans le code : il suffit de changer les valeurs d'un personnage (voir A.5) pour les rendre actives.
+
+| Règle | Ce qu'elle fait | Où |
+|---|---|---|
+| **Bourse CROUS** (`scholarship` = Bourse CROUS) | Suspendue jusqu'à la fin du semestre au 4ᵉ cours séché ; l'étiquette compte les absences | `game_manager.gd` (`CROUS_MAX_ABSENCES`) |
+| **Bourse au mérite** (`scholarship` = Bourse au mérite) | Réduite de moitié si la scolarité est sous 12/20 au contrôle de la semaine 8 | `game_manager.gd` (`MERIT_…`) |
+| **Trajet long** (`has_long_commute`) | Chaque cours coûte Sommeil −0,03 au lieu de −0,01 | variante de `aller_en_cours.tres` |
+| **Loyer payé par les parents** (`rent_payer` = Ses parents) | Le loyer part puis revient : le total est nul | `get_situation_lines()` |
+| **Participation à la maison** (vit chez ses parents avec `rent_amount` > 0) | Une somme à donner à la maison toutes les 4 semaines | `get_situation_lines()` |
 
 ---
 
@@ -590,7 +591,7 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 | Fin | Quand | Texte | Conseil donné |
 |---|---|---|---|
 | **Victoire** | Tous les contrôles réussis jusqu'à la fin du semestre (ou des deux en mode année) | « Semestre validé : 13,2/20 de scolarité au dernier contrôle » (mode année : « Année validée · S1 : … · S2 : … ») | « Tu as su garder l'équilibre entre tes études, ton moral et ton budget… » |
-| **Loyer** | L'argent ne couvre pas un paiement des 4 semaines | « Tu n'as pas pu payer ton loyer » | Garder de côté le montant de l'échéance, attention aux abonnements ; rappelle si la bourse a été suspendue ou réduite ; les petits boulots aident |
+| **Loyer** | L'argent ne couvre pas un paiement des 4 semaines | « Tu n'as pas pu payer ton loyer » | Garder de côté le montant de l'échéance, attention aux abonnements ; les petits boulots aident |
 | **Dépression** | Le moral passe sous 20 | « Ta santé mentale a lâché » | Ne pas sacrifier ses nuits, garder du temps pour ses amis ; « dans la vraie vie, si ça ne va pas, parles-en à un proche ou au service de santé de ta fac » |
 | **Échec scolaire** | Scolarité sous 10/20 au contrôle d'un vendredi | « Au contrôle de la semaine 4, ta scolarité était de 8,1/20 : il fallait au moins 10/20 » | La scolarité dépend des connaissances, multipliées par la méthodologie et l'assiduité ; on oublie chaque semaine une partie de ce qu'on a appris : aller en cours et réviser régulièrement la font remonter avant le contrôle |
 | **OQTF** | Titre de séjour non renouvelé à la date limite | « Ton titre de séjour n'a pas été renouvelé à temps : tu as reçu une OQTF » | Les deux étapes (ANEF puis préfecture) ; dans la vraie vie, la demande se fait 2 à 4 mois avant la fin du titre, et le service international de la fac ou une association peuvent aider |
@@ -614,127 +615,129 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 | | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
 | **Profil** | Natif | Natif | Mobilité pré-bac | Mobilité pré-bac | Mobilité post-bac | Mobilité post-bac |
-| **Origine** | France | France (parents venus d'Algérie) | Italie, arrivée à 13 ans | Sénégal, arrivé à 12 ans | Colombie, après le bac | Vietnam, après le bac |
-| **Nationalité (jeu)** | Française | Française | Citoyenne de l'UE | Hors UE | Hors UE | Hors UE |
-| **Logement** | Résidence CROUS, paie son loyer | Chez ses parents | Ses parents paient le loyer | Chez sa mère, participe | Paie son loyer | Paie son loyer |
-| **Revenus** | Bourse CROUS + job du soir | — | Virement des parents | Job du soir | Virement des parents | Bourse au mérite |
-| **Titre de séjour** | — | — | — (UE) | Fin semaine 10 | Fin semaine 6 | Fin semaine 13 |
-| **Particularités** | Bourse perdue au 4ᵉ cours séché | 1 h de trajet ; aide à la maison | Aucune contrainte | Limite de travail ; aide à la maison | Apprend le français ; famille au loin ; limite de travail | 12/20 de scolarité exigés en semaine 8 ; seule, famille au loin ; limite de travail |
+| **Origine** | France | France (parents venus d'Algérie) | Italie, arrivée à 15 ans | Sénégal, arrivé à 14 ans | Colombie, après le bac | A grandi en Allemagne (famille d'origine vietnamienne), arrivée après le bac |
+| **Nationalité (jeu)** | Française | Française | Citoyenne de l'UE | Hors UE | Hors UE | Citoyenne de l'UE |
+| **Logement** | Chez ses parents, près de la fac | Chez ses parents | Famille d'accueil | Famille d'accueil | Colocation | Colocation |
+| **Revenus** | — | — (1 500 € d'économies) | Job fixe le soir ; parents : 250 € | Job fixe le soir ; parents : 250 € | Aide au logement 200 € | Aide au logement 200 € |
+| **Titre de séjour** | — | — | — (UE) | Fin semaine 10, dossier fait par ses parents | Fin semaine 6, à faire seul | — (UE) |
+| **Point fort** | La scolarité | Le budget et le moral | Pas de démarche, pas de limite de travail | Ses parents font le dossier | — | Pas de démarche, pas de limite de travail |
+| **Difficulté** | Peu d'argent de côté | — | Payer la famille d'accueil | Famille d'accueil + limite de travail + préfecture | Colocation, langue, titre de séjour urgent, limite de travail | Colocation sans job fixe, moral bas |
 
-### 10.2 Antoine — natif, boursier CROUS
+La difficulté monte avec le profil : les **natifs** sont les plus faciles, les **mobilités pré-bac** sont moyennes, les **mobilités post-bac** sont les plus dures. Dans chaque profil, le personnage **hors UE** a des contraintes en plus.
+
+### 10.2 Antoine — natif, bon élève
 
 ![Briefing d'Antoine](images/briefing_1.jpg)
 
-> « Antoine a grandi en France et il est boursier. Il vit au CROUS et travaille le soir. S'il manque trop de cours, il perd sa bourse. »
+> « Antoine a grandi en France et vit chez ses parents, près de la fac. Son point fort : un très bon niveau scolaire. »
 
-**Statut :** français, logé en résidence CROUS, boursier CROUS, job du soir.
+**Statut :** français, vit chez ses parents, pas de job fixe.
 
-**Argent :** 300 € au départ. Toutes les 4 semaines : loyer −300 €, bourse CROUS +260 €, soit **−40 €**. Le job rapporte 45 € par service, sans limite.
+**Argent :** 300 € au départ. Toutes les 4 semaines : **0 €**. Il peut livrer des repas (35 €), le matin ou le soir.
 
 **Ce qui le rend différent :**
 
-- C'est le meilleur élève au départ : Connaissances 58, Méthodologie ×1,30 et Assiduité ×1,50, soit une scolarité de **16,2/20**, loin du seuil de 10.
-- Mais son moral est fragile : Vie sociale 35, Loisirs 30, Sommeil ×0,95, soit un **moral de 30,9** au départ, assez près du seuil de 20.
-- **Il ne peut pas sécher** : au 4ᵉ cours séché du semestre, il perd 260 € toutes les 4 semaines. Sa marge disparaît et la défaite « loyer » le guette. Même « Sécher pour dormir » quand il est épuisé a un coût.
-- Le job du soir l'aide à payer, mais coûte du sommeil (−0,03) : c'est un cercle difficile entre fatigue, moral et argent.
+- C'est le **meilleur élève** au départ : Connaissances 60, Méthodologie ×1,30 et Assiduité ×1,40, soit une scolarité de **16,2/20**.
+- Un bon moral : Vie sociale 50, Loisirs 45, Sommeil ×1,00, soit **47,5**.
+- **Peu d'argent de côté** : 300 €. Il n'a rien à payer, mais un imprévu à 80 € pèse vite. Quelques livraisons suffisent.
+- **La famille compte sur lui** : « Appeler ta famille » devient « Aider à la maison ».
 
-**Conseil de jeu :** aller en cours tous les matins, alterner révisions, repos et sorties le soir, et prendre quelques services pour garder une marge.
+**Conseil de jeu :** aller en cours, garder du temps pour le moral, et livrer quelques repas si un imprévu vide le porte-monnaie.
 
-### 10.3 Inès — native, vit chez ses parents, loin de la fac
+### 10.3 Inès — native, un budget confortable
 
 ![Briefing d'Inès](images/briefing_2.jpg)
 
-> « Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux, à une heure de la fac. Le soir, sa famille compte aussi sur elle. »
+> « Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux et a mis de côté l'argent de ses jobs d'été : son point fort, c'est son budget. »
 
-**Statut :** française, vit chez ses parents, pas de bourse, pas de job fixe.
+**Statut :** française, vit chez ses parents, pas de job fixe.
 
-**Argent :** 300 € au départ. Toutes les 4 semaines : **0 €** (pas de loyer). Elle peut livrer des repas (35 €) si elle veut de l'argent en plus.
+**Argent :** **1 500 €** au départ, le plus gros budget du jeu. Toutes les 4 semaines : **0 €**.
 
 **Ce qui la rend différente :**
 
-- **Le trajet** : chaque cours lui coûte Sommeil −0,03 au lieu de −0,01. Assister à tous les cours use son sommeil, donc son moral.
-- **La famille compte sur elle** : « Appeler ta famille » devient « Aider à la maison » (Vie sociale +2 mais Loisirs −1).
-- Son moral de départ est correct (47) et l'argent n'est pas un problème. Sa difficulté est la **fatigue**.
+- **L'argent n'est pas un problème** : elle peut payer tous les imprévus et acheter à la boutique sans travailler.
+- **Le meilleur moral** au départ : Vie sociale 60, Loisirs 45, Sommeil ×1,00, soit **52,5**.
+- Une scolarité correcte : Connaissances 60, Méthodologie ×1,10 et Assiduité ×1,10, soit **13,2/20**. Il faut aller en cours pour la garder.
+- **La famille compte sur elle** : « Aider à la maison » le soir.
 
-**Conseil de jeu :** placer des « Dormir tôt » régulièrement pour compenser le trajet.
+**Conseil de jeu :** aller en cours et réviser régulièrement : l'argent n'est pas un souci, la scolarité oui.
 
 ### 10.4 Elena — mobilité pré-bac, citoyenne de l'UE
 
 ![Briefing d'Elena](images/briefing_3.jpg)
 
-> « Elena est arrivée d'Italie à 13 ans, quand sa mère a été mutée à Paris. Elle a eu son bac ici et ses parents paient tout. »
+> « Elena est arrivée d'Italie à 15 ans pour finir le lycée en France. Elle vit dans une famille d'accueil, payée en partie par ses parents, et a un job fixe le soir. »
 
-**Statut :** italienne, donc citoyenne de l'UE, loyer payé par ses parents, pas de job.
+**Statut :** italienne, donc citoyenne de l'UE, famille d'accueil, job fixe le soir, famille en Italie.
 
-**Argent :** 500 € au départ. Toutes les 4 semaines : loyer −550 €, loyer payé par ses parents +550 €, virement +100 €, soit **+100 €**.
+**Argent :** 500 € au départ. Toutes les 4 semaines : famille d'accueil −450 €, part payée par ses parents +250 €, soit **−200 €**. Job 45 € par service, **sans limite**.
 
 **Ce qui la rend différente :**
 
-- **Aucune contrainte de situation** : pas de titre de séjour (citoyenne de l'UE), pas de limite de travail, pas de bourse à protéger, et de l'argent qui rentre.
-- Le **meilleur moral** du jeu : 84 au départ (Loisirs 75, Sommeil ×1,30).
-- Mais la **scolarité la plus faible** : Connaissances 58, Méthodologie ×0,90 et Assiduité ×0,90, soit **10,4/20** au départ, tout juste au-dessus du seuil. Si elle sèche dès la première semaine, elle peut échouer au premier contrôle.
-- Elle montre qu'**à profil de mobilité égal** (pré-bac, comme Moussa), la nationalité et l'argent de la famille changent tout.
+- **Elle doit travailler** : sans revenu, ses 500 € tiennent deux échéances, pas trois. Sur le semestre, il lui faut au moins 300 € de plus.
+- **Aucune démarche** : citoyenne de l'UE, pas de titre de séjour, pas de limite de travail.
+- Une scolarité de départ juste : Connaissances 55, Méthodologie ×1,00, Assiduité ×1,10, soit **11,6/20**. Moral **40,4**.
+- **Loin de sa famille** : ses amis d'ici comptent plus (sortir rapporte Vie sociale +4).
 
-**Conseil de jeu :** aller en cours et réviser dès la première semaine ; elle a de la marge pour le moral et l'argent.
+**Conseil de jeu :** prendre 1 ou 2 services par semaine pour payer la famille d'accueil, sans sacrifier les cours.
 
-### 10.5 Moussa — mobilité pré-bac, hors UE, aide sa mère
+### 10.5 Moussa — mobilité pré-bac, hors UE
 
 ![Briefing de Moussa](images/briefing_4.jpg)
 
-> « Moussa est arrivé du Sénégal à 12 ans et a eu son bac ici. Il aide sa mère à la maison. Hors UE, il doit renouveler son titre de séjour. »
+> « Moussa est arrivé du Sénégal à 14 ans. Il vit dans une famille d'accueil et a un job fixe le soir. Hors UE, il renouvelle son titre de séjour, mais ses parents font le dossier. »
 
-**Statut :** sénégalais, hors UE, vit chez sa mère et participe aux frais, job du soir.
+**Statut :** sénégalais, hors UE, famille d'accueil, job fixe le soir, famille au Sénégal.
 
-**Argent :** 300 € au départ. Toutes les 4 semaines : participation à la maison **−200 €**. Job 45 € par service, **3 travaux par semaine au plus**.
+**Argent :** 500 € au départ. Toutes les 4 semaines : **−200 €**, comme Elena. Job 45 € par service, **3 travaux par semaine au plus**. Préfecture : 75 €.
 
 **Ce qui le rend différent :**
 
-- **Il doit travailler** : sans revenu, ses 300 € ne tiennent qu'une échéance. Sur le semestre, il lui faut au moins 800 € de participation plus 75 € de préfecture.
+- **La même situation qu'Elena**, avec les mêmes stats de départ (scolarité 11,6/20, moral 40,4) : seule la nationalité change.
 - **La limite de travail** (hors UE) l'empêche de rattraper un retard d'argent en une seule semaine.
-- **Le titre de séjour** expire fin semaine 10 : dossier en ligne un soir, puis préfecture un matin, au moins une semaine après (75 €).
-- **La famille compte sur lui** : « Aider à la maison » le soir.
-- Il a vécu en France depuis l'enfance comme Elena, mais il cumule les contraintes qu'elle n'a pas.
+- **Le titre de séjour** expire fin semaine 10. Ses parents envoient le dossier en ligne en semaine 1 : il doit aller à la préfecture un matin, entre la semaine 2 et la semaine 10 (75 €, et c'est une absence).
 
-**Conseil de jeu :** 2 ou 3 services par semaine, garder 75 € pour la préfecture, envoyer le dossier tôt.
+**Conseil de jeu :** aller à la préfecture tôt, garder 75 € pour le timbre fiscal, et travailler 2 soirs par semaine.
 
-### 10.6 Diego — mobilité post-bac, apprend le français
+### 10.6 Diego — mobilité post-bac, hors UE, apprend le français
 
 ![Briefing de Diego](images/briefing_5.jpg)
 
-> « Diego vient de Colombie et apprend encore le français. Ses parents ont vidé leurs économies. Hors UE, il doit renouveler son titre de séjour. »
+> « Diego vient de Colombie et apprend encore le français. Il vit en colocation, avec l'aide au logement. Hors UE, il doit renouveler seul son titre de séjour. »
 
-**Statut :** colombien, hors UE, paie son loyer, pas de job fixe, famille en Colombie.
+**Statut :** colombien, hors UE, colocation, pas de job fixe, famille en Colombie.
 
-**Argent :** **1 200 €** au départ (les économies des parents). Toutes les 4 semaines : loyer −450 €, virement +250 €, soit **−200 €**. Livraisons possibles (35 €), 3 travaux par semaine au plus.
+**Argent :** 700 € au départ. Toutes les 4 semaines : loyer −450 €, aide au logement +200 €, soit **−250 €**. Livraisons (35 €), 3 travaux par semaine au plus. Préfecture : 75 €.
 
 **Ce qui le rend différent :**
 
-- **La langue** : le cours ne lui donne que +1 en connaissances au lieu de +2, et réviser lui coûte deux fois plus de loisirs. Ses connaissances de départ sont aussi les plus basses (50).
-- **Le titre de séjour le plus urgent** : fin **semaine 6**, et son dossier en ligne prend **deux soirs**.
-- **Un capital qui fond** : 1 200 € semblent confortables, mais l'argent baisse de 200 € par échéance, plus 75 € de préfecture.
-- **La solitude** : Vie sociale 25. L'appel vidéo avec sa famille et les sorties lui rapportent plus de vie sociale, mais l'appel finit tard (sommeil).
-- Assidu (×1,30) : sa scolarité de départ tient (12,0/20), mais c'est la plus juste du jeu sur le semestre : environ 11/20 au dernier contrôle, même en jouant sérieusement.
+- **Le personnage le plus difficile** : il cumule toutes les contraintes.
+- **La langue** : le cours ne lui donne que +1 en connaissances au lieu de +2, et réviser lui coûte deux fois plus de loisirs. Sa scolarité de départ est la plus basse : Connaissances 52, Méthodologie ×1,00, Assiduité ×1,00, soit **10,4/20**.
+- **Le titre de séjour le plus urgent, à faire seul** : fin **semaine 6**, et son dossier en ligne prend **deux soirs**.
+- **L'argent** : 250 € à trouver à chaque échéance, sans job fixe, avec 3 livraisons par semaine au plus (105 €).
+- **La solitude** : Vie sociale 25, moral **30,9** au départ.
 
-**Conseil de jeu :** commencer le dossier dès la semaine 1 ou 2, aller en cours, sortir pour tenir le moral, livrer quelques repas.
+**Conseil de jeu :** commencer le dossier dès la semaine 1, aller en cours tous les matins, et livrer 2 ou 3 repas par semaine.
 
-### 10.7 Linh — mobilité post-bac, bourse au mérite
+### 10.7 Linh — mobilité post-bac, citoyenne de l'UE
 
 ![Briefing de Linh](images/briefing_6.jpg)
 
-> « Linh vient du Vietnam avec une bourse au mérite : elle doit garder une bonne scolarité. Hors UE, elle doit renouveler son titre de séjour. »
+> « Linh a grandi en Allemagne, dans une famille d'origine vietnamienne. Arrivée en France après le bac, elle vit en colocation avec l'aide au logement. »
 
-**Statut :** vietnamienne, hors UE, paie son loyer, bourse au mérite, famille au Vietnam.
+**Statut :** citoyenne de l'UE, colocation, pas de job fixe, famille en Allemagne.
 
-**Argent :** 500 € au départ. Toutes les 4 semaines : loyer −350 €, bourse au mérite +350 €, soit **0 €**. Si la bourse est réduite : **−175 €**.
+**Argent :** 500 € au départ. Toutes les 4 semaines : **−250 €**, comme Diego. Livraisons (35 €), **sans limite**.
 
 **Ce qui la rend différente :**
 
-- **La pression des résultats** : au contrôle de la semaine 8, il lui faut au moins 12/20 de scolarité, sinon la moitié de sa bourse disparaît.
-- **Méthodique et très assidue** (×1,20 et ×1,40) : **14,3/20** de scolarité au départ.
-- **La plus seule** : Vie sociale **20**, la plus basse du jeu, moral de 27,5 au départ. Sortir et appeler sa famille sont vitaux.
-- **Le titre de séjour** expire fin semaine 13 : le plus de marge des trois.
+- **La même colocation que Diego**, avec moins d'argent au départ (500 €), mais sans titre de séjour ni limite de travail.
+- **Elle doit beaucoup travailler** : sans job fixe, ses livraisons à 35 € sont sa seule ressource. C'est elle qui travaille le plus en simulation.
+- **Le moral le plus bas** au départ : Vie sociale 25, Loisirs 35, soit **30,0**.
+- Scolarité de départ : Connaissances 52, Méthodologie ×1,06, Assiduité ×1,04, soit **10,9/20**.
 
-**Conseil de jeu :** garder sa scolarité au-dessus de 12 jusqu'au contrôle de la semaine 8, sans négliger le moral.
+**Conseil de jeu :** livrer 2 ou 3 repas par semaine, sortir pour tenir le moral, et aller en cours tous les matins.
 
 ---
 
@@ -744,75 +747,72 @@ L'écran de fin affiche **Victoire** (stylo vert) ou **Défaite** (stylo rouge),
 
 | Stat | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| Connaissances | 58 | **60** | 58 | 55 | 50 | 55 |
-| Méthodologie | **×1,30** | ×1,10 | ×0,90 | ×1,00 | ×1,10 | ×1,20 |
-| Assiduité | **×1,50** | ×1,00 | ×0,90 | ×1,20 | ×1,30 | ×1,40 |
-| Vie sociale | 35 | **60** | 55 | 50 | 25 | 20 |
-| Loisirs | 30 | 45 | **75** | 30 | 40 | 35 |
-| Sommeil | ×0,95 | ×0,90 | **×1,30** | ×0,90 | ×1,00 | ×1,00 |
-| **Moral de départ** | 30,9 | 47,3 | **84,5** | 36,0 | 32,5 | 27,5 |
-| **Scolarité de départ** | **16,2** | 12,6 | 10,4 | 12,1 | 12,0 | 14,3 |
+| Connaissances | **60** | **60** | 55 | 55 | 52 | 52 |
+| Méthodologie | **×1,30** | ×1,10 | ×1,00 | ×1,00 | ×1,00 | ×1,06 |
+| Assiduité | **×1,40** | ×1,10 | ×1,10 | ×1,10 | ×1,00 | ×1,04 |
+| Vie sociale | 50 | **60** | 40 | 40 | 25 | 25 |
+| Loisirs | 45 | 45 | 45 | 45 | 40 | 35 |
+| Sommeil | ×1,00 | ×1,00 | ×0,95 | ×0,95 | ×0,95 | ×1,00 |
+| **Moral de départ** | 47,5 | **52,5** | 40,4 | 40,4 | 30,9 | 30,0 |
+| **Scolarité de départ** | **16,2** | 13,2 | 11,6 | 11,6 | 10,4 | 10,9 |
 
 ### 11.2 L'argent
 
 | | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| Argent de départ | 300 € | 300 € | 500 € | 300 € | **1 200 €** | 500 € |
-| Logement (toutes les 4 sem.) | −300 € | 0 € | −550 € +550 € | −200 € | −450 € | −350 € |
-| Bourse | +260 € (CROUS) | — | — | — | — | +350 € (mérite) |
-| Virement des parents | — | — | +100 € | — | +250 € | — |
-| **Total toutes les 4 semaines** | **−40 €** | **0 €** | **+100 €** | **−200 €** | **−200 €** | **0 €** |
-| Préfecture | — | — | — | −75 € | −75 € | −75 € |
-| Job fixe (soir) | 45 € | — | — | 45 € | — | — |
-| Livraisons (35 €) | Le matin | Oui | Oui | Le matin | Oui | Oui |
-| Limite de travail | Aucune | Aucune | Aucune | 3 / semaine | 3 / semaine | 3 / semaine |
+| Argent de départ | 300 € | **1 500 €** | 500 € | 500 € | 700 € | 500 € |
+| Logement (toutes les 4 sem.) | 0 € | 0 € | −450 € | −450 € | −450 € | −450 € |
+| Aide | — | — | +250 € (parents) | +250 € (parents) | +200 € (CAF) | +200 € (CAF) |
+| **Total toutes les 4 semaines** | **0 €** | **0 €** | **−200 €** | **−200 €** | **−250 €** | **−250 €** |
+| Préfecture | — | — | — | −75 € | −75 € | — |
+| Job fixe (soir) | — | — | 45 € | 45 € | — | — |
+| Livraisons (35 €) | Oui | Oui | Le matin | Le matin | Oui | Oui |
+| Limite de travail | Aucune | Aucune | Aucune | 3 / semaine | 3 / semaine | Aucune |
 
 ### 11.3 Ce qui arrive dans les mêmes situations
 
 | Situation | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| **Ne jamais travailler ni rien acheter du semestre** (argent à la fin) | 140 € | 300 € | 900 € | **Défaite avant la fin** : « loyer » en semaine 8, ses 300 € ne couvrant pas deux participations | 325 € | 425 € (75 € si bourse réduite) |
-| **Sécher 4 cours dans le semestre** | **Bourse suspendue** : −300 € par échéance ensuite | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse | Assiduité en baisse, et risque pour le contrôle de la semaine 8 |
-| **Scolarité de 11/20 au contrôle de la semaine 8** | Rien | Rien | Rien | Rien | Rien | **Bourse réduite** : 175 € au lieu de 350 € |
-| **Vouloir travailler 5 soirs dans la semaine** | 5 services (225 €) | 5 livraisons (175 €) | 5 livraisons (175 €) | **3 au plus** (135 €) | **3 au plus** (105 €) | **3 au plus** (105 €) |
-| **Aller en cours** | Effets normaux | Sommeil −0,03 (trajet) | Effets normaux | Effets normaux | Connaissances +1 au lieu de +2 (langue) | Effets normaux |
+| **Ne jamais travailler ni rien acheter du semestre** | 300 € à la fin | 1 500 € à la fin | **Défaite « loyer »** en semaine 12 | **Défaite « loyer »** en semaine 12 (préfecture payée) | **Défaite « loyer »** en semaine 12 (préfecture payée) | **Défaite « loyer »** en semaine 12 |
+| **Vouloir travailler 5 soirs dans la semaine** | 5 livraisons (175 €) | 5 livraisons (175 €) | 5 services (225 €) | **3 au plus** (135 €) | **3 au plus** (105 €) | 5 livraisons (175 €) |
+| **Aller en cours** | Effets normaux | Effets normaux | Effets normaux | Effets normaux | Connaissances +1 au lieu de +2 (langue) | Effets normaux |
 | **Réviser le soir** | Loisirs −1 | Loisirs −1 | Loisirs −1 | Loisirs −1 | **Loisirs −2** | Loisirs −1 |
-| **Le soir « famille »** | Appeler ta famille (VS +2, Lois. +1) | Aider à la maison (VS +2, Lois. −1) | Appeler ta famille (VS +2, Lois. +1) | Aider à la maison (VS +2, Lois. −1) | Appel vidéo (VS +3, Lois. +1, Somm. −0,02) | Appel vidéo (VS +3, Lois. +1, Somm. −0,02) |
-| **Sortir avec des amis** | VS +3 | VS +3 | VS +3 | VS +3 | **VS +4** | **VS +4** |
-| **Titre de séjour** | Pas concerné | Pas concernée | Pas concernée (UE) | 1 soir + préfecture avant fin sem. 10 | **2 soirs** + préfecture avant fin sem. 6 | 1 soir + préfecture avant fin sem. 13 |
-| **Imprévu à 80 € (serrurier)** | Pèse lourd (300 € de départ) | Supportable | Facile | Pèse lourd | Facile au début | Supportable |
+| **Le soir « famille »** | Aider à la maison (VS +2, Lois. −1) | Aider à la maison (VS +2, Lois. −1) | Appeler ta famille (VS +2, Lois. +1) | Appeler ta famille | Appeler ta famille | Appeler ta famille |
+| **Sortir avec des amis** | VS +3 | VS +3 | **VS +4** | **VS +4** | **VS +4** | **VS +4** |
+| **Titre de séjour** | Pas concerné | Pas concernée | Pas concernée (UE) | Préfecture entre les semaines 2 et 10 (dossier fait par ses parents) | **2 soirs** de dossier + préfecture avant fin sem. 6 | Pas concernée (UE) |
+| **Imprévu à 80 € (serrurier)** | Pèse lourd (300 € de départ) | Facile | Supportable | Supportable | Supportable au début | Pèse lourd |
 
 ### 11.4 Les choix disponibles
 
-✅ disponible · ⛔ grisé (raison) · 🔁 variante propre au personnage
+✅ disponible · ⛔ grisé (raison) · 🙈 caché · 🔁 variante propre au personnage
 
 | Choix | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| Aller en cours (matin) | ✅ | 🔁 trajet | ✅ | ✅ | 🔁 langue | ✅ |
-| Sécher pour dormir (matin) | 🔁 CROUS | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Réviser à la BU (matin) | 🔁 CROUS | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Aller à la préfecture (matin) | ⛔ pas de titre | ⛔ pas de titre | ⛔ citoyenne de l'UE | ✅ après le dossier | ✅ après le dossier | ✅ après le dossier |
-| Livrer des repas (matin et soir) | ✅ matin seulement | ✅ | ✅ | ✅ 3/sem., matin seulement | ✅ 3/sem. | ✅ 3/sem. |
+| Aller en cours (matin) | ✅ | ✅ | ✅ | ✅ | 🔁 langue | ✅ |
+| Sécher pour dormir (matin) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Réviser à la BU (matin) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Aller à la préfecture (matin) | ⛔ pas de titre | ⛔ pas de titre | ⛔ citoyenne de l'UE | ✅ à partir de la semaine 2 | ✅ après le dossier | ⛔ citoyenne de l'UE |
+| Livrer des repas (matin et soir) | ✅ | ✅ | ✅ matin seulement | ✅ 3/sem., matin seulement | ✅ 3/sem. | ✅ |
 | Réviser (soir) | ✅ | ✅ | ✅ | ✅ | 🔁 langue | ✅ |
-| Sortir avec des amis (soir) | ✅ | ✅ | ✅ | ✅ | 🔁 famille au loin | 🔁 famille au loin |
+| Sortir avec des amis (soir) | ✅ | ✅ | 🔁 famille au loin | 🔁 famille au loin | 🔁 famille au loin | 🔁 famille au loin |
 | Se détendre chez toi (soir) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Dormir tôt (soir) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Faire ton service (soir) | 🔁 CROUS | ⛔ pas de job | ⛔ pas de job | ✅ 3/sem. | ⛔ pas de job | ⛔ pas de job |
-| Préparer ton dossier en ligne (soir) | ⛔ pas de titre | ⛔ pas de titre | ⛔ citoyenne de l'UE | ✅ 1 soir | 🔁 2 soirs | ✅ 1 soir |
-| Famille (soir) | Appeler ta famille | 🔁 Aider à la maison | Appeler ta famille | 🔁 Aider à la maison | 🔁 Appel vidéo | 🔁 Appel vidéo |
-| **Cartes accessibles (matin + soir)** | 4 + 6 | 4 + 6 | 4 + 6 | 5 + 7 | 5 + 7 | 5 + 7 |
+| Faire ton service (soir) | ⛔ pas de job | ⛔ pas de job | ✅ | ✅ 3/sem. | ⛔ pas de job | ⛔ pas de job |
+| Préparer ton dossier en ligne (soir) | ⛔ pas de titre | ⛔ pas de titre | ⛔ citoyenne de l'UE | 🙈 fait par ses parents | 🔁 2 soirs | ⛔ citoyenne de l'UE |
+| Famille (soir) | 🔁 Aider à la maison | 🔁 Aider à la maison | Appeler ta famille | Appeler ta famille | Appeler ta famille | Appeler ta famille |
+| **Cartes accessibles (matin + soir)** | 4 + 6 | 4 + 6 | 4 + 6 | 5 + 6 | 5 + 7 | 4 + 6 |
 
-Le matin compte 5 cartes et le soir 8, sauf pour Antoine et Moussa : leur soir n'a que 7 cartes, car la livraison n'y apparaît pas.
+Le matin compte 5 cartes et le soir 8, sauf pour Elena (7 le soir, sans la livraison) et Moussa (6 le soir, sans la livraison ni le dossier).
 
 ### 11.5 Les difficultés de chacun
 
 | | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| Scolarité | Facile | Moyenne | **Difficile** au début | Moyenne | **Difficile** | Facile |
-| Moral | Fragile | Moyen | Facile | Moyen | Fragile | **Fragile** |
-| Argent | Juste | Facile | Facile | **Difficile** | Moyen | Moyen |
-| Administratif | — | — | — | Moyen | **Urgent** | Facile |
-| Principal piège | Sécher 4 fois | La fatigue du trajet | Sécher dès le début | Ne pas travailler assez | Oublier le dossier | Moins de 12 en semaine 8 |
+| Scolarité | Facile | Facile | Moyenne | Moyenne | **Difficile** | Moyenne |
+| Moral | Facile | Facile | Moyen | Moyen | Fragile | **Fragile** |
+| Argent | Juste au départ | Facile | Moyen | Moyen | **Difficile** | **Difficile** |
+| Administratif | — | — | — | Facile (préfecture seulement) | **Urgent** | — |
+| Principal piège | Un imprévu coûteux au début | Négliger les cours | Ne pas travailler assez | Oublier la préfecture | Commencer le dossier trop tard | Le moral, à force de livrer |
 
 ---
 
@@ -830,60 +830,57 @@ L'équilibre du jeu a été vérifié avec un **simulateur** qui joue des semest
 
 Le week-end, les styles sérieux et équilibré sortent si le moral est sous 35, se reposent si le sommeil est sous ×0,95, sinon révisent.
 
-**Résultats (20 parties par case, avec les règles actuelles) :**
+**Résultats (20 parties par case, avec les personnages de la version finale) :**
 
 | Personnage | Sérieux | Équilibré | Hasard |
 |---|---|---|---|
-| Antoine | **100 %** de victoires · scolarité finale 14,4 | **100 %** · 12,8 | **0 %** (19 échecs scolaires, semaines 3 à 7, et 1 loyer) |
-| Inès | **100 %** · 12,9 | **100 %** · 12,7 | **0 %** (20 échecs, semaines 2 à 7) |
-| Elena | **100 %** · 14,5 | **100 %** · 13,0 | **0 %** (20 échecs, semaines 1 à 5) |
-| Moussa | **100 %** · 14,0 | **100 %** · 12,9 | **0 %** (20 échecs, semaines 2 à 5) |
-| Diego | **100 %** · 11,1 | **100 %** · 11,6 | **0 %** (20 échecs, semaines 2 à 5) |
-| Linh | **100 %** · 14,4 | **100 %** · 13,0 | **0 %** (20 échecs, semaines 3 à 6) |
+| Antoine | **100 %** de victoires · scolarité finale 14,8 | **100 %** · 13,5 | **0 %** (20 échecs scolaires, semaines 3 à 7) |
+| Inès | **100 %** · 15,2 | **100 %** · 13,9 | **0 %** (20 échecs, semaines 3 à 7) |
+| Elena | **100 %** · 13,4 | **100 %** · 12,9 | **0 %** (20 échecs, semaines 2 à 6) |
+| Moussa | **100 %** · 13,5 | **100 %** · 12,8 | **0 %** (20 échecs, semaines 2 à 5) |
+| Diego | **85 %** · 10,7 (3 défaites « loyer ») | **75 %** · 10,7 (5 défaites « loyer ») | **0 %** (20 échecs, semaines 1 à 3) |
+| Linh | **100 %** · 12,9 | **100 %** · 12,3 | **0 %** (19 échecs, semaines 2 à 5, et 1 dépression) |
 
 **Le détail des parties du joueur sérieux (moyennes sur 20 parties) :**
 
 | | Antoine | Inès | Elena | Moussa | Diego | Linh |
 |---|---|---|---|---|---|---|
-| Scolarité au dernier contrôle | 14,4 | 12,9 | 14,5 | 14,0 | 11,1 | 14,4 |
-| Scolarité la plus basse à un contrôle | 13,7 | 12,8 | 13,8 | 12,5 | 10,9 | 13,6 |
-| Argent à la fin | 125 € | 132 € | 226 € | 136 € | 109 € | 128 € |
-| Moral le plus bas | 30 | 25 | 63 | 25 | 26 | 27 |
-| Travaux par semaine | 1,0 | 0,9 | 0,2 | **2,0** | 1,1 | 0,8 |
+| Scolarité au dernier contrôle | 14,8 | **15,2** | 13,4 | 13,5 | **10,7** | 12,9 |
+| Scolarité la plus basse à un contrôle | 14,2 | 14,9 | 12,9 | 12,8 | **10,3** | 12,6 |
+| Argent à la fin | 123 € | **697 €** | 145 € | 136 € | **96 €** | 131 € |
+| Moral le plus bas | 45 | 51 | 27 | 26 | 26 | **23** |
+| Travaux par semaine | 1,0 | 0,0 | 1,6 | 1,7 | 2,2 | **2,6** |
 
 **Ce que montrent ces résultats :**
 
-- Un joueur qui joue sérieusement gagne avec tous les personnages : le jeu est **faisable**.
+- Un joueur qui joue sérieusement gagne avec presque tous les personnages : le jeu est **faisable**.
 - Un joueur au hasard perd toujours, presque toujours par échec scolaire, entre la semaine 1 et la semaine 7 : le contrôle ne laisse rien au hasard, et sans cours ni révision les connaissances fondent. Les **choix comptent**.
-- En jeu équilibré aussi, tout le monde gagne. Antoine reste exposé : le joueur équilibré sèche pour dormir quand il est épuisé, et sa bourse CROUS est alors suspendue (5 parties sur 20). Avant le réglage de son sommeil, elle l'était dans toutes les parties, avec 2 défaites « loyer ».
-- Diego a la scolarité la plus juste (environ 11/20 en jouant sérieusement) et le moins d'argent à la fin : la langue et le loyer pèsent.
-- Moussa est celui qui travaille le plus : 2 services par semaine en moyenne, pour une limite légale de 3. Il n'a presque pas de marge pour rattraper un retard.
-- Linh ne finit plus mieux que les natifs (128 €) : sa bourse couvre juste son loyer, et sans elle tout le reste vient de son travail.
-- Le moral le plus bas tourne autour de 25 à 30 pour presque tous, assez près du seuil de 20. Seule Elena n'est jamais inquiétée (63) : c'est l'effet de sa situation, pas de son jeu.
+- **La difficulté suit les profils**, comme voulu : les natifs gagnent sans jamais s'approcher des seuils (moral au plus bas vers 45-51), les mobilités pré-bac tiennent avec 1 à 2 services par semaine, les mobilités post-bac sont les plus dures.
+- **Diego est le seul à perdre en jouant sérieusement** (3 parties sur 20 en jeu sérieux, 5 en jeu équilibré, par le loyer) : la colocation, la langue et la limite de travail se cumulent. Sa scolarité est aussi la plus juste (10,3/20 au plus bas, pour un seuil de 10).
+- **Linh** gagne toujours, mais c'est elle qui travaille le plus (2,6 livraisons par semaine) et qui a le moral le plus bas (23, tout près du seuil de 20).
+- **Elena et Moussa ont presque les mêmes résultats** : en simulation, la limite de travail de Moussa ne gêne pas (il travaille 1,7 fois par semaine, pour 3 permises). Sa différence avec Elena est le titre de séjour : 75 € et une matinée d'absence, sans danger réel puisque ses parents envoient le dossier.
 
-**Réglages faits grâce aux simulations :**
+**Les réglages successifs des personnages :**
 
-| Personnage | Avant | Après | Pourquoi |
-|---|---|---|---|
-| Antoine | Loisirs 20, Sommeil ×0,80 | Loisirs 30, Sommeil ×0,85 | Il commençait avec un moral de 22, à 2 points de la dépression : 15 % de dépressions même en jouant sérieusement |
-| Diego | 1 000 € au départ, virement de 200 € | 1 200 €, virement de 250 € | 55 % de défaites « loyer » en jouant sérieusement |
-| Elena | Connaissances 52,5 (moyenne de son ancienne science et de son ancienne littérature) | Connaissances 58 | Avec un travail de ×0,90, elle aurait commencé à 9,5/20 de scolarité, sous le seuil : défaite possible dès le premier contrôle |
-| Moussa | Participation à la maison 150 € | 200 € | Il finissait avec plus d'argent qu'Antoine et Inès, en travaillant 1,8 fois par semaine. Il travaille maintenant 2 fois par semaine sur les 3 permises, et ses 300 € ne tiennent plus qu'une échéance |
-| Linh | Bourse au mérite 420 € | 350 € | Elle finissait avec 201 €, bien plus que les natifs. Baisser ses connaissances ou sa méthodologie ne changeait presque rien : le joueur sérieux rattrape en allant en cours |
-| Antoine | Sommeil ×0,85 | Sommeil ×0,95 | En jeu équilibré, il séchait pour dormir et perdait sa bourse CROUS dans presque toutes les parties : 6 défaites « loyer » sur 40. Avec ×0,90 ou ×0,92, c'était pire ; avec ×0,95, il gagne 39 parties sur 40. Un natif ne doit pas être plus exposé que les personnages hors UE |
+| Date | Changement | Pourquoi |
+|---|---|---|
+| 12 décembre | Antoine : Loisirs 20 → 30, Sommeil ×0,80 → ×0,85 ; Diego : 1 200 € au départ et 250 € de virement | Antoine commençait à 2 points de la dépression ; Diego perdait 55 % des parties par le loyer |
+| 16 décembre | Antoine : Sommeil ×0,85 → ×0,95 ; Moussa : participation à la maison 150 → 200 € ; Linh : bourse au mérite 420 → 350 € | Antoine perdait sa bourse CROUS en séchant pour dormir ; Moussa et Linh finissaient mieux que les natifs |
+| 17 décembre | **Refonte des situations** : natifs chez leurs parents (Antoine fort à l'école, Inès 1 500 €) ; pré-bac en famille d'accueil (450 €, parents 250 €, job fixe) ; post-bac en colocation (450 €, aide au logement 200 €). Les parents de Moussa font son dossier ; Linh devient citoyenne de l'UE ; la bourse CROUS, la bourse au mérite et le trajet long ne sont plus utilisés. La variante « Appel vidéo avec ta famille » est supprimée : elle parlait de décalage horaire, ce qui ne collait pas à Elena (Italie) ni à Linh (Allemagne) | Simplifier les situations pour qu'elles se comprennent d'un coup d'œil, et faire suivre la difficulté aux profils : un natif ne doit pas être plus exposé qu'un personnage hors UE |
 
 ---
 
 ## 13. Les règles tirées du réel (« TODO à vérifier »)
 
-Les règles inspirées de la réalité sont marquées dans le code par un commentaire **`TODO à vérifier`**, pour qu'on vérifie les sources avant la présentation. Certaines valeurs sont des **choix de jeu** assumés (simplifiés pour rester jouables).
+Les règles inspirées de la réalité sont marquées dans le code par un commentaire **`TODO à vérifier`** : ce sont les sources à citer et à vérifier. Certaines valeurs sont des **choix de jeu** assumés (simplifiés pour rester jouables).
 
 | Règle du jeu | Valeur dans le jeu | Ce que dit la réalité (à vérifier) | Où |
 |---|---|---|---|
 | Limite de travail hors UE | 3 travaux par semaine | 964 heures par an (60 % de la durée légale), soit environ 20 h par semaine avec un titre de séjour étudiant | `game_manager.gd` |
-| Bourse CROUS et assiduité | Suspendue au 4ᵉ cours séché | Le boursier doit être assidu aux cours et aux examens, sinon le versement peut être suspendu et le CROUS peut demander le remboursement. Le chiffre de 4 est un choix de jeu | `game_manager.gd` |
-| Montant de la bourse CROUS | 260 € toutes les 4 semaines | En 2025-2026, de 1 450 € à 6 300 € par an selon l'échelon, versés sur 10 mois : 260 € correspond à un échelon moyen | `character_data.gd` |
-| Bourse au mérite | 12/20 de scolarité au contrôle de la semaine 8, sinon −50 % | Les bourses d'excellence (gouvernement du pays d'origine, universités) demandent souvent une moyenne minimale. Le seuil et la baisse sont des choix de jeu | `game_manager.gd` |
+| Bourse CROUS et assiduité (règle plus utilisée) | Suspendue au 4ᵉ cours séché | Le boursier doit être assidu aux cours et aux examens, sinon le versement peut être suspendu et le CROUS peut demander le remboursement. Le chiffre de 4 est un choix de jeu | `game_manager.gd` |
+| Montant de la bourse CROUS (plus utilisée) | — | En 2025-2026, de 1 450 € à 6 300 € par an selon l'échelon, versés sur 10 mois | `character_data.gd` |
+| Aide au logement en colocation | 200 € toutes les 4 semaines (Diego, Linh) | L'APL de la CAF d'un étudiant en colocation est souvent de 100 à 200 € par mois : 200 € est en haut de la fourchette | `character_data.gd` |
+| Bourse au mérite (règle plus utilisée) | 12/20 de scolarité au contrôle de la semaine 8, sinon −50 % | Les bourses d'excellence (gouvernement du pays d'origine, universités) demandent souvent une moyenne minimale. Le seuil et la baisse sont des choix de jeu | `game_manager.gd` |
 | Validation du semestre | 10/20 de scolarité à chaque contrôle | À l'université, un semestre se valide avec 10/20 de moyenne, avec compensation entre les matières. Le jeu simplifie : un contrôle par semaine, sans compensation | `friday_test.gd` |
 | Délai avant la préfecture | 1 semaine après le dossier | Le délai pour obtenir un rendez-vous après le dépôt sur l'ANEF varie selon les préfectures | `game_manager.gd` |
 | Prix du renouvellement | 75 € | 50 € de taxe + 25 € de droit de timbre pour un titre de séjour étudiant | `game_manager.gd` |
@@ -892,13 +889,14 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 
 ---
 
-## 14. Points ouverts
+## 14. Limites et pistes
 
-- **Mode année** : les détails restent à décider (ce qui pourrait changer au second semestre, deuxième titre de séjour, nouveaux décors…). Pour l'instant, le second semestre a les mêmes règles que le premier.
-- **Événements propres aux personnages** : les 24 anciens événements personnalisés ont été supprimés à l'étape (e). Leurs idées (bourse en retard, garant, chute du peso, cours trop rapide…) sont en partie devenues des règles. Les fichiers restent dans l'historique git.
+- **Mode année** : le second semestre a les mêmes règles que le premier. On pourrait y ajouter un deuxième titre de séjour, de nouveaux décors ou d'autres règles.
+- **Événements propres aux personnages** : les 24 anciens événements personnalisés ont été supprimés pendant la refonte. Leurs idées (bourse en retard, garant, chute du peso, cours trop rapide…) sont en partie devenues des règles. Les fichiers restent dans l'historique git.
+- **Elena et Moussa** ont presque les mêmes résultats en simulation : la limite de travail ne gêne pas Moussa (voir 12). Un second titre de séjour ou une limite plus basse creuseraient l'écart.
+- **Règles plus utilisées** : la bourse CROUS, la bourse au mérite et le trajet long restent dans le code (voir 8.7). On pourrait les supprimer, ou les réutiliser pour de nouveaux personnages.
+- **Boutique** : elle garde un style à part, différent du papier des autres écrans.
 - **« Semaine sans loisirs »** : une idée non retenue, car le week-end devait rester inchangé.
-- **Boutique** : elle n'a pas encore le style final.
-- **README** : il décrit encore l'ancienne version (quatre personnages, une année, un mode infini) et doit être mis à jour.
 
 ---
 
@@ -908,13 +906,14 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 
 - Moteur : **Godot 4.7**, langage **GDScript**.
 - Le projet Godot est dans le dossier `game/`.
+- Le jeu exporté (Windows et Linux) et les installateurs sont produits dans `build/`, ignoré par git (voir A.11).
 - Conventions de nommage : voir `docs/naming_rules.md` (`snake_case` pour les variables et fonctions, `PascalCase` pour les classes, `SCREAMING_SNAKE_CASE` pour les constantes, `is_` / `has_` / `can_` pour les booléens). Les commentaires du code sont en anglais simple ; les textes du jeu sont en français.
 
 ### A.2 Où sont les règles
 
 | Fichier | Contenu |
 |---|---|
-| `core/autoload/game_manager.gd` | **Le cœur du jeu** (autoload `GameManager`) : toutes les constantes de règles, l'état de la partie, le déroulé des semaines, les paiements, les bourses, le titre de séjour, l'usure, les défaites |
+| `core/autoload/game_manager.gd` | **Le cœur du jeu** (autoload `GameManager`) : toutes les constantes de règles, l'état de la partie, le déroulé des semaines, les paiements, le titre de séjour, l'usure, les défaites. Les dossiers de `data/` ne sont lus qu'une fois : `load_resources` garde leurs ressources dans un cache (`resource_cache`) |
 | `models/friday_test.gd` | Le calcul de la scolarité (sur 20) et la règle du contrôle (au moins 10/20 pour le réussir) |
 | `models/situation.gd` | Les situations (`Situation.Type`) qui débloquent ou modifient les choix, et les raisons affichées sur les cartes grisées |
 | `models/choice.gd` | Un choix : texte, effets, catégorie, moments, conditions, situations qui le retirent du soir, variantes, étape du titre de séjour, raison d'indisponibilité |
@@ -952,8 +951,8 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 | `IMPREVUS_PER_WEEK` | 2 | Imprévus par semaine |
 | `MAX_WORK_SLOTS_PER_WEEK` | 3 | Travaux par semaine hors UE |
 | `RENT_FREQUENCY_WEEKS` | 4 | Fréquence des paiements |
-| `CROUS_MAX_ABSENCES` | 4 | Cours séchés avant la suspension de la bourse CROUS |
-| `MERIT_REVIEW_WEEK` / `MERIT_MIN_SCORE` / `MERIT_REDUCED_RATE` | 8 / 12,0 / 0,5 | Contrôle de la bourse au mérite |
+| `CROUS_MAX_ABSENCES` | 4 | Cours séchés avant la suspension de la bourse CROUS (plus utilisée) |
+| `MERIT_REVIEW_WEEK` / `MERIT_MIN_SCORE` / `MERIT_REDUCED_RATE` | 8 / 12,0 / 0,5 | Contrôle de la bourse au mérite (plus utilisée) |
 | `PERMIT_FILE_EVENINGS` / `..._LEARNING_FRENCH` | 1 / 2 | Soirs pour le dossier en ligne |
 | `PERMIT_APPOINTMENT_DELAY_WEEKS` | 1 | Semaines entre le dossier et la préfecture |
 | `DEPRESSION_THRESHOLD` | 20 | Seuil du moral |
@@ -971,8 +970,8 @@ Dans `models/friday_test.gd` : `KNOWLEDGE_PER_POINT` = 5 (connaissances pour un 
 Ouvrir `data/character/characterX.tres` dans l'inspecteur de Godot :
 
 - **Stats** : `knowledge`, `social_life`, `hobby` (0 à 100) ; `methodology`, `attendance`, `sleep` (×0,5 à ×2).
-- **Situation** : `mobility` (profil), `nationality` (Française, Citoyen de l'UE, Hors UE), `rent_payer` (lui-même, ses parents, vit chez ses parents), `has_job`, `scholarship` (aucune, CROUS, mérite), `is_learning_french`, `is_family_abroad`, `has_long_commute`, `residence_permit_week` (0 = pas de titre de séjour).
-- **Money** : `starting_money`, `rent_amount`, `scholarship_amount`, `family_support`.
+- **Situation** : `mobility` (profil), `nationality` (Française, Citoyen de l'UE, Hors UE), `rent_payer` (lui-même, ses parents, vit chez ses parents, famille d'accueil), `has_job`, `scholarship` (aucune, CROUS, mérite, aide au logement), `is_learning_french`, `is_family_abroad`, `has_long_commute`, `residence_permit_week` (0 = pas de titre de séjour), `permit_file_by_parents_week` (semaine où les parents envoient le dossier en ligne, 0 = le personnage le fait seul).
+- **Money** : `starting_money`, `rent_amount` (loyer ou famille d'accueil), `scholarship_amount` (bourse ou aide au logement), `family_support` (virement des parents, ou leur part de la famille d'accueil).
 
 Le briefing, l'étiquette du porte-monnaie, l'étiquette de situation et les règles se mettent à jour seuls à partir de ces valeurs.
 
@@ -1018,6 +1017,8 @@ Godot_v4.7.2-stable_win64.exe --headless --path game res://ui/event/event.tscn -
 
 Les écrans du jour, du contrôle et du week-end peuvent être lancés seuls dans l'éditeur (F6) : sans partie en cours, ils créent une partie de test avec Antoine.
 
+Pour un contrôle rapide de l'équilibrage, la partie 12 décrit le simulateur utilisé : il joue des semestres entiers avec les fonctions de `GameManager`, sans les écrans.
+
 ### A.10 Régénérer le PDF de cette documentation
 
 Le PDF est produit à partir de ce fichier Markdown avec Python 3 et Google Chrome ou Microsoft Edge :
@@ -1025,6 +1026,15 @@ Le PDF est produit à partir de ce fichier Markdown avec Python 3 et Google Chro
 ```bash
 python docs/build_pdf.py
 ```
+
+### A.11 Exporter le jeu et créer les installateurs
+
+1. Dans Godot : **Projet > Exporter**. Le préréglage **Windows Desktop** écrit `build/windows/CramptoGame.exe`, le préréglage **Linux** écrit `build/linux/CramptoGame.x86_64`. Les deux intègrent le fichier `.pck` : le jeu tient en un seul fichier.
+2. **Windows** : ouvrir `installer/CramptoGame.iss` dans Inno Setup et compiler (Ctrl+F9). L'installateur est écrit dans `build/installer/CramptoGame_Setup_1.0.0.exe`. Il installe le jeu, crée les raccourcis et un désinstallateur.
+3. **Linux** (Debian, Ubuntu…) : lancer `bash installer/CramptoGame_deb.sh`, qui a besoin de `dpkg-deb` et `fakeroot`. Le paquet est écrit dans `build/installer/cramptogame_1.0.0_amd64.deb` ; il s'installe avec `sudo apt install ./build/installer/cramptogame_1.0.0_amd64.deb`.
+4. Pour une nouvelle version : changer le numéro dans `CramptoGame.iss`, dans `CramptoGame_deb.sh` et dans les préréglages d'export de Godot. Ne jamais changer l'`AppId` de `CramptoGame.iss` : c'est lui qui permet de mettre à jour une installation.
+
+Le dossier `build/` n'est pas suivi par git : les installateurs se partagent par une version (« Release ») GitLab.
 
 ---
 
@@ -1034,6 +1044,10 @@ python docs/build_pdf.py
 |---|---|
 | **ANEF** | Administration numérique pour les étrangers en France : le site où l'on dépose sa demande de titre de séjour |
 | **BU** | Bibliothèque universitaire |
+| **Aide au logement (APL)** | Aide de la CAF qui paie une partie du loyer, selon les revenus. Dans le jeu : 200 € toutes les 4 semaines pour Diego et Linh |
+| **CAF** | Caisse d'allocations familiales : elle verse les aides au logement |
+| **Colocation** | Logement partagé avec d'autres personnes, chacun payant sa part du loyer |
+| **Famille d'accueil** | Famille qui loge un jeune et s'occupe de lui, contre une participation aux frais. Dans le jeu : Elena et Moussa, arrivés mineurs en France |
 | **CROUS** | Centre régional des œuvres universitaires et scolaires : il gère les bourses sur critères sociaux et les résidences étudiantes |
 | **Bourse sur critères sociaux (CROUS)** | Aide versée selon les revenus de la famille, avec une obligation d'assiduité |
 | **Bourse au mérite / d'excellence** | Aide versée à un étudiant pour ses résultats, souvent avec une moyenne minimale à tenir |

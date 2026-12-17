@@ -1,43 +1,44 @@
 // Data of the game, copied from the files of game/data/ (characters, choices, Imprévus, items)
-// Generated on 2026-12-16: if the data of the game changes, this file must be updated
+// Generated on 2026-12-17: if the data of the game changes, this file must be updated
 const GAME_DATA = {
  "characters": [
   {
    "id": 1,
    "name": "Antoine",
    "mobility": 0,
-   "description": "Antoine a grandi en France et il est boursier. Il vit au CROUS et travaille le soir. S'il manque trop de cours, il perd sa bourse.",
+   "description": "Antoine a grandi en France et vit chez ses parents, près de la fac. Son point fort : un très bon niveau scolaire.",
    "stats": {
-    "knowledge": 58,
+    "knowledge": 60,
     "methodology": 1.3,
-    "attendance": 1.5,
-    "sleep": 0.95,
-    "social": 35,
-    "leisure": 30
+    "attendance": 1.4,
+    "sleep": 1.0,
+    "social": 50,
+    "leisure": 45
    },
    "nationality": 0,
-   "rentPayer": 0,
-   "hasJob": true,
-   "scholarship": 1,
+   "rentPayer": 2,
+   "hasJob": false,
+   "scholarship": 0,
    "isLearningFrench": false,
    "isFamilyAbroad": false,
    "hasLongCommute": false,
    "permitWeek": 0,
+   "permitFileByParentsWeek": 0,
    "startingMoney": 300,
-   "rent": 300,
-   "scholarshipAmount": 260,
+   "rent": 0,
+   "scholarshipAmount": 0,
    "familySupport": 0
   },
   {
    "id": 2,
    "name": "Inès",
    "mobility": 0,
-   "description": "Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux, à une heure de la fac. Le soir, sa famille compte aussi sur elle.",
+   "description": "Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux et a mis de côté l'argent de ses jobs d'été : son point fort, c'est son budget.",
    "stats": {
     "knowledge": 60,
     "methodology": 1.1,
-    "attendance": 1.0,
-    "sleep": 0.9,
+    "attendance": 1.1,
+    "sleep": 1.0,
     "social": 60,
     "leisure": 45
    },
@@ -47,9 +48,10 @@ const GAME_DATA = {
    "scholarship": 0,
    "isLearningFrench": false,
    "isFamilyAbroad": false,
-   "hasLongCommute": true,
+   "hasLongCommute": false,
    "permitWeek": 0,
-   "startingMoney": 300,
+   "permitFileByParentsWeek": 0,
+   "startingMoney": 1500,
    "rent": 0,
    "scholarshipAmount": 0,
    "familySupport": 0
@@ -58,104 +60,108 @@ const GAME_DATA = {
    "id": 3,
    "name": "Elena",
    "mobility": 1,
-   "description": "Elena est arrivée d'Italie à 13 ans, quand sa mère a été mutée à Paris. Elle a eu son bac ici et ses parents paient tout.",
+   "description": "Elena est arrivée d'Italie à 15 ans pour finir le lycée en France. Elle vit dans une famille d'accueil, payée en partie par ses parents, et a un job fixe le soir.",
    "stats": {
-    "knowledge": 58,
-    "methodology": 0.9,
-    "attendance": 0.9,
-    "sleep": 1.3,
-    "social": 55,
-    "leisure": 75
+    "knowledge": 55,
+    "methodology": 1.0,
+    "attendance": 1.1,
+    "sleep": 0.95,
+    "social": 40,
+    "leisure": 45
    },
    "nationality": 1,
-   "rentPayer": 1,
-   "hasJob": false,
+   "rentPayer": 3,
+   "hasJob": true,
    "scholarship": 0,
    "isLearningFrench": false,
-   "isFamilyAbroad": false,
+   "isFamilyAbroad": true,
    "hasLongCommute": false,
    "permitWeek": 0,
+   "permitFileByParentsWeek": 0,
    "startingMoney": 500,
-   "rent": 550,
+   "rent": 450,
    "scholarshipAmount": 0,
-   "familySupport": 100
+   "familySupport": 250
   },
   {
    "id": 4,
    "name": "Moussa",
    "mobility": 1,
-   "description": "Moussa est arrivé du Sénégal à 12 ans et a eu son bac ici. Il aide sa mère à la maison. Hors UE, il doit renouveler son titre de séjour.",
+   "description": "Moussa est arrivé du Sénégal à 14 ans. Il vit dans une famille d'accueil et a un job fixe le soir. Hors UE, il renouvelle son titre de séjour, mais ses parents font le dossier.",
    "stats": {
     "knowledge": 55,
     "methodology": 1.0,
-    "attendance": 1.2,
-    "sleep": 0.9,
-    "social": 50,
-    "leisure": 30
+    "attendance": 1.1,
+    "sleep": 0.95,
+    "social": 40,
+    "leisure": 45
    },
    "nationality": 2,
-   "rentPayer": 2,
+   "rentPayer": 3,
    "hasJob": true,
    "scholarship": 0,
    "isLearningFrench": false,
-   "isFamilyAbroad": false,
+   "isFamilyAbroad": true,
    "hasLongCommute": false,
    "permitWeek": 10,
-   "startingMoney": 300,
-   "rent": 200,
+   "permitFileByParentsWeek": 1,
+   "startingMoney": 500,
+   "rent": 450,
    "scholarshipAmount": 0,
-   "familySupport": 0
+   "familySupport": 250
   },
   {
    "id": 5,
    "name": "Diego",
    "mobility": 2,
-   "description": "Diego vient de Colombie et apprend encore le français. Ses parents ont vidé leurs économies. Hors UE, il doit renouveler son titre de séjour.",
+   "description": "Diego vient de Colombie et apprend encore le français. Il vit en colocation, avec l'aide au logement. Hors UE, il doit renouveler seul son titre de séjour.",
    "stats": {
-    "knowledge": 50,
-    "methodology": 1.1,
-    "attendance": 1.3,
-    "sleep": 1.0,
+    "knowledge": 52,
+    "methodology": 1.0,
+    "attendance": 1.0,
+    "sleep": 0.95,
     "social": 25,
     "leisure": 40
    },
    "nationality": 2,
    "rentPayer": 0,
    "hasJob": false,
-   "scholarship": 0,
+   "scholarship": 3,
    "isLearningFrench": true,
    "isFamilyAbroad": true,
    "hasLongCommute": false,
    "permitWeek": 6,
-   "startingMoney": 1200,
+   "permitFileByParentsWeek": 0,
+   "startingMoney": 700,
    "rent": 450,
-   "scholarshipAmount": 0,
-   "familySupport": 250
+   "scholarshipAmount": 200,
+   "familySupport": 0
   },
   {
    "id": 6,
    "name": "Linh",
    "mobility": 2,
-   "description": "Linh vient du Vietnam avec une bourse au mérite : elle doit garder une bonne scolarité. Hors UE, elle doit renouveler son titre de séjour.",
+   "description": "Linh a grandi en Allemagne, dans une famille d'origine vietnamienne. Arrivée en France après le bac, elle vit en colocation avec l'aide au logement.",
    "stats": {
-    "knowledge": 55,
-    "methodology": 1.2,
-    "attendance": 1.4,
+    "knowledge": 52,
+    "methodology": 1.06,
+    "attendance": 1.04,
     "sleep": 1.0,
-    "social": 20,
+    "social": 25,
     "leisure": 35
    },
-   "nationality": 2,
+   "nationality": 1,
    "rentPayer": 0,
    "hasJob": false,
-   "scholarship": 2,
+   "scholarship": 3,
    "isLearningFrench": false,
    "isFamilyAbroad": true,
    "hasLongCommute": false,
-   "permitWeek": 13,
+   "permitWeek": 0,
+   "permitFileByParentsWeek": 0,
    "startingMoney": 500,
-   "rent": 350,
-   "scholarshipAmount": 350,
+   "rent": 450,
+   "scholarshipAmount": 200,
    "familySupport": 0
   }
  ],
@@ -475,8 +481,8 @@ const GAME_DATA = {
   },
   {
    "name": "Faire ton service",
-   "description": "Ton job du soir, jusqu'à la fermeture.",
-   "explanation": "Ton job paie une partie de tes dépenses.",
+   "description": "Ton job fixe du soir, jusqu'à la fermeture.",
+   "explanation": "Ton job fixe paie une partie de tes dépenses.",
    "money": 45,
    "effects": [
     [
@@ -504,7 +510,7 @@ const GAME_DATA = {
      "condition": "HAS_CROUS_SCHOLARSHIP",
      "name": "",
      "description": "",
-     "explanation": "La bourse ne suffit pas : ton job du soir paie le reste.",
+     "explanation": "La bourse ne suffit pas : ton job fixe du soir paie le reste.",
      "ownEffects": false,
      "money": 0,
      "effects": []
@@ -574,6 +580,15 @@ const GAME_DATA = {
      "ownEffects": false,
      "money": 0,
      "effects": []
+    },
+    {
+     "condition": "LIVES_IN_HOST_FAMILY",
+     "name": "",
+     "description": "",
+     "explanation": "Tes parents ne paient qu'une partie de ta famille d'accueil : le reste, c'est toi qui le paies.",
+     "ownEffects": false,
+     "money": 0,
+     "effects": []
     }
    ]
   },
@@ -596,7 +611,9 @@ const GAME_DATA = {
    "conditions": [
     "HAS_RESIDENCE_PERMIT"
    ],
-   "eveningHiddenConditions": [],
+   "eveningHiddenConditions": [
+    "PERMIT_FILE_BY_PARENTS"
+   ],
    "permitStep": 1,
    "variants": [
     {
@@ -658,28 +675,6 @@ const GAME_DATA = {
       [
        "leisure",
        -1
-      ]
-     ]
-    },
-    {
-     "condition": "IS_FAMILY_ABROAD",
-     "name": "Appel vidéo avec ta famille",
-     "description": "Des nouvelles de la maison, à des milliers de kilomètres.",
-     "explanation": "Avec le décalage horaire, l'appel finit souvent tard.",
-     "ownEffects": true,
-     "money": 0,
-     "effects": [
-      [
-       "social",
-       3
-      ],
-      [
-       "leisure",
-       1
-      ],
-      [
-       "sleep",
-       -0.02
       ]
      ]
     }

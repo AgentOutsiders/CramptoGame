@@ -202,7 +202,7 @@ def make_cover(subtitle: str, is_main: bool) -> str:
     return ('<section class="cover"><div class="paper"><h1>CramptoGame</h1>'
             '<div class="subtitle">%s</div></div>'
             '<div class="portraits">%s</div>'
-            '<div class="meta">%sVersion de la branche Rework · décembre 2026</div></section>') % (html.escape(subtitle), portraits, meta)
+            '<div class="meta">%sVersion finale · décembre 2026</div></section>') % (html.escape(subtitle), portraits, meta)
 
 
 def main() -> None:

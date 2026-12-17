@@ -19,7 +19,7 @@
 CramptoGame is a pixel art management game about the mental health of students. The player plays a student during a 16 week semester, from the start of the school year in September to Christmas. Every day, they make choices that change their grades, their morale and their money, with one goal: finish the semester without breaking down. The project is made for the T3 project of the BUT Informatique (computer science degree) at the IUT Robert Schuman, based on the PET-H subject (reference repository: <a href="https://git.unistra.fr/erdal-salmane-boudraa-roche/sonic-team">sonic-team</a>).
 </p>
 
-> **This project is still in development and is not finished.** The shop does not have its final style yet, and the details of the year mode are still to be decided. The game itself is in French.
+> The game itself is in French.
 
 <!-- |-------------------------------------------------------------------------------------------| -->
 <!-- |                                         ABOUT                                             | -->
@@ -37,7 +37,7 @@ Mental health depends on many factors. Stress and anxiety are common to all stud
 | **Post-bac mobility** | Came to France after the baccalaureate, for their studies | Diego, Linh |
 
 <p align="justify">
-In each profile, the two characters have very different situations: rent, grant, evening job, residence permit, commute or language. So the mobility profile alone does not tell if the year will be easy.
+In each profile, the two characters have very different situations: housing, help from the parents, evening job, nationality, residence permit or language. So the mobility profile alone does not tell if the year will be easy.
 </p>
 
 How a game goes:
@@ -54,7 +54,7 @@ The stats of the game:
 
 - **Grades**: a score out of 20, made from knowledge, methodology and attendance. Knowledge is a bit forgotten each week.
 - **Morale**: made from social life, hobbies and sleep. If it goes under 20, it is depression.
-- **Money**: every 4 weeks, the rent and the subscriptions must be paid. The grant and the help of the parents also come in, if there are any.
+- **Money**: every 4 weeks, the rent and the subscriptions must be paid. The housing aid or the share paid by the parents also come in, if there are any.
 
 <br>
 
@@ -195,7 +195,6 @@ cramptogame/
 │   ├── build_pdf.py             # Makes the PDF of the documentation
 │   ├── documentation.md         # Full documentation of the game
 │   ├── naming_rules.md          # Naming rules of the code
-│   ├── reste_a_faire.md         # What is left to do
 │   └── uml.puml                 # UML diagram
 ├── game/                        # Godot project
 │   ├── assets/
@@ -206,8 +205,7 @@ cramptogame/
 │   │   ├── sounds/              # Sound effects
 │   │   └── ui/                  # Paper, highlighters, icons, flags, tutorial pictures and theme
 │   ├── core/
-│   │   ├── autoload/            # Global scripts (GameManager, AudioManager, Highlighter)
-│   │   └── containers/          # Data structures (stack, queue, linked list, heap, hash table)
+│   │   └── autoload/            # Global scripts (GameManager, AudioManager, Highlighter)
 │   ├── data/                    # Game resources (characters, daily choices, events, items)
 │   ├── models/                  # Data classes (Choice, Event, Situation, FridayTest, Item, Stat…)
 │   ├── ui/                      # One folder per screen, ui/common/ for shared elements
@@ -219,24 +217,6 @@ cramptogame/
 ├── LICENSE                      # License of the game
 ├── README.md                    # Project documentation
 └── README.en.md                 # Project documentation in English
-```
-
-<!-- |-------------------------------------------------------------------------------------------| -->
-<!-- |                                          TO DO                                            | -->
-<!-- |-------------------------------------------------------------------------------------------| -->
-## 🛠️ To do
-
-<p align="justify">
-The game is still in development. Here are the main things left to do. The full list is in <a href="docs/reste_a_faire.md">docs/reste_a_faire.md</a> (in French).
-</p>
-
-```
-- Decide what the year mode changes in the second semester.
-- Give the shop the same style as the rest of the game.
-- Check the sources of the rules taken from real life (grants, residence permit, work
-of students from outside the EU).
-
-- Merge the Rework branch into main.
 ```
 
 <!-- |-------------------------------------------------------------------------------------------| -->

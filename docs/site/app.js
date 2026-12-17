@@ -58,12 +58,12 @@ const WEEKEND_ACTIVITIES = [
 
 // What makes each character different, and an advice, the same as in the documentation
 const CHARACTER_NOTES = {
-  1: { differences: ["Le meilleur élève au départ : 16,2/20 de scolarité.", "Un moral fragile : 30,9 au départ, assez près du seuil de 20.", "Il ne peut pas sécher : au 4e cours séché, il perd sa bourse et sa marge.", "Le job aide à payer, mais coûte du sommeil."], advice: "Aller en cours tous les matins, alterner révisions, repos et sorties, et prendre quelques services." },
-  2: { differences: ["Le trajet : chaque cours lui coûte trois fois plus de sommeil.", "La famille compte sur elle : « Aider à la maison » remplace l'appel.", "L'argent n'est pas un problème : sa difficulté, c'est la fatigue."], advice: "Placer des « Dormir tôt » régulièrement pour compenser le trajet." },
-  3: { differences: ["Aucune contrainte : pas de titre de séjour (UE), pas de limite de travail, de l'argent qui rentre.", "Le meilleur moral du jeu : 84 au départ.", "Mais la scolarité la plus faible : 10,4/20 au départ, tout juste au-dessus du seuil."], advice: "Aller en cours et réviser dès la première semaine : elle a de la marge pour le reste." },
-  4: { differences: ["Il doit travailler : sans revenu, ses 300 € ne tiennent qu'une échéance.", "Hors UE : 3 travaux par semaine au plus.", "Titre de séjour à renouveler avant la fin de la semaine 10.", "La famille compte sur lui le soir."], advice: "2 ou 3 services par semaine, garder 75 € pour la préfecture, envoyer le dossier tôt." },
-  5: { differences: ["La langue : le cours ne lui donne que +1 en connaissances, et réviser lui coûte plus de loisirs.", "Le titre de séjour le plus urgent : fin de la semaine 6, et deux soirs de dossier.", "Un capital qui fond : −200 € toutes les 4 semaines.", "Seul, loin de sa famille : les amis comptent double."], advice: "Commencer le dossier dès la semaine 1 ou 2, aller en cours, sortir pour tenir le moral." },
-  6: { differences: ["La pression des résultats : 12/20 de scolarité au contrôle de la semaine 8, sinon la moitié de sa bourse disparaît.", "Méthodique et très assidue : 14,3/20 de scolarité au départ.", "La plus seule : vie sociale 20, moral 27,5 au départ.", "Titre de séjour avant la fin de la semaine 13."], advice: "Garder sa scolarité au-dessus de 12 jusqu'au contrôle de la semaine 8, sans négliger le moral." },
+  1: { differences: ["Le meilleur élève au départ : 16,2/20 de scolarité.", "Il vit chez ses parents, près de la fac : pas de loyer.", "Peu d'argent de côté (300 €) : un imprévu à payer pèse vite, les livraisons aident.", "La famille compte sur lui le soir : « Aider à la maison » remplace l'appel."], advice: "Aller en cours, garder du temps pour le moral, et livrer quelques repas si un imprévu vide le porte-monnaie." },
+  2: { differences: ["Le plus gros budget : 1 500 € mis de côté avec ses jobs d'été, et pas de loyer.", "Le meilleur moral au départ : 52,5.", "Une scolarité correcte (13,2/20), à entretenir en allant en cours.", "La famille compte sur elle le soir : « Aider à la maison » remplace l'appel."], advice: "Aller en cours et réviser régulièrement : l'argent n'est pas un souci, la scolarité oui." },
+  3: { differences: ["Famille d'accueil : ses parents en paient une partie, il lui reste 200 € à payer toutes les 4 semaines.", "Un job fixe le soir (45 €), sans limite d'heures : elle est citoyenne de l'UE.", "Pas de titre de séjour à renouveler.", "Une scolarité de départ juste (11,6/20), et une famille loin : ses amis d'ici comptent plus."], advice: "Prendre 1 ou 2 services par semaine pour payer la famille d'accueil, sans sacrifier les cours." },
+  4: { differences: ["La même situation qu'Elena (famille d'accueil, job fixe), mais hors UE.", "Hors UE : 3 travaux par semaine au plus, pour payer 200 € toutes les 4 semaines.", "Titre de séjour avant la fin de la semaine 10 : ses parents envoient le dossier, à lui d'aller à la préfecture (75 €).", "Loin de sa famille : ses amis d'ici comptent plus."], advice: "Aller à la préfecture tôt, garder 75 € pour le timbre fiscal, et travailler 2 soirs par semaine." },
+  5: { differences: ["Colocation : 250 € à payer toutes les 4 semaines, après l'aide au logement.", "La langue : le cours ne lui donne que +1 en connaissances, et réviser lui coûte plus de loisirs.", "Le titre de séjour le plus urgent, à faire seul : fin de la semaine 6, et deux soirs de dossier.", "Hors UE : 3 livraisons par semaine au plus, à 35 €."], advice: "Commencer le dossier dès la semaine 1, aller en cours tous les matins, et livrer 2 ou 3 repas par semaine." },
+  6: { differences: ["Colocation : 250 € à payer toutes les 4 semaines, avec seulement 500 € au départ.", "Citoyenne de l'UE : pas de titre de séjour, pas de limite de travail.", "Pas de job fixe : elle doit livrer des repas, plus souvent que tous les autres.", "Le moral le plus bas au départ (30), loin de sa famille."], advice: "Livrer 2 ou 3 repas par semaine, sortir pour tenir le moral, et aller en cours tous les matins." },
 };
 
 // Situations of the comparison, the same as in the documentation
@@ -71,51 +71,46 @@ const COMPARE_SITUATIONS = [
   {
     name: "Ne jamais travailler",
     intro: "Aucun travail ni achat du semestre, aucun imprévu payé : l'argent à la fin.",
-    results: { 1: ["140 € à la fin, sans aucune marge.", ""], 2: ["300 € : pas de loyer.", "good"], 3: ["900 € : ses parents paient.", "good"], 4: ["Défaite avant la fin : « loyer » en semaine 8.", "bad"], 5: ["325 € : les économies de ses parents fondent.", ""], 6: ["425 €, ou 75 € si sa bourse est réduite.", ""] },
+    results: { 1: ["300 € à la fin : pas de loyer.", "good"], 2: ["1 500 € à la fin : pas de loyer.", "good"], 3: ["Défaite « loyer » en semaine 12 : 200 € à payer toutes les 4 semaines.", "bad"], 4: ["Défaite « loyer » en semaine 12, préfecture payée.", "bad"], 5: ["Défaite « loyer » en semaine 12, préfecture payée.", "bad"], 6: ["Défaite « loyer » en semaine 12.", "bad"] },
   },
   {
-    name: "Sécher 4 cours",
-    intro: "Quatre matins sans cours dans le semestre.",
-    results: { 1: ["Bourse CROUS suspendue : −300 € à chaque échéance ensuite.", "bad"], 2: ["L'assiduité baisse.", ""], 3: ["L'assiduité baisse.", ""], 4: ["L'assiduité baisse.", ""], 5: ["L'assiduité baisse.", ""], 6: ["L'assiduité baisse, et le contrôle de la semaine 8 est en danger.", ""] },
-  },
-  {
-    name: "11/20 en semaine 8",
-    intro: "Une scolarité de 11/20 au contrôle de la semaine 8.",
-    results: { 1: ["Rien : le contrôle est réussi, il faut 10.", "good"], 2: ["Rien.", "good"], 3: ["Rien.", "good"], 4: ["Rien.", "good"], 5: ["Rien.", "good"], 6: ["Bourse au mérite réduite : 175 € au lieu de 350 €.", "bad"] },
+    name: "Le logement",
+    intro: "Où il vit, et ce qu'il paie toutes les 4 semaines.",
+    results: { 1: ["Chez ses parents, près de la fac : 0 €.", "good"], 2: ["Chez ses parents : 0 €.", "good"], 3: ["Famille d'accueil : 450 €, dont 250 € payés par ses parents.", ""], 4: ["Famille d'accueil : 450 €, dont 250 € payés par ses parents.", ""], 5: ["Colocation : 450 €, dont 200 € d'aide au logement.", "bad"], 6: ["Colocation : 450 €, dont 200 € d'aide au logement.", "bad"] },
   },
   {
     name: "Travailler 5 soirs",
     intro: "Vouloir travailler tous les soirs de la semaine.",
-    results: { 1: ["5 services : 225 €.", "good"], 2: ["5 livraisons : 175 €.", "good"], 3: ["5 livraisons : 175 €.", "good"], 4: ["3 au plus (hors UE) : 135 €.", "bad"], 5: ["3 livraisons au plus (hors UE) : 105 €.", "bad"], 6: ["3 livraisons au plus (hors UE) : 105 €.", "bad"] },
+    results: { 1: ["5 livraisons : 175 €.", "good"], 2: ["5 livraisons : 175 €.", "good"], 3: ["5 services : 225 €.", "good"], 4: ["3 services au plus (hors UE) : 135 €.", "bad"], 5: ["3 livraisons au plus (hors UE) : 105 €.", "bad"], 6: ["5 livraisons : 175 € (citoyenne de l'UE).", "good"] },
   },
   {
     name: "Aller en cours",
     intro: "Le même choix du matin.",
-    results: { 1: ["Connaissances +2, Assiduité +0,01, Sommeil −0,01.", ""], 2: ["Une heure de RER : Sommeil −0,03.", "bad"], 3: ["Effets normaux.", ""], 4: ["Effets normaux.", ""], 5: ["Le prof parle vite : Connaissances +1 seulement.", "bad"], 6: ["Effets normaux.", ""] },
+    results: { 1: ["Connaissances +2, Assiduité +0,01, Sommeil −0,01.", ""], 2: ["Effets normaux.", ""], 3: ["Effets normaux.", ""], 4: ["Effets normaux.", ""], 5: ["Le prof parle vite : Connaissances +1 seulement.", "bad"], 6: ["Effets normaux.", ""] },
   },
   {
     name: "Le soir en famille",
     intro: "La carte « Famille » du soir.",
-    results: { 1: ["Appeler ta famille : Vie sociale +2, Loisirs +1.", ""], 2: ["Aider à la maison : Vie sociale +2, Loisirs −1.", "bad"], 3: ["Appeler ta famille : Vie sociale +2, Loisirs +1.", ""], 4: ["Aider à la maison : Vie sociale +2, Loisirs −1.", "bad"], 5: ["Appel vidéo : Vie sociale +3, Loisirs +1, mais Sommeil −0,02 (décalage horaire).", ""], 6: ["Appel vidéo : Vie sociale +3, Loisirs +1, mais Sommeil −0,02 (décalage horaire).", ""] },
+    results: { 1: ["Aider à la maison : Vie sociale +2, Loisirs −1.", "bad"], 2: ["Aider à la maison : Vie sociale +2, Loisirs −1.", "bad"], 3: ["Appeler ta famille : Vie sociale +2, Loisirs +1.", ""], 4: ["Appeler ta famille : Vie sociale +2, Loisirs +1.", ""], 5: ["Appeler ta famille : Vie sociale +2, Loisirs +1.", ""], 6: ["Appeler ta famille : Vie sociale +2, Loisirs +1.", ""] },
   },
   {
     name: "Sortir avec des amis",
     intro: "Un verre en terrasse avec la promo, −15 €.",
-    results: { 1: ["Vie sociale +3.", ""], 2: ["Vie sociale +3.", ""], 3: ["Vie sociale +3.", ""], 4: ["Vie sociale +3.", ""], 5: ["Loin de sa famille : Vie sociale +4.", "good"], 6: ["Loin de sa famille : Vie sociale +4.", "good"] },
+    results: { 1: ["Vie sociale +3.", ""], 2: ["Vie sociale +3.", ""], 3: ["Loin de sa famille : Vie sociale +4.", "good"], 4: ["Loin de sa famille : Vie sociale +4.", "good"], 5: ["Loin de sa famille : Vie sociale +4.", "good"], 6: ["Loin de sa famille : Vie sociale +4.", "good"] },
   },
   {
     name: "Titre de séjour",
     intro: "Renouveler son titre de séjour.",
-    results: { 1: ["Pas concerné : français.", "good"], 2: ["Pas concernée : française.", "good"], 3: ["Pas concernée : citoyenne de l'UE.", "good"], 4: ["Dossier en 1 soir, préfecture avant la fin de la semaine 10.", ""], 5: ["Dossier en 2 soirs, préfecture avant la fin de la semaine 6.", "bad"], 6: ["Dossier en 1 soir, préfecture avant la fin de la semaine 13.", ""] },
+    results: { 1: ["Pas concerné : français.", "good"], 2: ["Pas concernée : française.", "good"], 3: ["Pas concernée : citoyenne de l'UE.", "good"], 4: ["Ses parents envoient le dossier en semaine 1 : à lui d'aller à la préfecture avant la fin de la semaine 10.", ""], 5: ["Seul : dossier en 2 soirs, préfecture avant la fin de la semaine 6.", "bad"], 6: ["Pas concernée : citoyenne de l'UE.", "good"] },
   },
 ];
 
 const END_CARDS = [
   { title: "Victoire", isWin: true, reason: "Semestre validé : 13,2/20 de scolarité au dernier contrôle", background: "victory", advice: "Tu as su garder l'équilibre entre tes études, ton moral et ton budget tout au long du semestre. Bravo pour cette belle gestion de ta vie d'étudiant !", when: "Tous les contrôles du vendredi réussis jusqu'à la semaine 16 (sur les deux semestres en mode année)." },
-  { title: "Défaite", reason: "Tu n'as pas pu payer ton loyer", background: "defeat_rent", advice: "Garde toujours de côté ce qui part toutes les 4 semaines. Attention aux abonnements de la boutique : ils sont prélevés en plus. Si ta bourse a été suspendue ou réduite, le jeu te le rappelle. Les petits boulots de la semaine aident à remplir la caisse.", when: "L'argent ne couvre pas un paiement des 4 semaines." },
+  { title: "Défaite", reason: "Tu n'as pas pu payer ton loyer", background: "defeat_rent", advice: "Garde toujours de côté ce qui part toutes les 4 semaines. Attention aux abonnements de la boutique : ils sont prélevés en plus. Les petits boulots de la semaine aident à remplir la caisse.", when: "L'argent ne couvre pas un paiement des 4 semaines." },
   { title: "Défaite", reason: "Ta santé mentale a lâché", background: "defeat_depression", still: true, advice: "Ton moral dépend de ta vie sociale et de tes loisirs, multipliés par ton sommeil. Ne sacrifie pas tes nuits pour réviser et garde du temps pour tes amis et pour souffler. Et dans la vraie vie, si ça ne va pas, parles-en à un proche ou au service de santé de ta fac.", when: "Le moral passe sous 20, à n'importe quel moment." },
   { title: "Défaite", reason: "Au contrôle de la semaine 4, ta scolarité était de 8,1/20 : il fallait au moins 10/20", background: "defeat_school", advice: "Ta scolarité dépend de tes connaissances, multipliées par ta méthodologie et ton assiduité. Chaque semaine, on oublie une partie de ce qu'on a appris : aller en cours et réviser régulièrement la font remonter avant le contrôle du vendredi.", when: "La scolarité est sous 10/20 au contrôle d'un vendredi." },
-  { title: "Défaite", reason: "Ton titre de séjour n'a pas été renouvelé à temps : tu as reçu une OQTF", background: "defeat_oqtf", advice: "Le renouvellement se fait en deux étapes : un dossier en ligne sur le site de l'ANEF, puis un rendez-vous à la préfecture au moins une semaine après. Commence dès le début du semestre et garde de quoi payer le timbre fiscal. Dans la vraie vie, la demande se fait 2 à 4 mois avant la fin du titre, et le service international de ta fac ou une association peuvent t'aider.", when: "Le titre de séjour n'est pas renouvelé à la fin de la semaine limite (Diego 6, Moussa 10, Linh 13)." },
+  { title: "Défaite", reason: "Ton titre de séjour n'a pas été renouvelé à temps : tu as reçu une OQTF", background: "defeat_oqtf", advice: "Le renouvellement se fait en deux étapes : un dossier en ligne sur le site de l'ANEF, puis un rendez-vous à la préfecture au moins une semaine après. Commence dès le début du semestre et garde de quoi payer le timbre fiscal. Dans la vraie vie, la demande se fait 2 à 4 mois avant la fin du titre, et le service international de ta fac ou une association peuvent t'aider.", when: "Le titre de séjour n'est pas renouvelé à la fin de la semaine limite (Diego 6, Moussa 10)." },
 ];
 
 const characters = GAME_DATA.characters;
@@ -187,6 +182,8 @@ function isMet(type, character, state) {
     case "PAYS_OWN_RENT": return character.rentPayer === 0;
     case "RENT_PAID_BY_PARENTS": return character.rentPayer === 1;
     case "LIVES_WITH_PARENTS": return character.rentPayer === 2;
+    case "LIVES_IN_HOST_FAMILY": return character.rentPayer === 3;
+    case "PERMIT_FILE_BY_PARENTS": return character.permitFileByParentsWeek > 0;
     case "HAS_JOB": return character.hasJob;
     case "HAS_CROUS_SCHOLARSHIP": return character.scholarship === 1;
     case "HAS_MERIT_SCHOLARSHIP": return character.scholarship === 2;
@@ -239,6 +236,7 @@ function permitReason(step, character, state) {
   if (state.isPermitRenewed) return "Ton titre de séjour est déjà renouvelé.";
   if (step === 1 && state.fileWeek > 0) return "Ton dossier est déjà envoyé.";
   if (step === 2) {
+    if (state.fileWeek === 0 && character.permitFileByParentsWeek > 0) return "Tes parents n'ont pas encore envoyé ton dossier en ligne.";
     if (state.fileWeek === 0 && state.fileEvenings > 0) {
       return "Termine d'abord ton dossier en ligne (" + state.fileEvenings + "/" + permitFileEvenings(character) + " soirs).";
     }
@@ -300,7 +298,7 @@ function mood(stats) {
 }
 
 function scholarshipName(character, state) {
-  let name = character.scholarship === 1 ? "Bourse CROUS" : "Bourse au mérite";
+  let name = character.scholarship === 1 ? "Bourse CROUS" : character.scholarship === 2 ? "Bourse au mérite" : "Aide au logement (CAF)";
   if (state && state.isSuspended) name += " (suspendue)";
   else if (state && state.isReduced) name += " (réduite)";
   return name;
@@ -312,13 +310,14 @@ function monthlyLines(character, state) {
   if (character.rentPayer === 0) lines.push(["Loyer", -character.rent]);
   if (character.rentPayer === 1) lines.push(["Loyer", -character.rent], ["Loyer payé par tes parents", character.rent]);
   if (character.rentPayer === 2) lines.push(character.rent > 0 ? ["Participation à la maison", -character.rent] : ["Loyer (chez tes parents)", 0]);
+  if (character.rentPayer === 3) lines.push(["Famille d'accueil", -character.rent]);
   if (character.scholarshipAmount > 0) {
     let amount = character.scholarshipAmount;
     if (state && state.isSuspended) amount = 0;
     else if (state && state.isReduced) amount = Math.round(amount * RULES.MERIT_REDUCED_RATE);
     lines.push([scholarshipName(character, state), amount]);
   }
-  if (character.familySupport > 0) lines.push(["Virement de tes parents", character.familySupport]);
+  if (character.familySupport > 0) lines.push([character.rentPayer === 3 ? "Part payée par tes parents" : "Virement de tes parents", character.familySupport]);
   return lines;
 }
 
@@ -331,13 +330,17 @@ function rulesOf(character) {
   const rules = [];
   if (character.rentPayer === 1) rules.push("Tes parents paient ton loyer : travailler n'est pas une obligation.");
   if (character.rentPayer === 2) rules.push("Tu vis en famille : le soir, on compte aussi sur toi.");
-  if (character.hasJob) rules.push("Job du soir : " + RULES.JOB_PAY + " € par service.");
+  if (character.rentPayer === 3) rules.push("Famille d'accueil : tes parents en paient une partie, le reste est pour toi.");
+  if (character.scholarship === 3) rules.push("Colocation : l'aide au logement paie une partie du loyer, le reste est pour toi.");
+  if (character.hasJob) rules.push("Job fixe le soir : " + RULES.JOB_PAY + " € par service.");
   if (character.nationality === 2) rules.push("Hors UE : " + RULES.MAX_WORK_SLOTS + " travaux au plus par semaine.");
   if (character.scholarship === 1) rules.push("Bourse CROUS : suspendue jusqu'à la fin du semestre au " + RULES.CROUS_MAX_ABSENCES + "e cours séché.");
   if (character.scholarship === 2) rules.push("Bourse au mérite : " + RULES.MERIT_MIN_SCORE + "/20 de scolarité exigée au contrôle de la semaine " + RULES.MERIT_REVIEW_WEEK + ", sinon elle baisse de moitié.");
   if (character.hasLongCommute) rules.push("Une heure de trajet : chaque cours te coûte du sommeil.");
   if (character.isLearningFrench) rules.push("Tu apprends le français : réviser et remplir des papiers te prend plus de temps.");
-  if (character.permitWeek > 0) {
+  if (character.permitWeek > 0 && character.permitFileByParentsWeek > 0) {
+    rules.push("Titre de séjour : il expire fin semaine " + character.permitWeek + ". Tes parents envoient ton dossier en ligne en semaine " + character.permitFileByParentsWeek + " : à toi d'aller à la préfecture un matin, une semaine après au moins (" + RULES.PREFECTURE_PRICE + " €). Sinon, OQTF.");
+  } else if (character.permitWeek > 0) {
     rules.push("Titre de séjour : il expire fin semaine " + character.permitWeek + ". Dossier en ligne (" + (character.isLearningFrench ? "deux soirs" : "un soir") + "), puis préfecture un matin, une semaine après au moins (" + RULES.PREFECTURE_PRICE + " €). Sinon, OQTF.");
   } else if (character.nationality === 1) {
     rules.push("Citoyens de l'UE : pas de titre de séjour à renouveler.");
@@ -601,7 +604,7 @@ function renderWeek(day) {
   const detail = document.getElementById("day-detail");
   if (day >= 5) {
     detail.innerHTML = '<div class="column"><div class="moment-title">Le week-end</div><p>Une activité dans la chambre, qui termine le week-end : <span class="tip">Réviser</span>, <span class="tip">Sortir</span> ou <span class="tip">Se reposer</span>. Avant, on peut passer à la <span class="tip">boutique</span> (ordinateur) et voir ses <span class="tip">résultats</span> (tableau).</p></div>'
-      + '<div class="column"><div class="moment-title">Entre deux semaines</div><ol style="margin:0;padding-left:20px;font-size:14px"><li>Toutes les 4 semaines : paiement (sinon défaite « loyer »).</li><li>Semaine 8 : contrôle de la bourse au mérite.</li><li>Date limite du titre de séjour (sinon OQTF).</li><li>Après la semaine 16 : victoire (ou second semestre en mode année).</li><li>Le temps efface un peu les stats, puis le moral est vérifié.</li><li>Nouvelle semaine, nouveaux objets en boutique.</li></ol></div>';
+      + '<div class="column"><div class="moment-title">Entre deux semaines</div><ol style="margin:0;padding-left:20px;font-size:14px"><li>Toutes les 4 semaines : paiement (sinon défaite « loyer »).</li><li>Date limite du titre de séjour (sinon OQTF).</li><li>Après la semaine 16 : victoire (ou second semestre en mode année).</li><li>Le temps efface un peu les stats, puis le moral est vérifié.</li><li>Nouvelle semaine, nouveaux objets en boutique.</li></ol></div>';
     return;
   }
   const morning = '<div class="column"><div class="moment-title">' + DAY_NAMES[day] + " matin</div>" + chips("morning")
@@ -734,6 +737,11 @@ function startTrialWeek() {
   trial.isTestDone = false;
   trial.weekLog = [];
   state.workSlots = 0;
+  // Like check_permit_file_by_parents() of the game: on the chosen week, the parents send the online file
+  if (trial.character.permitFileByParentsWeek > 0 && state.fileWeek === 0 && state.week >= trial.character.permitFileByParentsWeek) {
+    state.fileWeek = state.week;
+    trial.log.unshift("S" + state.week + " · Tes parents ont envoyé ton dossier en ligne.");
+  }
   const slots = [...Array(10).keys()].sort(() => Math.random() - 0.5);
   trial.imprevuSlots = slots.slice(0, RULES.IMPREVUS_PER_WEEK);
   showTrialStep();
@@ -877,7 +885,8 @@ function trialHud() {
     else {
       const left = character.permitWeek - state.week;
       const color = left <= 0 ? "var(--red-pen)" : left <= 2 ? "#d97309" : "var(--green-pen)";
-      const step = state.fileWeek === 0
+      const step = state.fileWeek === 0 && character.permitFileByParentsWeek > 0 ? "dossier (tes parents)"
+        : state.fileWeek === 0
         ? "dossier en ligne" + (permitFileEvenings(character) > 1 ? " " + state.fileEvenings + "/" + permitFileEvenings(character) : "")
         : state.week < state.fileWeek + 1 ? "préfecture sem. " + (state.fileWeek + 1) : "préfecture";
       situation += 'Titre de séjour : <span style="color:' + color + '">' + (left <= 0 ? "cette semaine" : "fin sem. " + character.permitWeek) + "</span><br>À faire : " + step + "<br>";
@@ -1079,6 +1088,7 @@ function variantLabel(variant, view) {
   const labels = {
     HAS_LONG_COMMUTE: "trajet", IS_LEARNING_FRENCH: "langue", IS_FAMILY_ABROAD: "famille au loin",
     LIVES_WITH_PARENTS: "chez ses parents", HAS_CROUS_SCHOLARSHIP: "CROUS", HAS_WORK_LIMIT: "hors UE",
+    LIVES_IN_HOST_FAMILY: "famille d'accueil",
   };
   return variant.name ? view.name : labels[variant.condition] || "variante";
 }
@@ -1094,6 +1104,11 @@ function renderMatrix() {
       const missing = (choice.conditions || []).find((condition) => condition !== "CAN_WORK_MORE" && !isMet(condition, character, state));
       if (missing) {
         html += '<td class="no">⛔ ' + escapeHtml(missingReason(missing, character).replace(/\.$/, "")) + "</td>";
+        continue;
+      }
+      // A choice of the evening only, removed for this character: the online file that the parents send
+      if (!choice.morning && (choice.eveningHiddenConditions || []).some((condition) => isMet(condition, character, state))) {
+        html += '<td class="no">⛔ ' + (choice.permitStep === 1 ? "fait par ses parents" : "pas pour lui") + "</td>";
         continue;
       }
       const view = viewChoice(choice, character, state);
@@ -1244,14 +1259,17 @@ function renderPermit() {
     for (let week = 1; week <= RULES.SEMESTER_WEEKS; week += 1) {
       let content = "S" + week;
       let type = "";
-      if (week === character.permitWeek - 1) { type = "file"; content = "dossier"; }
+      const fileWeek = character.permitFileByParentsWeek > 0 ? character.permitFileByParentsWeek : character.permitWeek - 1;
+      if (week === fileWeek) { type = "file"; content = character.permitFileByParentsWeek > 0 ? "parents" : "dossier"; }
       if (week === character.permitWeek) { type = "deadline"; content = "préf."; }
       if (week > character.permitWeek) type = "after";
       cells += '<div class="' + type + '" style="' + (type ? "" : "color:var(--soft-text)") + '">' + content + "</div>";
     }
     return '<div class="permit-row"><div class="who"><img class="pixel" src="' + portrait(character) + '" alt="">' + character.name + '</div><div class="permit-weeks">' + cells
-      + '</div></div><p class="soft" style="margin:-12px 0 24px 146px;font-size:12.5px">' + (character.isLearningFrench ? "Deux soirs de dossier en français. " : "Un soir de dossier. ")
-      + "Au plus tard : dossier fini en semaine " + (character.permitWeek - 1) + ", préfecture un matin de la semaine " + character.permitWeek + ".</p>";
+      + '</div></div><p class="soft" style="margin:-12px 0 24px 146px;font-size:12.5px">' + (character.permitFileByParentsWeek > 0
+        ? "Ses parents envoient le dossier en semaine " + character.permitFileByParentsWeek + " : préfecture un matin entre la semaine " + (character.permitFileByParentsWeek + RULES.PERMIT_DELAY_WEEKS) + " et la semaine " + character.permitWeek + ".</p>"
+        : (character.isLearningFrench ? "Deux soirs de dossier en français. " : "Un soir de dossier. ")
+          + "Au plus tard : dossier fini en semaine " + (character.permitWeek - 1) + ", préfecture un matin de la semaine " + character.permitWeek + ".</p>");
   });
   document.getElementById("permit-timeline").innerHTML = rows.join("");
 }
