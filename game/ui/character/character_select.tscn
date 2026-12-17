@@ -211,13 +211,28 @@ text = "Statistiques"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MobilityLabel" type="Label" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer"]
+[node name="ProfileRow" type="HBoxContainer" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="MobilityLabel" type="Label" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer/ProfileRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
 theme_override_fonts/font = ExtResource("3_6hupj")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
+
+[node name="FlagIcon" type="TextureRect" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer/ProfileRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 42)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 0
+mouse_default_cursor_shape = 16
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ScoresPanel" type="VBoxContainer" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer"]
 unique_name_in_owner = true
@@ -234,6 +249,23 @@ stat_bar_height = 20.0
 row_spacing = 14
 section_spacing = 30
 animate_bars = true
+
+[node name="MoneyRow" type="HBoxContainer" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="MoneyTitleLabel" type="Label" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer/MoneyRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "Argent au départ :"
+
+[node name="MoneyLabel" type="Label" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer/MoneyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 28
 
 [node name="BottomSpacer" type="Control" parent="MainMargin/MainContainer/TopSection/StatsPanel/StatsContainer" unique_id=904417532]
 layout_mode = 2

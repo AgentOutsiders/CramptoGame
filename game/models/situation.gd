@@ -25,6 +25,9 @@ enum Type {
 	HAS_WORK_LIMIT,
 	# The character can still work this week
 	CAN_WORK_MORE,
+	LIVES_IN_HOST_FAMILY,
+	# The parents send the online file of the residence permit for the character
+	PERMIT_FILE_BY_PARENTS,
 }
 
 # Nationality of a character, the same order as in CharacterData
@@ -36,6 +39,7 @@ const NATIONALITY_OUTSIDE_EU: int = 2
 const RENT_PAID_BY_SELF: int = 0
 const RENT_PAID_BY_PARENTS_VALUE: int = 1
 const RENT_LIVES_WITH_PARENTS: int = 2
+const RENT_HOST_FAMILY: int = 3
 
 
 # True when the situation is true for the chosen character right now
@@ -58,6 +62,10 @@ static func is_met(type: Type) -> bool:
 			return character.rent_payer == RENT_PAID_BY_PARENTS_VALUE
 		Type.LIVES_WITH_PARENTS:
 			return character.rent_payer == RENT_LIVES_WITH_PARENTS
+		Type.LIVES_IN_HOST_FAMILY:
+			return character.rent_payer == RENT_HOST_FAMILY
+		Type.PERMIT_FILE_BY_PARENTS:
+			return character.permit_file_by_parents_week > 0
 		Type.HAS_JOB:
 			return character.has_job
 		Type.HAS_CROUS_SCHOLARSHIP:

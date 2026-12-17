@@ -21,14 +21,19 @@ const PREVIEW_ZOOM: int = 6
 # Number of different paper images for the thumbnails
 const THUMBNAIL_COUNT: int = 3
 
-# Number of characters, their files are character1.tres to character6.tres
-const CHARACTER_COUNT: int = 6
+# Numbers of the character files (character1.tres to character6.tres), in the order of the thumbnails
+# Linh (6) comes before Diego (5)
+const CHARACTER_ORDER: Array[int] = [1, 2, 3, 4, 6, 5]
 
 # Extra space between two groups of thumbnails with a different mobility
 const GROUP_GAP: float = 40.0
 
 # Names of the three mobility profiles, in the same order as in CharacterData
 const MOBILITY_NAMES: Array[String] = ["Natif", "Mobilité pré-bac", "Mobilité post-bac"]
+
+# Flag shown next to the profile: the European Union, crossed out for the characters from outside the EU
+const EU_FLAG: Texture2D = preload("res://assets/ui/flags/eu.png")
+const NON_EU_FLAG: Texture2D = preload("res://assets/ui/flags/eu_crossed.png")
 
 # Colors of the thumbnail paper when selected and when hovered
 const SELECTED_PAPER_COLOR: Color = Color(0.82, 0.82, 0.82)
@@ -38,8 +43,10 @@ const HOVERED_PAPER_COLOR: Color = Color(0.92, 0.92, 0.9)
 @onready var character_preview: TextureRect = %CharacterPreview
 @onready var character_name_label: Label = %CharacterNameLabel
 @onready var mobility_label: Label = %MobilityLabel
+@onready var flag_icon: TextureRect = %FlagIcon
 @onready var character_description: Label = %CharacterDescription
 @onready var scores_panel: ScoresPanel = %ScoresPanel
+@onready var money_label: Label = %MoneyLabel
 @onready var thumbnail_row: HBoxContainer = %ThumbnailRow
 @onready var back_button: Button = %BackButton
 @onready var confirm_button: Button = %ConfirmButton
@@ -111,7 +118,7 @@ func _process(delta: float) -> void:
 
 # Loads the characters from their .tres files, they are sorted by mobility
 func load_characters() -> void:
-	for i in range(1, CHARACTER_COUNT + 1):
+	for i in CHARACTER_ORDER:
 		characters.append(load("res://data/character/character" + str(i) + ".tres"))
 
 
@@ -184,11 +191,28 @@ func select_character(index: int) -> void:
 	set_idle_frames(character.idle_sheet)
 	character_name_label.text = character.character_name
 	mobility_label.text = "Profil : " + MOBILITY_NAMES[character.mobility]
+	show_flag(character)
 	character_description.text = character.description
 	animate_preview()
 
 	# We show the two scores of the character with the stats used to compute them, the bars move to the new values
 	scores_panel.set_values(GameManager.make_start_stats(character))
+	# The money at the start, the briefing then shows what is paid and earned every 4 weeks
+	money_label.text = "%d\u00a0€" % character.starting_money
+
+
+# Shows the flag of the European Union, crossed out outside the EU, and explains it on hover
+func show_flag(character: CharacterData) -> void:
+	match character.nationality:
+		Situation.NATIONALITY_OUTSIDE_EU:
+			flag_icon.texture = NON_EU_FLAG
+			flag_icon.tooltip_text = "Hors Union européenne.\nTitre de séjour à renouveler, %d travaux par semaine au plus." % GameManager.MAX_WORK_SLOTS_PER_WEEK
+		Situation.NATIONALITY_EU:
+			flag_icon.texture = EU_FLAG
+			flag_icon.tooltip_text = "Citoyenneté de l'Union européenne.\nPas de titre de séjour, pas de limite de travail."
+		_:
+			flag_icon.texture = EU_FLAG
+			flag_icon.tooltip_text = "Nationalité française, donc citoyenneté de l'Union européenne.\nPas de titre de séjour, pas de limite de travail."
 
 
 # Makes the preview appear with a short fade

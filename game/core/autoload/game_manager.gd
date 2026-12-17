@@ -211,6 +211,7 @@ func start_week() -> void:
 	classes_skipped_this_week = 0
 	work_slots_this_week = 0
 	is_test_done_this_week = false
+	check_permit_file_by_parents()
 
 	imprevu_slots.clear()
 	var slots: Array[int] = []
@@ -493,13 +494,18 @@ func get_situation_lines(character: CharacterData, is_game_state: bool) -> Array
 				lines.append(["Participation à la maison", -character.rent_amount])
 			else:
 				lines.append(["Loyer (chez tes parents)", 0])
+		Situation.RENT_HOST_FAMILY:
+			lines.append(["Famille d'accueil", -character.rent_amount])
 	if character.scholarship_amount > 0:
 		if is_game_state:
 			lines.append([get_scholarship_name(), get_scholarship_payment()])
 		else:
 			lines.append([get_scholarship_name_of(character), character.scholarship_amount])
 	if character.family_support > 0:
-		lines.append(["Virement de tes parents", character.family_support])
+		if character.rent_payer == Situation.RENT_HOST_FAMILY:
+			lines.append(["Part payée par tes parents", character.family_support])
+		else:
+			lines.append(["Virement de tes parents", character.family_support])
 	return lines
 
 
@@ -527,6 +533,8 @@ func get_scholarship_name_of(character: CharacterData) -> String:
 		return "Bourse CROUS"
 	if character != null and character.scholarship == CharacterData.SCHOLARSHIP_MERIT:
 		return "Bourse au mérite"
+	if character != null and character.scholarship == CharacterData.SCHOLARSHIP_HOUSING:
+		return "Aide au logement (CAF)"
 	return "Bourse"
 
 
@@ -753,6 +761,18 @@ func get_permit_deadline_week() -> int:
 	return selected_character.residence_permit_week
 
 
+# True when the parents send the online file of the residence permit for the chosen character
+func is_permit_file_by_parents() -> bool:
+	return needs_residence_permit() and selected_character.permit_file_by_parents_week > 0
+
+
+# On the week chosen in the character data, the parents send the online file: the prefecture opens a week later
+func check_permit_file_by_parents() -> void:
+	if current_semester == 1 and is_permit_file_by_parents() and permit_file_week == 0 \
+			and current_week >= selected_character.permit_file_by_parents_week:
+		permit_file_week = current_week
+
+
 # True when the residence permit still has to be renewed
 func is_permit_pending() -> bool:
 	return needs_residence_permit() and not is_permit_renewed
@@ -774,6 +794,8 @@ func get_permit_locked_reason(step: int) -> String:
 	if step == Choice.PERMIT_STEP_FILE and permit_file_week > 0:
 		return "Ton dossier est déjà envoyé."
 	if step == Choice.PERMIT_STEP_APPOINTMENT:
+		if permit_file_week == 0 and is_permit_file_by_parents():
+			return "Tes parents n'ont pas encore envoyé ton dossier en ligne."
 		if permit_file_week == 0 and permit_file_evenings > 0:
 			return "Termine d'abord ton dossier en ligne (%d/%d soirs)." % [permit_file_evenings, get_permit_file_evenings()]
 		if permit_file_week == 0:

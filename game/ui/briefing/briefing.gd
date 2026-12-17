@@ -234,9 +234,13 @@ func _get_rules_text(character: CharacterData) -> String:
 		rules.append("Tes parents paient ton loyer : travailler n'est pas une obligation.")
 	elif character.rent_payer == Situation.RENT_LIVES_WITH_PARENTS:
 		rules.append("Tu vis en famille : le soir, on compte aussi sur toi.")
+	elif character.rent_payer == Situation.RENT_HOST_FAMILY:
+		rules.append("Famille d'accueil : tes parents en paient une partie, le reste est pour toi.")
+	if character.scholarship == CharacterData.SCHOLARSHIP_HOUSING:
+		rules.append("Colocation : l'aide au logement paie une partie du loyer, le reste est pour toi.")
 	if character.has_job:
 		var pay: int = (load(JOB_CHOICE_PATH) as Choice).get_money_impact()
-		rules.append("Job du soir : %d € par service." % pay)
+		rules.append("Job fixe le soir : %d € par service." % pay)
 	if character.nationality == Situation.NATIONALITY_OUTSIDE_EU:
 		rules.append("Hors UE : %d travaux au plus par semaine." % GameManager.MAX_WORK_SLOTS_PER_WEEK)
 	if character.scholarship == CharacterData.SCHOLARSHIP_CROUS:
@@ -248,7 +252,12 @@ func _get_rules_text(character: CharacterData) -> String:
 		rules.append("Une heure de trajet : chaque cours te coûte du sommeil.")
 	if character.is_learning_french:
 		rules.append("Tu apprends le français : réviser et remplir des papiers te prend plus de temps.")
-	if character.residence_permit_week > 0:
+	if character.residence_permit_week > 0 and character.permit_file_by_parents_week > 0:
+		var price: int = -(load(APPOINTMENT_CHOICE_PATH) as Choice).get_money_impact()
+		rules.append(("Titre de séjour : il expire fin semaine %d. Tes parents envoient ton dossier en ligne en semaine %d : "
+			+ "à toi d'aller à la préfecture un matin, une semaine après au moins (%d\u00a0€). Sinon, OQTF.") % [
+				character.residence_permit_week, character.permit_file_by_parents_week, price])
+	elif character.residence_permit_week > 0:
 		var price: int = -(load(APPOINTMENT_CHOICE_PATH) as Choice).get_money_impact()
 		var evenings: String = "deux soirs" if character.is_learning_french else "un soir"
 		rules.append(("Titre de séjour : il expire fin semaine %d. Dossier en ligne (%s), "

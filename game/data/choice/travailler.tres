@@ -17,7 +17,7 @@ _flat_bonus = -1
 [sub_resource type="Resource" id="Resource_33cn8"]
 script = ExtResource("2_eah4k")
 _condition = 8
-_explanation = "La bourse ne suffit pas : ton job du soir paie le reste."
+_explanation = "La bourse ne suffit pas : ton job fixe du soir paie le reste."
 
 [sub_resource type="Resource" id="Resource_xl6kd"]
 script = ExtResource("2_eah4k")
@@ -27,12 +27,12 @@ _explanation = "Hors UE : tes heures de travail sont limitées par la loi."
 [resource]
 script = ExtResource("3_4jeiy")
 _name = "Faire ton service"
-_description = "Ton job du soir, jusqu'à la fermeture."
+_description = "Ton job fixe du soir, jusqu'à la fermeture."
 _money_impact = 45
 _stats_modifiers = Array[ExtResource("1_mxs04")]([SubResource("Resource_36m1a"), SubResource("Resource_oe4r2")])
 _category = 3
 _moments = 2
 _order = 14
 _conditions = Array[int]([7, 14])
-_explanation = "Ton job paie une partie de tes dépenses."
+_explanation = "Ton job fixe paie une partie de tes dépenses."
 _variants = Array[ExtResource("2_eah4k")]([SubResource("Resource_33cn8"), SubResource("Resource_xl6kd")])

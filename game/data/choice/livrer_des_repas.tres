@@ -29,6 +29,11 @@ script = ExtResource("2_tqwfp")
 _condition = 6
 _explanation = "Tu vis chez tes parents : cet argent est un plus, pas une obligation."
 
+[sub_resource type="Resource" id="Resource_hostf"]
+script = ExtResource("2_tqwfp")
+_condition = 15
+_explanation = "Tes parents ne paient qu'une partie de ta famille d'accueil : le reste, c'est toi qui le paies."
+
 [resource]
 script = ExtResource("3_rner2")
 _name = "Livrer des repas"
@@ -41,4 +46,4 @@ _order = 15
 _conditions = Array[int]([14])
 _evening_hidden_conditions = Array[int]([7])
 _explanation = "Un peu d'argent en plus, au prix de ta fatigue."
-_variants = Array[ExtResource("2_tqwfp")]([SubResource("Resource_l1y5a"), SubResource("Resource_itv4n"), SubResource("Resource_ho4mk")])
+_variants = Array[ExtResource("2_tqwfp")]([SubResource("Resource_l1y5a"), SubResource("Resource_itv4n"), SubResource("Resource_ho4mk"), SubResource("Resource_hostf")])

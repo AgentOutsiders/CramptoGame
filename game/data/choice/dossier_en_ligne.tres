@@ -35,6 +35,7 @@ _category = 4
 _moments = 2
 _order = 16
 _conditions = Array[int]([1])
+_evening_hidden_conditions = Array[int]([16])
 _explanation = "C'est la première étape pour renouveler ton titre de séjour. Le rendez-vous à la préfecture vient au moins une semaine après."
 _permit_step = 1
 _variants = Array[ExtResource("2_t1jh7")]([SubResource("Resource_yhqjd")])

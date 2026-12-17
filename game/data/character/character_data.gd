@@ -37,15 +37,18 @@ class_name CharacterData
 const SCHOLARSHIP_NONE: int = 0
 const SCHOLARSHIP_CROUS: int = 1
 const SCHOLARSHIP_MERIT: int = 2
+const SCHOLARSHIP_HOUSING: int = 3
 
 # Students from outside the European Union need a residence permit and can only work a limited number of hours
 @export_enum("Française", "Citoyen de l'UE", "Hors UE") var nationality: int = 0
-# Who pays the rent: the character, their parents, or nobody because they live with their parents
-@export_enum("Lui-même", "Ses parents", "Vit chez ses parents") var rent_payer: int = 0
+# Who pays the rent: the character, their parents, nobody because they live with their parents,
+# or the character with the help of their parents because they live in a host family
+@export_enum("Lui-même", "Ses parents", "Vit chez ses parents", "Famille d'accueil") var rent_payer: int = 0
 # The character has a regular job in the evening
 @export var has_job: bool = false
 # CROUS grant: lost when the character skips too many classes. Merit grant: asks for good grades
-@export_enum("Aucune", "Bourse CROUS", "Bourse au mérite") var scholarship: int = 0
+# Housing help: public help for the rent of a student flat, without any condition
+@export_enum("Aucune", "Bourse CROUS", "Bourse au mérite", "Aide au logement") var scholarship: int = 0
 @export var is_learning_french: bool = false
 @export var is_family_abroad: bool = false
 # The character lives far from the university, the trip takes a lot of time
@@ -53,6 +56,9 @@ const SCHOLARSHIP_MERIT: int = 2
 # Week of the first semester where the residence permit expires, 0 when the character does not need one
 # Before the end of this week, the player must send the online file, then go to the prefecture
 @export var residence_permit_week: int = 0
+# Week of the first semester where the parents send the online file of the residence permit for the character
+# 0 when the character must do it alone. Once it is sent, only the prefecture is left
+@export var permit_file_by_parents_week: int = 0
 
 @export_group("Money")
 
@@ -63,7 +69,9 @@ const SCHOLARSHIP_MERIT: int = 2
 @export var rent_amount: int = 0
 # Grant received every 4 weeks (see scholarship): 0 without a grant
 # TODO à vérifier : en 2025-2026, la bourse CROUS va d'environ 1 450 € à 6 300 € par an selon l'échelon, versée sur 10 mois.
-# Les 260 € d'Antoine correspondent à un échelon moyen
+# TODO à vérifier : l'aide au logement de la CAF (APL) d'un étudiant en colocation est souvent de 100 à 200 € par mois.
+# Les 200 € de Diego et Linh sont en haut de cette fourchette
 @export var scholarship_amount: int = 0
 # Money sent by the parents every 4 weeks, on top of the rent they may pay
+# In a host family, it is the part of the host family that the parents pay
 @export var family_support: int = 0

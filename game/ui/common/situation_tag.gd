@@ -56,6 +56,8 @@ func _show_permit() -> void:
 
 # Next step of the renewal, as written on the tag
 func _get_next_step_text() -> String:
+	if GameManager.permit_file_week == 0 and GameManager.is_permit_file_by_parents():
+		return "dossier (tes parents)"
 	if GameManager.permit_file_week == 0:
 		var needed: int = GameManager.get_permit_file_evenings()
 		if needed > 1:
@@ -130,6 +132,10 @@ func _add_permit_lines(box: VBoxContainer) -> void:
 	if not is_file_sent and needed > 1:
 		file_text = "%d/%d soirs" % [GameManager.permit_file_evenings, needed]
 	var evenings_text: String = "le soir" if needed == 1 else "%d soirs" % needed
+	if GameManager.is_permit_file_by_parents():
+		evenings_text = "fait par tes parents"
+		if not is_file_sent:
+			file_text = "en cours"
 	box.add_child(_make_line("  1. Dossier en ligne (%s) : %s" % [evenings_text, file_text],
 		DONE_COLOR if is_file_sent else TODO_COLOR))
 	var appointment_text: String = "à faire"
