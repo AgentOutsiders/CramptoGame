@@ -84,7 +84,7 @@ Le jeu a deux modes. Le mode semestre demande de réussir le premier semestre, d
 ### Les technologies : 
 
 <p align="justify">
-Le jeu est développé avec le moteur Godot, en GDScript. Les fonds animés changent avec les saisons, et la couleur du surligneur des menus se choisit dans les paramètres. Le code utilise aussi des structures de données écrites à la main : une pile, une file, une liste chaînée, un tas et une table de hachage. Par exemple, les imprévus de la semaine sont rangés dans une file.
+Le jeu est développé avec le moteur Godot, en GDScript. Les fonds animés changent avec les saisons, et la couleur du surligneur des menus se choisit dans les paramètres.
 </p>
 
 | Technologie | Usage |
@@ -218,8 +218,7 @@ cramptogame/
 │   │   ├── sounds/              # Effets sonores
 │   │   └── ui/                  # Papier, surligneurs, icônes, drapeaux, tutoriel et thème
 │   ├── core/
-│   │   ├── autoload/            # Scripts globaux GameManager, AudioManager et Highlighter
-│   │   └── containers/          # Pile, file, liste chaînée, tas et table de hachage
+│   │   └── autoload/            # Scripts globaux GameManager, AudioManager et Highlighter
 │   ├── data/                    # Personnages, choix du jour, imprévus et objets
 │   ├── models/                  # Classes de données comme Choice, Event, Situation ou Item
 │   ├── ui/                      # Un dossier par écran, et ui/common pour les éléments partagés
