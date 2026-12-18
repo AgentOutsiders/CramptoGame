@@ -18,7 +18,7 @@
 10. [Les six personnages](#10-les-six-personnages)
 11. [Les personnages comparés](#11-les-personnages-comparés)
 12. [L'équilibrage](#12-léquilibrage)
-13. [Les règles tirées du réel (« TODO à vérifier »)](#13-les-règles-tirées-du-réel-todo-à-vérifier)
+13. [Les règles tirées du réel](#13-les-règles-tirées-du-réel)
 14. [Limites et pistes](#14-limites-et-pistes)
 15. [Annexe A — Documentation technique](#annexe-a-documentation-technique)
 16. [Annexe B — Glossaire](#annexe-b-glossaire)
@@ -71,7 +71,7 @@ La refonte de décembre 2026 suit les retours de l'enseignant. Les grandes diff�
 | Des personnages qui diffèrent surtout par leurs stats | Des personnages qui diffèrent par leur **situation** : logement, aide des parents, job, titre de séjour, langue |
 | Des événements propres à chaque personnage | **32 imprévus** communs, tirés au hasard (2 par semaine) ; la personnalisation passe par les choix du jour |
 | Un mode infini | Un **mode année** (deux semestres à la suite) |
-| — | Les règles tirées du réel sont signalées dans le code par **`TODO à vérifier`** |
+| — | Les règles tirées du réel sont expliquées dans les commentaires du code, avec leur source (voir 13) |
 
 Le week-end n'a pas changé.
 
@@ -456,7 +456,7 @@ Le week-end se passe dans la chambre du personnage. Le décor de la fenêtre sui
 | L'ordinateur | **Boutique** | Ouvre la boutique | Non |
 | Le tableau | **Mes résultats** | Ouvre la fenêtre des stats | Non |
 
-La carte d'une activité montre aussi le **moral avant → après** et la **scolarité avant → après** (en rouge si elle passerait sous 10/20). Réviser le week-end rapporte moins qu'une révision du soir : il n'y a pas de bonus de méthodologie.
+La carte d'une activité montre aussi le **moral** et la **scolarité** de maintenant et du **lundi suivant**. Le moral passe en rouge s'il tombe sous 20, car la dépression se vérifie le lundi. La scolarité reste blanche, car le contrôle n'a lieu que le vendredi : le joueur a toute la semaine pour la remonter. Les valeurs du lundi comptent l'activité **et** la baisse de chaque semaine : les connaissances non révisées s'oublient, donc la scolarité peut baisser même après « Sortir ». La dernière semaine, la partie se termine juste après l'activité : la carte montre alors les valeurs après l'activité, sans baisse. Réviser le week-end rapporte moins qu'une révision du soir : il n'y a pas de bonus de méthodologie.
 
 ### 7.2 La boutique
 
@@ -870,11 +870,11 @@ Le week-end, les styles sérieux et équilibré sortent si le moral est sous 35,
 
 ---
 
-## 13. Les règles tirées du réel (« TODO à vérifier »)
+## 13. Les règles tirées du réel
 
-Les règles inspirées de la réalité sont marquées dans le code par un commentaire **`TODO à vérifier`** : ce sont les sources à citer et à vérifier. Certaines valeurs sont des **choix de jeu** assumés (simplifiés pour rester jouables).
+Les règles inspirées de la réalité sont expliquées dans le code par un commentaire, qui donne ce que dit la réalité et sa source. Certaines valeurs sont des **choix de jeu** assumés (simplifiés pour rester jouables).
 
-| Règle du jeu | Valeur dans le jeu | Ce que dit la réalité (à vérifier) | Où |
+| Règle du jeu | Valeur dans le jeu | Ce que dit la réalité | Où |
 |---|---|---|---|
 | Limite de travail hors UE | 3 travaux par semaine | 964 heures par an (60 % de la durée légale), soit environ 20 h par semaine avec un titre de séjour étudiant | `game_manager.gd` |
 | Bourse CROUS et assiduité (règle plus utilisée) | Suspendue au 4ᵉ cours séché | Le boursier doit être assidu aux cours et aux examens, sinon le versement peut être suspendu et le CROUS peut demander le remboursement. Le chiffre de 4 est un choix de jeu | `game_manager.gd` |

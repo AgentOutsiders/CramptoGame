@@ -838,6 +838,14 @@ function endTrial(reason) {
   return false;
 }
 
+// Lowers the stats a bit at the start of a new week, like _apply_weekly_decay() of the game
+function applyWeeklyDecay(stats) {
+  stats.social = clamp(stats.social - RULES.WEEKLY_DECAY, 0, 100);
+  stats.leisure = clamp(stats.leisure - RULES.WEEKLY_DECAY, 0, 100);
+  if (stats.knowledge > RULES.KNOWLEDGE_BASE) stats.knowledge -= (stats.knowledge - RULES.KNOWLEDGE_BASE) * RULES.KNOWLEDGE_FORGET_RATE;
+  for (const stat of ["methodology", "attendance"]) stats[stat] = clamp(stats[stat] - (stats[stat] - 1) * RULES.HABIT_RETURN_RATE, 0.5, 2);
+}
+
 // End of the week, in the same order as start_next_week() of the game
 function finishTrialWeek() {
   const { character, state } = trial;
@@ -855,12 +863,8 @@ function finishTrialWeek() {
   // Each Friday test was passed, otherwise the game would be over: at the end of the semester, it is validated
   if (state.week >= RULES.SEMESTER_WEEKS) return endTrial("victoire");
   state.week += 1;
-  const stats = state.stats;
-  stats.social = clamp(stats.social - RULES.WEEKLY_DECAY, 0, 100);
-  stats.leisure = clamp(stats.leisure - RULES.WEEKLY_DECAY, 0, 100);
-  if (stats.knowledge > RULES.KNOWLEDGE_BASE) stats.knowledge -= (stats.knowledge - RULES.KNOWLEDGE_BASE) * RULES.KNOWLEDGE_FORGET_RATE;
-  for (const stat of ["methodology", "attendance"]) stats[stat] = clamp(stats[stat] - (stats[stat] - 1) * RULES.HABIT_RETURN_RATE, 0.5, 2);
-  if (mood(stats) < RULES.DEPRESSION_THRESHOLD) return endTrial("depression");
+  applyWeeklyDecay(state.stats);
+  if (mood(state.stats) < RULES.DEPRESSION_THRESHOLD) return endTrial("depression");
   trial.phase = "summary";
   renderTrial();
   return true;
@@ -926,10 +930,15 @@ function renderTrial() {
   if (trial.phase === "weekend") {
     stage = '<div class="stage-title paper-wide">Week-end</div><p style="text-align:center">Choisis une activité : elle termine le week-end.</p><div class="activities" id="trial-weekend">'
       + WEEKEND_ACTIVITIES.map((activity, index) => {
+        // The scores are shown as they will be on Monday, after the weekly decay, like the card of the game
+        // In the last week the game ends right after the activity, so there is no decay
+        const isLastWeek = state.week >= RULES.SEMESTER_WEEKS;
         const after = statsAfter(state.stats, activity.effects);
+        if (!isLastWeek) applyWeeklyDecay(after);
         return '<button class="activity" data-index="' + index + '" style="font-family:inherit;color:#fff;cursor:pointer;border:2px solid transparent;text-align:left"><h4>' + activity.name + "</h4>"
           + activity.effects.map(([stat, value]) => '<div class="line"><span>' + STAT_NAMES[stat] + '</span><span class="' + (value >= 0 ? "gain" : "loss") + '">' + formatEffect(stat, value).split(" ").pop() + "</span></div>").join("")
-          + '<div class="line" style="margin-top:6px"><span>Moral</span><span>' + Math.trunc(mood(state.stats)) + " → " + Math.trunc(mood(after)) + '</span></div><div class="line"><span>Scolarité</span><span>'
+          + '<div class="activity-note" style="margin-top:6px">' + (isLastWeek ? "Après l'activité :" : "Au début de la semaine prochaine :") + '</div>'
+          + '<div class="line"><span>Moral</span><span>' + Math.trunc(mood(state.stats)) + " → " + Math.trunc(mood(after)) + '</span></div><div class="line"><span>Scolarité</span><span>'
           + formatScore(schoolScore(state.stats)) + " → " + formatScore(schoolScore(after)) + '</span></div><div class="activity-note">' + activity.object + "</div></button>";
       }).join("") + "</div>";
   }

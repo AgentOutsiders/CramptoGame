@@ -91,7 +91,7 @@ func _ready() -> void:
 		_screen_intro.play("Week-end", nodes_to_reveal)
 
 
-# Card of an activity: what each stat wins or loses, then the mood and the school score, before and after
+# Card of an activity: what each stat wins or loses, then the mood and the school score now and at the start of next week
 func _show_activity_card(hotspot: RoomHotspot, title: String, modifiers: Array[StatModifier]) -> void:
 	_clear_card()
 	_card_box.add_child(_make_label(title, 28, TEXT_COLOR))
@@ -109,16 +109,19 @@ func _show_activity_card(hotspot: RoomHotspot, title: String, modifiers: Array[S
 
 	_card_box.add_child(_make_line())
 
-	# The mood, computed with the stats after the activity
+	# The scores are shown as they will be on Monday: after the activity, then after the weekly decay
+	# For example, the knowledge that is not revised goes down, so the school score can go down after an outing
+	# In the last week the game ends right after the activity, so there is no decay
+	var when_text: String = "Après l'activité :" if GameManager.is_last_week() else "Au début de la semaine prochaine :"
+	_card_box.add_child(_make_label(when_text, 18, SOFT_TEXT_COLOR))
 	var before: Dictionary = GameManager.stats
-	var after: Dictionary = GameManager.get_stats_after(modifiers)
+	var after: Dictionary = GameManager.get_stats_next_week(modifiers)
 	_add_score_row("Moral", GameManager.compute_well_being_score(before), GameManager.compute_well_being_score(after), GameManager.DEPRESSION_THRESHOLD)
-	# The school score, checked at the test of next week: red when it is under the minimum
+	# The school score is checked at the test on Friday, so the player still has the whole week to raise it
+	# It stays white even under the minimum, unlike the mood that is checked on Monday
 	if GameManager.current_week < GameManager.SEMESTER_DURATION_WEEKS:
-		var score_after: float = FridayTest.get_score(after)
-		var score_text: String = FridayTest.format_score(FridayTest.get_score(before)) + " → " + FridayTest.format_score(score_after)
-		var color: Color = TEXT_COLOR if FridayTest.is_passing(score_after) else LOSS_COLOR
-		_card_box.add_child(_make_row("Scolarité", score_text, color))
+		var score_text: String = FridayTest.format_score(FridayTest.get_score(before)) + " → " + FridayTest.format_score(FridayTest.get_score(after))
+		_card_box.add_child(_make_row("Scolarité", score_text, TEXT_COLOR))
 
 	# The player must know that this choice ends the week-end
 	_card_box.add_child(_make_label("Termine le week-end", 18, SOFT_TEXT_COLOR))

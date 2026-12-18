@@ -303,10 +303,12 @@ package core {
         + complete_slot() : Boolean
         + take_friday_test() : Boolean
         + start_next_week()
-        - _apply_weekly_decay()
+        - _apply_weekly_decay(values : Real[6])
         - _pay_rent() : Boolean
         + get_monthly_balance() : Integer
-        + get_stats_after(modifiers : StatModifier[*]) : Real[6]
+        - _get_stats_after(modifiers : StatModifier[*]) : Real[6]
+        + get_stats_next_week(modifiers : StatModifier[*]) : Real[6]
+        + is_last_week() : Boolean
         - _get_well_being_score() : Real
         + buy_item(item : Item, quantity : Integer) : Boolean
         + sell_item(item : Item, quantity : Integer) : Boolean

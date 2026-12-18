@@ -325,11 +325,11 @@ func start_next_week() -> void:
 		return
 
 	# Each Friday test was passed, otherwise the game would be over: at the end of the semester, it is validated
-	if current_week >= SEMESTER_DURATION_WEEKS:
-		if selected_mode == GameMode.SEMESTER or current_semester >= SEMESTERS_PER_YEAR:
-			end_run(true)
-			return
+	if is_last_week():
+		end_run(true)
+		return
 
+	if current_week >= SEMESTER_DURATION_WEEKS:
 		current_semester += 1
 		classes_skipped_this_semester = 0
 		# The last school score of the finished semester is kept, the new semester starts without tests
@@ -344,7 +344,7 @@ func start_next_week() -> void:
 	else:
 		current_week += 1
 
-	_apply_weekly_decay()
+	_apply_weekly_decay(stats)
 	if not _check_depression():
 		return
 
@@ -353,20 +353,20 @@ func start_next_week() -> void:
 	get_tree().change_scene_to_file(DAY_SCENE_PATH)
 
 
-# Lowers each gauge a bit at the start of a new week
-func _apply_weekly_decay() -> void:
+# Lowers each gauge of the given stats a bit, at the start of a new week
+func _apply_weekly_decay(values: Dictionary) -> void:
 	for stat_type in DECAYING_STATS:
-		stats[stat_type] = clampf(float(stats.get(stat_type, 0.0)) - WEEKLY_STAT_DECAY, 0.0, 100.0)
+		values[stat_type] = clampf(float(values.get(stat_type, 0.0)) - WEEKLY_STAT_DECAY, 0.0, 100.0)
 	# The objects of the shop keep their bonus: the base level and the normal habit include it
 	for stat_type in KNOWLEDGE_STATS:
-		var value: float = float(stats.get(stat_type, 0.0))
+		var value: float = float(values.get(stat_type, 0.0))
 		var base: float = KNOWLEDGE_BASE + _get_item_bonus(stat_type)
 		if value > base:
-			stats[stat_type] = clampf(value - (value - base) * KNOWLEDGE_FORGET_RATE, 0.0, 100.0)
+			values[stat_type] = clampf(value - (value - base) * KNOWLEDGE_FORGET_RATE, 0.0, 100.0)
 	for stat_type in HABIT_STATS:
-		var value: float = float(stats.get(stat_type, HABIT_NORMAL))
+		var value: float = float(values.get(stat_type, HABIT_NORMAL))
 		var normal: float = HABIT_NORMAL + _get_item_bonus(stat_type)
-		stats[stat_type] = clampf(value - (value - normal) * HABIT_RETURN_RATE, 0.5, 2.0)
+		values[stat_type] = clampf(value - (value - normal) * HABIT_RETURN_RATE, 0.5, 2.0)
 
 
 # Chooses the next "Imprévu" among the ones that can happen to the chosen character
@@ -639,8 +639,8 @@ func get_choice_effects(choice: Choice, is_day_choice: bool) -> Array[StatModifi
 
 
 # Stats of the player after the given modifiers, without changing the real stats
-# Used to show what a choice or an activity would change
-func get_stats_after(modifiers: Array[StatModifier]) -> Dictionary:
+# Used to show what an activity of the week-end would change
+func _get_stats_after(modifiers: Array[StatModifier]) -> Dictionary:
 	var result: Dictionary = stats.duplicate()
 	for modifier in modifiers:
 		var type: StatType.Type = modifier.get_stat_type()
@@ -649,6 +649,21 @@ func get_stats_after(modifiers: Array[StatModifier]) -> Dictionary:
 		else:
 			result[type] = clampf(float(result.get(type, 0.0)) + modifier.get_flat_bonus(), 0.0, 100.0)
 	return result
+
+
+# Stats of the player at the start of next week: after the given modifiers, then after the weekly decay
+# Used by the week-end, because the new week starts right after the activity
+func get_stats_next_week(modifiers: Array[StatModifier]) -> Dictionary:
+	var result: Dictionary = _get_stats_after(modifiers)
+	# After the last week of the game there is no next week, so nothing goes down
+	if not is_last_week():
+		_apply_weekly_decay(result)
+	return result
+
+
+# True during the last week of the game: the game is won at the end of this week
+func is_last_week() -> bool:
+	return current_week >= SEMESTER_DURATION_WEEKS and (selected_mode == GameMode.SEMESTER or current_semester >= SEMESTERS_PER_YEAR)
 
 
 func _get_well_being_score() -> float:
