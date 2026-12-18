@@ -6,19 +6,19 @@
 
 [resource]
 script = ExtResource("1_script")
-character_name = "Inès"
-mobility = 0
-portrait = ExtResource("2_portrait")
-idle_sheet = ExtResource("3_idle")
-description = "Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux et a mis de côté l'argent de ses jobs d'été : son point fort, c'est son budget."
-knowledge = 60
-methodology = 1.1
-attendance = 1.1
-sleep = 1.0
-social_life = 60
-hobby = 45
-nationality = 0
-rent_payer = 2
-starting_money = 1500
-rent_amount = 0
+_character_name = "Inès"
+_mobility = 0
+_portrait = ExtResource("2_portrait")
+_idle_sheet = ExtResource("3_idle")
+_description = "Inès est née en France, ses parents viennent d'Algérie. Elle vit chez eux et a mis de côté l'argent de ses jobs d'été : son point fort, c'est son budget."
+_knowledge = 60
+_methodology = 1.1
+_attendance = 1.1
+_sleep = 1.0
+_social_life = 60
+_hobby = 45
+_nationality = 0
+_rent_payer = 2
+_starting_money = 1500
+_rent_amount = 0
 metadata/_custom_type_script = "uid://d1eoo223wl4qx"

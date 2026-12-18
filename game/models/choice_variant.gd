@@ -19,5 +19,26 @@ func get_condition() -> Situation.Type:
 	return _condition
 
 
+func get_variant_name() -> String:
+	return _name
+
+
+func get_description() -> String:
+	return _description
+
+
+func get_explanation() -> String:
+	return _explanation
+
+
 func has_own_effects() -> bool:
 	return _has_own_effects
+
+
+func get_money_impact() -> int:
+	return _money_impact
+
+
+func get_stat_modifiers() -> Array[StatModifier]:
+	_stats_modifiers.make_read_only()
+	return _stats_modifiers

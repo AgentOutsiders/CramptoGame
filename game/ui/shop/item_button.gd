@@ -21,7 +21,7 @@ func setup(item : Item) -> void:
 	_icon_texture_rect.texture = item.get_texture()
 	
 
-# private function of the Button class, overridden here
+# called by Godot when the button is pressed (virtual function of BaseButton)
 func _pressed() -> void:
 	# .emit = fires the signal declared above
 	item_selected.emit(_item)

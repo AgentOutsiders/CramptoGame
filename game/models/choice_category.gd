@@ -2,7 +2,7 @@
 # Each category has a name, a color and an icon shown on the cards
 class_name ChoiceCategory
 
-# NONE is for the choices of the "Imprévus" that have no category yet
+# NONE is for the choices of the "Imprévus", they have no category
 enum Type {
 	NONE,
 	COURS,
@@ -14,7 +14,7 @@ enum Type {
 	FAMILLE,
 }
 
-# Folder of the icons, they are simple placeholders until the real pictures are drawn
+# Folder of the icons of the categories
 const ICON_FOLDER: String = "res://assets/ui/placeholder/"
 
 

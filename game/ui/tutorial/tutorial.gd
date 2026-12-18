@@ -12,10 +12,10 @@ const KEY_COLOR: String = "#ffd966"
 const TITLE_COLOR: Color = Color.WHITE
 const TEXT_COLOR: Color = Color(0.78, 0.83, 0.93)
 
-@onready var pages_container: MarginContainer = %PagesContainer
-@onready var carousel: PageCarousel = %PageCarousel
-@onready var back_button: Button = %BackButton
-@onready var skip_button: Button = %SkipButton
+@onready var _pages_container: MarginContainer = %PagesContainer
+@onready var _carousel: PageCarousel = %PageCarousel
+@onready var _back_button: Button = %BackButton
+@onready var _skip_button: Button = %SkipButton
 
 
 func _ready() -> void:
@@ -23,15 +23,15 @@ func _ready() -> void:
 	Highlighter.apply(self)
 
 	# When the mouse goes on a button it gets highlighted, and when it leaves it is not anymore
-	back_button.mouse_entered.connect(back_button.grab_focus)
-	back_button.mouse_exited.connect(back_button.release_focus)
-	skip_button.mouse_entered.connect(skip_button.grab_focus)
-	skip_button.mouse_exited.connect(skip_button.release_focus)
+	_back_button.mouse_entered.connect(_back_button.grab_focus)
+	_back_button.mouse_exited.connect(_back_button.release_focus)
+	_skip_button.mouse_entered.connect(_skip_button.grab_focus)
+	_skip_button.mouse_exited.connect(_skip_button.release_focus)
 	# When the back button is pressed we go back to the briefing, when the other one is pressed the game starts
-	back_button.pressed.connect(_on_back_pressed)
-	skip_button.pressed.connect(_on_skip_pressed)
+	_back_button.pressed.connect(_on_back_pressed)
+	_skip_button.pressed.connect(_on_skip_pressed)
 	# When the page changes, we call _on_page_changed to change the text of the button
-	carousel.page_changed.connect(_on_page_changed)
+	_carousel.page_changed.connect(_on_page_changed)
 
 	# One page for each moment of the game
 	var pages: Array[Control] = []
@@ -52,8 +52,8 @@ func _ready() -> void:
 		+ "Les livres, le manteau et le lit te font [color=%s]réviser[/color], [color=%s]sortir[/color] ou [color=%s]te reposer[/color], puis le week-end se termine.\n\n" % [KEY_COLOR, KEY_COLOR, KEY_COLOR]
 		+ "L'ordinateur ouvre la [color=%s]boutique[/color] : ses objets t'aident toute la partie. Bonne chance !" % KEY_COLOR))
 	for page in pages:
-		pages_container.add_child(page)
-	carousel.set_pages(pages)
+		_pages_container.add_child(page)
+	_carousel.set_pages(pages)
 
 
 # Makes a page: the picture on the left, the title and the text on the right
@@ -101,10 +101,10 @@ func _make_page(image_name: String, title: String, text: String) -> HBoxContaine
 
 # On the last page, the button says "Jouer" instead of "Passer"
 func _on_page_changed(_index: int) -> void:
-	if carousel.is_last_page():
-		skip_button.text = "Jouer"
+	if _carousel.is_last_page():
+		_skip_button.text = "Jouer"
 	else:
-		skip_button.text = "Passer"
+		_skip_button.text = "Passer"
 
 
 # Goes back to the briefing

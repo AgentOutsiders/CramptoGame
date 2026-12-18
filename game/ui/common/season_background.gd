@@ -33,11 +33,11 @@ const FRAME_TIME: float = 0.08
 @export var sheet: Texture2D
 
 # Part of the sprite sheet shown on the screen, we move it to play the animation
-var atlas: AtlasTexture
-var frame: int = 0
+var _atlas: AtlasTexture
+var _frame: int = 0
 # Number of frames, found from the size of the sprite sheet
-var frame_count: int = 1
-var time: float = 0.0
+var _frame_count: int = 1
+var _time: float = 0.0
 
 
 func _ready() -> void:
@@ -53,15 +53,15 @@ func _ready() -> void:
 
 # Shows another sprite sheet, used for example by the end screen to show the background of the defeat
 func use_sheet(new_sheet: Texture2D) -> void:
-	atlas = AtlasTexture.new()
-	atlas.atlas = new_sheet
+	_atlas = AtlasTexture.new()
+	_atlas.atlas = new_sheet
 	# The sheets do not all have the same number of frames, so we count the rows of the sheet
-	frame_count = COLUMNS * floori(atlas.atlas.get_height() / float(FRAME_HEIGHT))
+	_frame_count = COLUMNS * floori(_atlas.atlas.get_height() / float(FRAME_HEIGHT))
 	# The first frame depends on the time since the game was launched,
 	# so the animation goes on without starting again when the screen changes
-	frame = floori(Time.get_ticks_msec() / (FRAME_TIME * 1000.0)) % frame_count
-	show_frame(frame)
-	texture = atlas
+	_frame = floori(Time.get_ticks_msec() / (FRAME_TIME * 1000.0)) % _frame_count
+	_show_frame(_frame)
+	texture = _atlas
 
 
 # Shows a still picture instead of an animation, at its full size
@@ -72,15 +72,15 @@ func use_picture(picture: Texture2D) -> void:
 
 # Called every frame, goes to the next picture of the animation every FRAME_TIME seconds
 func _process(delta: float) -> void:
-	time = time + delta
-	if time >= FRAME_TIME:
-		time = time - FRAME_TIME
-		frame = (frame + 1) % frame_count
-		show_frame(frame)
+	_time = _time + delta
+	if _time >= FRAME_TIME:
+		_time = _time - FRAME_TIME
+		_frame = (_frame + 1) % _frame_count
+		_show_frame(_frame)
 
 
 # Shows one frame by moving the visible part of the sprite sheet
-func show_frame(number: int) -> void:
+func _show_frame(number: int) -> void:
 	var x: int = (number % COLUMNS) * FRAME_WIDTH
 	var y: int = floori(number / float(COLUMNS)) * FRAME_HEIGHT
-	atlas.region = Rect2(x, y, FRAME_WIDTH, FRAME_HEIGHT)
+	_atlas.region = Rect2(x, y, FRAME_WIDTH, FRAME_HEIGHT)

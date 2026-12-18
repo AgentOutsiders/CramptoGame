@@ -7,13 +7,13 @@ const MAIN_MENU_PATH: String = "res://ui/main/main_menu.tscn"
 const DEFEAT_COLOR: Color = Color(0.72, 0.13, 0.13, 1)
 const VICTORY_COLOR: Color = Color(0.13, 0.5, 0.22, 1)
 
-@onready var title_label: Label = %TitleLabel
-@onready var reason_label: Label = %ReasonLabel
-@onready var menu_button: Button = %MenuButton
-@onready var advice_panel: PanelContainer = %AdvicePanel
-@onready var advice_label: RichTextLabel = %AdviceLabel
-@onready var advice_title_label: Label = %AdviceTitleLabel
-@onready var background: SeasonBackground = %Background
+@onready var _title_label: Label = %TitleLabel
+@onready var _reason_label: Label = %ReasonLabel
+@onready var _menu_button: Button = %MenuButton
+@onready var _advice_panel: PanelContainer = %AdvicePanel
+@onready var _advice_label: RichTextLabel = %AdviceLabel
+@onready var _advice_title_label: Label = %AdviceTitleLabel
+@onready var _background: SeasonBackground = %Background
 
 # Background of the victory, and of each defeat, animated or still
 const VICTORY_BACKGROUND: Texture2D = preload("res://assets/background/end/victory.png")
@@ -35,20 +35,20 @@ const STAT_COLOR: String = "#ffd966"
 
 # Called when the scene is loaded
 func _ready() -> void:
-	menu_button.pressed.connect(_on_menu_pressed)
+	_menu_button.pressed.connect(_on_menu_pressed)
 
 	# When the mouse goes on the button, it takes the focus so it gets highlighted
-	menu_button.mouse_entered.connect(menu_button.grab_focus)
+	_menu_button.mouse_entered.connect(_menu_button.grab_focus)
 
 	if GameManager.has_won:
-		title_label.text = "Victoire"
-		title_label.add_theme_color_override("font_color", VICTORY_COLOR)
-		reason_label.text = _get_victory_text()
+		_title_label.text = "Victoire"
+		_title_label.add_theme_color_override("font_color", VICTORY_COLOR)
+		_reason_label.text = _get_victory_text()
 	else:
-		title_label.text = "Défaite"
-		title_label.add_theme_color_override("font_color", DEFEAT_COLOR)
-		reason_label.text = _get_reason_text(GameManager.end_reason)
-	reason_label.visible = reason_label.text != ""
+		_title_label.text = "Défaite"
+		_title_label.add_theme_color_override("font_color", DEFEAT_COLOR)
+		_reason_label.text = _get_reason_text(GameManager.end_reason)
+	_reason_label.visible = _reason_label.text != ""
 
 	# Without a background of its own, the end screen keeps the background of the season
 	var picture: Texture2D = null
@@ -59,26 +59,26 @@ func _ready() -> void:
 	if picture != null:
 		# A sprite sheet is as wide as 12 frames, any other picture is a still background
 		if picture.get_width() == SeasonBackground.FRAME_WIDTH * SeasonBackground.COLUMNS:
-			background.use_sheet(picture)
+			_background.use_sheet(picture)
 		else:
-			background.use_picture(picture)
+			_background.use_picture(picture)
 
 	# The box under the banner congratulates the player after a victory,
 	# and gives an advice after a defeat with a known reason
 	var box_text: String
 	if GameManager.has_won:
-		advice_title_label.text = "Félicitations !"
+		_advice_title_label.text = "Félicitations !"
 		var period: String = "de l'année" if GameManager.selected_mode == GameManager.GameMode.YEAR else "du semestre"
 		box_text = VICTORY_TEXT % period
 	else:
-		advice_title_label.text = "Conseil pour la prochaine fois"
+		_advice_title_label.text = "Conseil pour la prochaine fois"
 		box_text = _get_advice_text(GameManager.end_reason)
-	advice_label.text = box_text
-	advice_panel.visible = box_text != ""
+	_advice_label.text = box_text
+	_advice_panel.visible = box_text != ""
 
 	# We put the chosen highlighter color on the button
 	Highlighter.apply(self)
-	menu_button.grab_focus()
+	_menu_button.grab_focus()
 
 
 # Returns the sentence written under the title for each end reason
@@ -123,7 +123,7 @@ func _get_advice_text(reason: String) -> String:
 			return ("Ta scolarité dépend de tes %s, multipliées par ta %s et ton %s. "
 				+ "Chaque semaine, on oublie une partie de ce qu'on a appris : aller en cours et réviser régulièrement la font remonter avant le contrôle du vendredi.") % [
 					_stat(StatType.Type.KNOWLEDGE), _stat(StatType.Type.METHODOLOGY), _stat(StatType.Type.ATTENDANCE)]
-		# TODO à vérifier : la demande de renouvellement se fait sur le site de l'ANEF, entre 4 et 2 mois avant la fin du titre de séjour
+		# In real life, the renewal is asked on the ANEF website, 2 to 4 months before the end of the residence permit
 		GameManager.DEFEAT_OQTF:
 			return ("Sans titre de séjour valide, la préfecture peut te donner une OQTF : une obligation de quitter le territoire français. "
 				+ "Le renouvellement se fait en deux étapes : un dossier en ligne sur le site de l'ANEF, puis un rendez-vous à la préfecture au moins une semaine après. "

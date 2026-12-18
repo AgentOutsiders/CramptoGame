@@ -190,8 +190,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_statspanel")
 [node name="StatsInformations" parent="ContentVBox/StatsPanel" unique_id=571832209 instance=ExtResource("6_infos")]
 layout_mode = 2
 size_flags_horizontal = 4
-_percent_label_min_width = 200.0
-_multiplier_label_min_width = 284.0
+percent_label_min_width = 200.0
+multiplier_label_min_width = 284.0
 
 [node name="BottomSeparator" type="HSeparator" parent="ContentVBox" unique_id=1093847261]
 layout_mode = 2

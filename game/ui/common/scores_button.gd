@@ -19,7 +19,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _window != null and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		close_window()
+		_close_window()
 
 
 func _on_pressed() -> void:
@@ -102,7 +102,7 @@ func open_window() -> void:
 	close_button.pressed.connect(_on_close_pressed)
 
 
-func close_window() -> void:
+func _close_window() -> void:
 	if _window != null:
 		_window.queue_free()
 		_window = null
@@ -110,10 +110,10 @@ func close_window() -> void:
 
 func _on_close_pressed() -> void:
 	AudioManager.play_click()
-	close_window()
+	_close_window()
 
 
 # Closes the window when the player clicks outside the panel
 func _on_background_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		close_window()
+		_close_window()

@@ -4,13 +4,13 @@
 extends Button
 class_name ChoiceUI
 
-@onready var category_container: HBoxContainer = %CategoryHBoxContainer
-@onready var category_texture_rect: TextureRect = %CategoryTextureRect
-@onready var category_label: Label = %CategoryLabel
-@onready var name_label: Label = %NameLabel
-@onready var cost_label: Label = %CostLabel
-@onready var lock_stamp_label: Label = %LockStampLabel
-@onready var lock_reason_label: Label = %LockReasonLabel
+@onready var _category_container: HBoxContainer = %CategoryHBoxContainer
+@onready var _category_texture_rect: TextureRect = %CategoryTextureRect
+@onready var _category_label: Label = %CategoryLabel
+@onready var _name_label: Label = %NameLabel
+@onready var _cost_label: Label = %CostLabel
+@onready var _lock_stamp_label: Label = %LockStampLabel
+@onready var _lock_reason_label: Label = %LockReasonLabel
 
 # Faded look of the name and the category of an unavailable card
 const LOCKED_MODULATE: Color = Color(1, 1, 1, 0.5)
@@ -24,12 +24,12 @@ const STAMP_ANGLE: float = -0.12
 const HOVER_SCALE: float = 1.04
 const HOVER_TIME: float = 0.12
 
-#Sauvegarde du choice donné dans le setup pour le renvoyer plus tard
+# Choice shown by the card, sent with the clicked signal
 var _choice : Choice
 # Tween of the card growing and shrinking, kept to stop it when the mouse moves quickly
 var _hover_tween: Tween
 
-#Declaration du signal clicked
+# Emitted when the card is clicked, with its choice
 signal clicked(choice: Choice)
 
 func _ready() -> void:
@@ -45,16 +45,16 @@ func _ready() -> void:
 
 
 # Fills the card with the choice
-func setup(newChoice : Choice) -> void :
-	if(!is_node_ready()):
-		await ready;
-	_choice = newChoice
+func setup(choice: Choice) -> void:
+	if not is_node_ready():
+		await ready
+	_choice = choice
 
-	name_label.text = newChoice.get_choice_name()
-	_show_category(newChoice.get_category())
-	_show_cost(newChoice)
+	_name_label.text = choice.get_choice_name()
+	_show_category(choice.get_category())
+	_show_cost(choice)
 
-	var locked_reason: String = newChoice.get_locked_reason()
+	var locked_reason: String = choice.get_locked_reason()
 	if locked_reason != "":
 		_show_locked(locked_reason)
 
@@ -62,54 +62,54 @@ func setup(newChoice : Choice) -> void :
 # Writes under the name the money the choice costs or brings, or the item it uses
 # Nothing is written when the choice changes no money, or when it is unavailable (its reason already says it)
 func _show_cost(choice: Choice) -> void:
-	cost_label.visible = false
+	_cost_label.visible = false
 	if not choice.is_available():
 		return
 	var item: Item = choice.get_required_item()
 	if item != null:
-		cost_label.text = "Avec : " + item.get_item_name()
-		cost_label.add_theme_color_override("font_color", ITEM_COLOR)
-		cost_label.visible = true
+		_cost_label.text = "Avec : " + item.get_item_name()
+		_cost_label.add_theme_color_override("font_color", ITEM_COLOR)
+		_cost_label.visible = true
 	elif choice.get_money_impact() != 0:
-		cost_label.text = "%+d €" % choice.get_money_impact()
-		cost_label.add_theme_color_override("font_color", GAIN_COLOR if choice.get_money_impact() > 0 else PRICE_COLOR)
-		cost_label.visible = true
+		_cost_label.text = "%+d €" % choice.get_money_impact()
+		_cost_label.add_theme_color_override("font_color", GAIN_COLOR if choice.get_money_impact() > 0 else PRICE_COLOR)
+		_cost_label.visible = true
 
 
 # Writes the category with its color and its icon, nothing for the choices without a category
 func _show_category(category: ChoiceCategory.Type) -> void:
-	category_container.visible = category != ChoiceCategory.Type.NONE
-	category_label.text = ChoiceCategory.display_name(category).to_upper()
-	category_label.add_theme_color_override("font_color", ChoiceCategory.get_color(category))
-	category_texture_rect.texture = ChoiceCategory.get_icon(category)
-	category_texture_rect.visible = category_texture_rect.texture != null
+	_category_container.visible = category != ChoiceCategory.Type.NONE
+	_category_label.text = ChoiceCategory.display_name(category).to_upper()
+	_category_label.add_theme_color_override("font_color", ChoiceCategory.get_color(category))
+	_category_texture_rect.texture = ChoiceCategory.get_icon(category)
+	_category_texture_rect.visible = _category_texture_rect.texture != null
 
 
 # Grey card: a red stamp says it is unavailable and why
 func _show_locked(reason: String) -> void:
 	disabled = true
 	mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
-	category_container.modulate = LOCKED_MODULATE
-	name_label.modulate = LOCKED_MODULATE
-	lock_stamp_label.visible = true
-	lock_reason_label.visible = true
-	lock_reason_label.text = reason
+	_category_container.modulate = LOCKED_MODULATE
+	_name_label.modulate = LOCKED_MODULATE
+	_lock_stamp_label.visible = true
+	_lock_reason_label.visible = true
+	_lock_reason_label.text = reason
 	# The stamp is a bit turned, like a real stamp on a sheet of paper
 	await get_tree().process_frame
-	lock_stamp_label.pivot_offset = lock_stamp_label.size / 2
-	lock_stamp_label.rotation = STAMP_ANGLE
+	_lock_stamp_label.pivot_offset = _lock_stamp_label.size / 2
+	_lock_stamp_label.rotation = STAMP_ANGLE
 
 
 # The name gets a highlighter stroke and the card grows
 func _on_mouse_entered() -> void:
 	if disabled:
 		return
-	name_label.add_theme_stylebox_override("normal", _make_highlight_box())
+	_name_label.add_theme_stylebox_override("normal", _make_highlight_box())
 	_scale_card(HOVER_SCALE)
 
 
 func _on_mouse_exited() -> void:
-	name_label.remove_theme_stylebox_override("normal")
+	_name_label.remove_theme_stylebox_override("normal")
 	if not disabled:
 		_scale_card(1.0)
 

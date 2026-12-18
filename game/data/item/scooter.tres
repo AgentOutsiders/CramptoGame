@@ -20,5 +20,4 @@ _name = "Trottinette"
 _price = 200.0
 _texture = ExtResource("3")
 _stat_modifiers = Array[ExtResource("1")]([SubResource("Mod_0"), SubResource("Mod_1")])
-_description = "Une trottinette."
 _max_owned = 1

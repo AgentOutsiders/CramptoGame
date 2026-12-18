@@ -1,3 +1,5 @@
+# Stats panel of the shop and of its popups: a gauge or a value for each stat,
+# with a blinking preview of what an item would change
 extends VBoxContainer
 class_name Informations
 
@@ -10,12 +12,12 @@ const PREVIEW_BLINK_DURATION: float = 0.5
 const STAT_COLOR: Color = Color(0.2, 0.55, 0.95)
 const CHANGE_COLOR: Color = Color(1, 0.65, 0.2)
 
-@export var _bar_animation_duration: float = 0.4
+@export var bar_animation_duration: float = 0.4
 # Minimum width of the value labels (0 = no minimum).
 # In the popups, it is set in the inspector so that "100 → 100" fits:
 # the panel then keeps the same size during the preview.
-@export var _percent_label_min_width: float = 0
-@export var _multiplier_label_min_width: float = 0
+@export var percent_label_min_width: float = 0
+@export var multiplier_label_min_width: float = 0
 
 # gauge of each stat
 @onready var _bars: Dictionary = {
@@ -46,20 +48,20 @@ func _ready() -> void:
 		_bars[type].add_theme_stylebox_override("fill", fill)
 	for type in _labels:
 		if StatType.is_multiplier(type):
-			_labels[type].custom_minimum_size.x = _multiplier_label_min_width
+			_labels[type].custom_minimum_size.x = multiplier_label_min_width
 		else:
-			_labels[type].custom_minimum_size.x = _percent_label_min_width
-	# test values, replaced by the player's values with set_values() (see Shop.setup())
-	set_stats(55, 80, 25)
-	set_multipliers(1.2, 0.8, 1.5)
+			_labels[type].custom_minimum_size.x = percent_label_min_width
+	# test values, replaced by the player's values with set_values() (see Shop._setup())
+	_set_stats(55, 80, 25)
+	_set_multipliers(1.2, 0.8, 1.5)
 
-func set_stats(knowledge: float, social_life: float, hobby: float) -> void:
+func _set_stats(knowledge: float, social_life: float, hobby: float) -> void:
 	_values[StatType.Type.KNOWLEDGE] = knowledge
 	_values[StatType.Type.SOCIAL_LIFE] = social_life
 	_values[StatType.Type.LEISURE] = hobby
 	_update_bars()
 
-func set_multipliers(methodology: float, attendance: float, sleep: float) -> void:
+func _set_multipliers(methodology: float, attendance: float, sleep: float) -> void:
 	_values[StatType.Type.METHODOLOGY] = clampf(methodology, MIN_MULTIPLIER, MAX_MULTIPLIER)
 	_values[StatType.Type.ATTENDANCE] = clampf(attendance, MIN_MULTIPLIER, MAX_MULTIPLIER)
 	_values[StatType.Type.SLEEP] = clampf(sleep, MIN_MULTIPLIER, MAX_MULTIPLIER)
@@ -73,7 +75,7 @@ func set_values(values: Dictionary) -> void:
 	_update_multipliers()
 
 # current value of a stat (gauge or multiplier)
-func get_stat(type: StatType.Type) -> float:
+func _get_stat(type: StatType.Type) -> float:
 	return _values[type]
 
 # Adds amount to the stat's gauge (a negative value lowers it), with an animation
@@ -84,7 +86,7 @@ func add_stat(type: StatType.Type, amount: float) -> void:
 	_values[type] = clampf(_values[type] + amount, 0, 100)
 	_labels[type].text = "%d" % _values[type]
 	var tween: Tween = create_tween()
-	tween.tween_property(_bars[type], "value", _values[type], _bar_animation_duration)
+	tween.tween_property(_bars[type], "value", _values[type], bar_animation_duration)
 
 # Adds amount to the stat's multiplier (a negative value lowers it)
 func add_multiplier(type: StatType.Type, amount: float) -> void:
@@ -97,7 +99,7 @@ func add_multiplier(type: StatType.Type, amount: float) -> void:
 # copies all the values of another panel (e.g. the shop's one into a popup's one)
 func copy_from(other: Informations) -> void:
 	for type in _values:
-		_values[type] = other.get_stat(type)
+		_values[type] = other._get_stat(type)
 	clear_preview()
 
 # Shows what count copies of the item would change, without really changing anything.

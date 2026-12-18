@@ -1,14 +1,10 @@
+# Shop of the week-end: the player buys the items of the week and sells the ones they own
+# Each item changes some stats, the panel in the middle shows the stats of the player
 extends Control
 class_name Shop
 
-# Signals to connect the shop with the player instance,
-# emitted after a successful purchase or sale
-# quantity = number of copies actually bought or sold
-signal item_purchased(item: Item, quantity: int)
-signal item_sold(item: Item, quantity: int)
-
-@export var _available_items: Array[Item] = []
-@export var _current_money: int = 100000
+# Money of the player in the shop, given back to GameManager when the player leaves
+var _current_money: int = 0
 # Item -> quantity (int)
 var _owned_items: Dictionary = {}
 # Item -> OwnedItemSlot
@@ -16,15 +12,12 @@ var _owned_panels: Dictionary = {}
 # Money shown on screen, it moves step by step towards _current_money during the animation
 var _displayed_money: int = 0
 var _money_tween: Tween
-var _money_change_tween: Tween
 
 @onready var _shop_items_grid: GridContainer = $ShopItemsMargin/ShopItemsScroll/ShopItemsGrid
 @onready var _purchase_confirmation_popup: PopupPanel = $PurchaseConfirmationPopup
 @onready var _notification_timer: Timer = $NotificationTimer
 @onready var _notification_label: Label = $NotificationMargin/NotificationLabel
 @onready var _money_label: Label = $MoneyPanel/MoneyGrid/MoneyLabel
-@onready var _money_sign_label: Label = $MoneyPanel/MoneyGrid/MoneySignLabel
-@onready var _money_change_label: Label = $MoneyPanel/MoneyGrid/MoneyChangeLabel
 @onready var _owned_items_grid: GridContainer = $OwnedItemsMargin/OwnedItemsPanel/OwnedItemsVBox/OwnedItemsScroll/OwnedItemsGrid
 @onready var _stats_informations: Informations = $StatsMargin/StatsPanel/StatsInformations
 @onready var _back_button: Button = $BackButton
@@ -37,7 +30,7 @@ const OWNED_ITEM_SLOT_SCENE: PackedScene = preload("res://ui/shop/owned_item_slo
 const WEEKEND_PATH: String = "res://ui/weekend/weekend.tscn"
 
 func _ready() -> void:
-	setup(GameManager.money, GameManager.inventory, GameManager.stats)
+	_setup(GameManager.money, GameManager.inventory, GameManager.stats)
 
 	for item in GameManager.current_shop_items:
 		var button: ItemButton = ITEM_BUTTON_SCENE.instantiate()
@@ -49,8 +42,6 @@ func _ready() -> void:
 
 	_purchase_confirmation_popup.purchase_confirmed.connect(_on_purchase_confirmed)
 	_notification_timer.timeout.connect(_on_notification_timeout)
-	item_purchased.connect(_on_item_purchased)
-	item_sold.connect(_on_item_sold)
 
 	# When the button at the bottom right is pressed, we go back to the week-end
 	_back_button.pressed.connect(_on_back_pressed)
@@ -59,7 +50,7 @@ func _ready() -> void:
 # money: the player's money
 # owned_items: Item -> quantity owned
 # stats: StatType.Type -> value (gauges and multipliers)
-func setup(money: int, owned_items: Dictionary, stats: Dictionary) -> void:
+func _setup(money: int, owned_items: Dictionary, stats: Dictionary) -> void:
 	_current_money = money
 	# Stop the old animation so it does not write over the new money
 	if _money_tween:
@@ -78,11 +69,8 @@ func setup(money: int, owned_items: Dictionary, stats: Dictionary) -> void:
 
 	_stats_informations.set_values(stats)
 
-func get_money() -> int:
-	return _current_money
-
 # Item -> quantity owned (copy: changing it does not change the shop)
-func get_owned_items() -> Dictionary:
+func _get_owned_items() -> Dictionary:
 	return _owned_items.duplicate()
 
 func _on_item_selected(item: Item) -> void:
@@ -129,25 +117,22 @@ func _on_purchase_confirmed(item: Item, quantity: int) -> void:
 		_show_notification("Seulement %d ajouté(s) (limite atteinte)" % added_quantity)
 	else:
 		_show_notification("Achat effectué !")
-
-	# notify the player that they bought an item
-	item_purchased.emit(item, added_quantity)
 	
-func _add_owned_item(item: Item, quantity: int) -> int:
+# Adds the copies bought to the owned items grid
+func _add_owned_item(item: Item, quantity: int) -> void:
 	var current_amount: int = _owned_items.get(item, 0)
 	var quantity_to_add: int = min(quantity, item.get_max_owned() - current_amount)
 
 	if quantity_to_add <= 0:
 		_notification_label.add_theme_color_override("font_color", Color(0.962, 0.0, 0.0, 1.0))
 		_show_notification("Impossible d'en avoir plus !")
-		return 0
+		return
 
 	if not _owned_items.has(item):
 		_create_owned_slot(item)
 
 	_owned_items[item] = current_amount + quantity_to_add
 	_owned_panels[item].set_amount(_owned_items[item])
-	return quantity_to_add
 
 # creates the slot of an item in the owned items grid
 func _create_owned_slot(item: Item) -> void:
@@ -187,16 +172,6 @@ func _on_sell_confirmed(item: Item, quantity: int) -> void:
 	else:
 		_owned_panels[item].set_amount(_owned_items[item])
 
-	# notify the player that they sold an item
-	item_sold.emit(item, quantity)
-
-func _on_item_purchased(item: Item, quantity: int) -> void:
-	for copy_index in range(quantity):
-		pass
-
-func _on_item_sold(item: Item, quantity: int) -> void:
-	pass
-
 func _change_money_to_global() -> void:
 	if _money_tween:
 		_money_tween.kill()
@@ -205,43 +180,8 @@ func _change_money_to_global() -> void:
 
 func _on_back_pressed() -> void:
 	GameManager.money = _current_money
-	GameManager.inventory = get_owned_items()
+	GameManager.inventory = _get_owned_items()
 	get_tree().change_scene_to_file(WEEKEND_PATH)
-
-# Adds or removes money and plays the animation under the money
-func _change_money(amount: int) -> void:
-	_current_money += amount
-
-	# The money counts up or down to the new value
-	if _money_tween:
-		_money_tween.kill()
-	_money_tween = create_tween()
-	_money_tween.tween_method(_set_displayed_money, float(_displayed_money), float(_current_money), 0.6)
-
-	# The sign is in its own column so the digits stay under the money
-	# The gain is shown in green and the loss in red
-	var color: Color
-	if amount >= 0:
-		_money_sign_label.text = "+"
-		color = Color(0.2, 0.85, 0.2, 1.0)
-	else:
-		_money_sign_label.text = "-"
-		color = Color(0.95, 0.2, 0.2, 1.0)
-	_money_change_label.text = _format_money(abs(amount))
-	_money_sign_label.add_theme_color_override("font_color", color)
-	_money_change_label.add_theme_color_override("font_color", color)
-
-	# The sign and the gain or loss appear together, stay a moment, then fade out
-	if _money_change_tween:
-		_money_change_tween.kill()
-	_money_sign_label.modulate.a = 0.0
-	_money_change_label.modulate.a = 0.0
-	_money_change_tween = create_tween()
-	_money_change_tween.tween_property(_money_sign_label, "modulate:a", 1.0, 0.2)
-	_money_change_tween.parallel().tween_property(_money_change_label, "modulate:a", 1.0, 0.2)
-	_money_change_tween.tween_interval(1.5)
-	_money_change_tween.tween_property(_money_sign_label, "modulate:a", 0.0, 0.6)
-	_money_change_tween.parallel().tween_property(_money_change_label, "modulate:a", 0.0, 0.6)
 
 # Writes the money in the label, called at each step of the animation
 func _set_displayed_money(value: float) -> void:

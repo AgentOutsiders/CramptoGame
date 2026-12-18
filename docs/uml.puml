@@ -90,7 +90,6 @@ package models {
         + {static} PASS_SCORE : Real = 10
         + {static} MAX_SCORE : Real = 20
         + {static} get_score(values : Real[6]) : Real
-        + {static} get_current_score() : Real
         + {static} is_passing(score : Real) : Boolean
         + {static} format_score(score : Real) : String
     }
@@ -107,31 +106,56 @@ package models {
 package data {
     ' Un des 6 personnages jouables
     class CharacterData extends godot.Resource {
-        + character_name : String
-        + mobility : Integer {natif, pré-bac, post-bac}
-        + description : String
+        - _character_name : String
+        - _mobility : Integer {natif, pré-bac, post-bac}
+        - _description : String
         .. Stats de départ ..
-        + knowledge : Integer
-        + methodology : Real
-        + attendance : Real
-        + sleep : Real
-        + social_life : Integer
-        + hobby : Integer
+        - _knowledge : Integer
+        - _methodology : Real
+        - _attendance : Real
+        - _sleep : Real
+        - _social_life : Integer
+        - _hobby : Integer
         .. Situation ..
-        + nationality : Integer {française, UE, hors UE}
-        + rent_payer : Integer {lui-même, parents, chez ses parents, famille d'accueil}
-        + has_job : Boolean
-        + scholarship : Integer {aucune, CROUS, mérite, aide au logement}
-        + is_learning_french : Boolean
-        + is_family_abroad : Boolean
-        + has_long_commute : Boolean
-        + residence_permit_week : Integer
-        + permit_file_by_parents_week : Integer
+        - _nationality : Integer {française, UE, hors UE}
+        - _rent_payer : Integer {lui-même, parents, chez ses parents, famille d'accueil}
+        - _has_job : Boolean
+        - _scholarship : Integer {aucune, CROUS, mérite, aide au logement}
+        - _is_learning_french : Boolean
+        - _is_family_abroad : Boolean
+        - _has_long_commute : Boolean
+        - _residence_permit_week : Integer
+        - _permit_file_by_parents_week : Integer
         .. Argent ..
-        + starting_money : Integer
-        + rent_amount : Integer
-        + scholarship_amount : Integer
-        + family_support : Integer
+        - _starting_money : Integer
+        - _rent_amount : Integer
+        - _scholarship_amount : Integer
+        - _family_support : Integer
+        --
+        + get_character_name() : String
+        + get_mobility() : Integer
+        + get_description() : String
+        + get_knowledge() : Integer
+        + get_methodology() : Real
+        + get_attendance() : Real
+        + get_sleep() : Real
+        + get_social_life() : Integer
+        + get_hobby() : Integer
+        + get_nationality() : Integer
+        + get_rent_payer() : Integer
+        + has_job() : Boolean
+        + get_scholarship() : Integer
+        + is_learning_french() : Boolean
+        + is_family_abroad() : Boolean
+        + has_long_commute() : Boolean
+        + get_residence_permit_week() : Integer
+        + get_permit_file_by_parents_week() : Integer
+        + get_starting_money() : Integer
+        + get_rent_amount() : Integer
+        + get_scholarship_amount() : Integer
+        + get_family_support() : Integer
+        + get_portrait() : Texture2D
+        + get_idle_sheet() : Texture2D
     }
 
     ' Un choix du jour (une carte) ou une réponse à un imprévu
@@ -144,7 +168,7 @@ package data {
         - _moments : Integer {bits : 1 matin, 2 soir}
         - _order : Integer
         - _permit_step : Integer {aucune, dossier, préfecture}
-        + get_active_variant() : ChoiceVariant
+        - _get_active_variant() : ChoiceVariant
         + get_choice_name() : String
         + get_money_impact() : Integer
         + get_stat_modifiers() : StatModifier[*]
@@ -161,7 +185,12 @@ package data {
         - _has_own_effects : Boolean
         - _money_impact : Integer
         + get_condition() : Situation.Type
+        + get_variant_name() : String
+        + get_description() : String
+        + get_explanation() : String
         + has_own_effects() : Boolean
+        + get_money_impact() : Integer
+        + get_stat_modifiers() : StatModifier[*]
     }
 
     ' Un imprévu : un problème du quotidien avec deux réponses
@@ -179,7 +208,6 @@ package data {
         - _name : String
         - _price : Real
         - _monthly_price : Real
-        - _description : String
         - _max_owned : Integer
         - _can_be_used_in_events : Boolean
         + {static} SELL_PRICE_RATIO : Real = 0.65
@@ -193,12 +221,14 @@ package data {
     class StatModifier extends godot.Resource {
         - _flat_bonus : Integer
         - _multiplier_bonus : Real
+        + {static} create(stat_type : StatType.Type, flat_bonus : Integer, multiplier_bonus : Real) : StatModifier
         + get_stat_type() : StatType.Type
-        + display_text() : String
+        + get_flat_bonus() : Integer
+        + get_multiplier_bonus() : Real
     }
 
-    CharacterData "*" --> "1\n+ portrait" godot.Texture2D : est représenté par >
-    CharacterData "*" --> "1\n+ idle_sheet" godot.Texture2D : est animé par >
+    CharacterData "*" --> "1\n- _portrait" godot.Texture2D : est représenté par >
+    CharacterData "*" --> "1\n- _idle_sheet" godot.Texture2D : est animé par >
 
     Choice "1" *--> "*\n- _stats_modifiers" StatModifier : applique >
     Choice "1" *--> "*\n- _variants" ChoiceVariant : propose >
@@ -238,19 +268,18 @@ package core {
     }
 
     ' Garde l'état de la partie et applique toutes les règles.
-    ' stats : une valeur par StatType.Type ; week_category_counts : un compteur par ChoiceCategory.Type
+    ' stats : une valeur par StatType.Type
     class GameManager <<autoload>> extends godot.Node {
         .. Temps ..
         + current_week : Integer
         + current_semester : Integer
         + current_day : Integer
-        + imprevu_slots : Integer[0..2]
+        - _imprevu_slots : Integer[0..2]
         .. Scores et argent ..
         + stats : Real[6]
         + money : Integer
         + test_scores : Real[*]
         + semester_scores : Real[*]
-        + week_category_counts : Integer[8]
         .. Titre de séjour et bourse ..
         + permit_file_evenings : Integer
         + permit_file_week : Integer
@@ -261,7 +290,7 @@ package core {
         + has_won : Boolean
         + end_reason : String
         .. Imprévus déjà vus ..
-        + seen_imprevus : String[*]
+        - _seen_imprevus : String[*]
         --
         + start_new_run(character : CharacterData, mode : GameMode)
         + start_week()
@@ -274,21 +303,18 @@ package core {
         + complete_slot() : Boolean
         + take_friday_test() : Boolean
         + start_next_week()
-        + apply_weekly_decay()
-        + pay_rent() : Boolean
+        - _apply_weekly_decay()
+        - _pay_rent() : Boolean
         + get_monthly_balance() : Integer
         + get_stats_after(modifiers : StatModifier[*]) : Real[6]
-        + get_well_being_score() : Real
+        - _get_well_being_score() : Real
         + buy_item(item : Item, quantity : Integer) : Boolean
         + sell_item(item : Item, quantity : Integer) : Boolean
         + use_item(item : Item)
         + get_permit_locked_reason(step : Integer) : String
-        + check_residence_permit() : Boolean
-        + load_resources(folder : String) : Resource[*]
+        - _check_residence_permit() : Boolean
+        - _load_resources(folder : String) : Resource[*]
         + end_run(did_win : Boolean, reason : String)
-        --
-        + <<signal>> stats_updated()
-        + <<signal>> money_updated(current_money : Integer)
     }
 
     class AudioManager <<autoload>> extends godot.Node {
@@ -313,7 +339,7 @@ package core {
     GameManager "1" o--> "*\n+ inventory" data.Item : possède >
     GameManager "1" o--> "0..6\n+ current_shop_items" data.Item : vend >
     ' Le cache garde, pour chaque dossier de data/, les ressources déjà chargées
-    GameManager "1" o--> "*\n+ resource_cache" godot.Resource : garde en mémoire >
+    GameManager "1" o--> "*\n- _resource_cache" godot.Resource : garde en mémoire >
 
     GameManager .> data.Event : <<use>>
     GameManager .> models.FridayTest : <<call>>
@@ -332,7 +358,7 @@ package ui {
     }
 
     class EventUI extends godot.Control {
-        + is_showing_imprevu : Boolean
+        - _is_showing_imprevu : Boolean
     }
 
     ' Une carte de choix
@@ -340,10 +366,7 @@ package ui {
         + <<signal>> clicked(choice : Choice)
     }
 
-    class Shop extends godot.Control {
-        + <<signal>> item_purchased(item : Item, quantity : Integer)
-        + <<signal>> item_sold(item : Item, quantity : Integer)
-    }
+    class Shop extends godot.Control
 
     class ItemButton extends godot.Button {
         + <<signal>> item_selected(item : Item)
@@ -363,7 +386,7 @@ package ui {
 
     class FridayTestUI extends godot.Control
     class GradeChart extends godot.Control {
-        + scores : Real[*]
+        - _scores : Real[*]
     }
 
     class Weekend extends godot.Control
@@ -387,10 +410,10 @@ package ui {
     Shop .> ItemButton : <<instantiate>>
     Shop .> OwnedItemSlot : <<instantiate>>
 
-    EventUI "1" --> "0..1\n+ selected_choice" data.Choice : affiche le détail de >
-    EventUI "1" *--> "1\n+ full_info_scores_panel" ScoresPanel : contient >
-    EventUI "1" *--> "1\n+ week_frieze" WeekFrieze : contient >
-    EventUI "1" *--> "1\n+ money_tag" MoneyTag : contient >
+    EventUI "1" --> "0..1\n- _selected_choice" data.Choice : affiche le détail de >
+    EventUI "1" *--> "1\n- _full_info_scores_panel" ScoresPanel : contient >
+    EventUI "1" *--> "1\n- _week_frieze" WeekFrieze : contient >
+    EventUI "1" *--> "1\n- _money_tag" MoneyTag : contient >
     ChoiceUI "*" --> "1\n- _choice" data.Choice : montre >
 
     Shop "1" *--> "1\n- _purchase_confirmation_popup" PurchaseConfirmationPopup : contient >
@@ -400,16 +423,16 @@ package ui {
     PurchaseConfirmationPopup "*" --> "0..1\n- _item" data.Item : achète >
     SellConfirmationPopup "*" --> "0..1\n- _item" data.Item : vend >
 
-    FridayTestUI "1" *--> "1\n+ grade_chart" GradeChart : contient >
-    Weekend "1" *--> "1\n+ bed_hotspot" RoomHotspot : contient >
-    Weekend "1" *--> "1\n+ jacket_hotspot" RoomHotspot : contient >
-    Weekend "1" *--> "1\n+ books_hotspot" RoomHotspot : contient >
-    Weekend "1" *--> "1\n+ computer_hotspot" RoomHotspot : contient >
-    Weekend "1" *--> "1\n+ board_hotspot" RoomHotspot : contient >
-    Briefing "1" *--> "1\n+ carousel" PageCarousel : contient >
-    Briefing "1" *--> "1\n+ scores_panel" ScoresPanel : contient >
-    CharacterSelect "1" o--> "6\n+ characters" data.CharacterData : propose >
-    CharacterSelect "1" --> "0..1\n+ selected_character" data.CharacterData : a choisi >
+    FridayTestUI "1" *--> "1\n- _grade_chart" GradeChart : contient >
+    Weekend "1" *--> "1\n- _bed_hotspot" RoomHotspot : contient >
+    Weekend "1" *--> "1\n- _jacket_hotspot" RoomHotspot : contient >
+    Weekend "1" *--> "1\n- _books_hotspot" RoomHotspot : contient >
+    Weekend "1" *--> "1\n- _computer_hotspot" RoomHotspot : contient >
+    Weekend "1" *--> "1\n- _board_hotspot" RoomHotspot : contient >
+    Briefing "1" *--> "1\n- _carousel" PageCarousel : contient >
+    Briefing "1" *--> "1\n- _scores_panel" ScoresPanel : contient >
+    CharacterSelect "1" o--> "6\n- _characters" data.CharacterData : propose >
+    CharacterSelect "1" --> "0..1\n- _selected_character" data.CharacterData : a choisi >
 
     EventUI .> core.GameManager : <<call>>
     Shop .> core.GameManager : <<call>>

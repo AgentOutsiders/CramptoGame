@@ -36,24 +36,24 @@ const FREETYPE_NOTICE: Array[String] = [
 ]
 
 # Area that hides what goes out, list of the names and back button
-@onready var scroller: Control = %Scroller
-@onready var credits_list: VBoxContainer = %CreditsList
-@onready var back_button: Button = %BackButton
+@onready var _scroller: Control = %Scroller
+@onready var _credits_list: VBoxContainer = %CreditsList
+@onready var _back_button: Button = %BackButton
 
 # Time left before the scrolling starts
-var wait_time: float = START_PAUSE
+var _wait_time: float = START_PAUSE
 
 
 # Called when the scene is loaded
 func _ready() -> void:
-	build_credits()
+	_build_credits()
 
 	# When the back button is pressed, we call _on_back_pressed
-	back_button.pressed.connect(_on_back_pressed)
+	_back_button.pressed.connect(_on_back_pressed)
 
 	# When the mouse goes on the button it gets highlighted, and when it leaves it is not anymore
-	back_button.mouse_entered.connect(back_button.grab_focus)
-	back_button.mouse_exited.connect(back_button.release_focus)
+	_back_button.mouse_entered.connect(_back_button.grab_focus)
+	_back_button.mouse_exited.connect(_back_button.release_focus)
 
 	# We put the chosen highlighter color on the screen
 	Highlighter.apply(self)
@@ -62,62 +62,62 @@ func _ready() -> void:
 # Called every frame, delta is the time since the last frame
 func _process(delta: float) -> void:
 	# We wait a little before starting to scroll
-	if wait_time > 0:
-		wait_time = wait_time - delta
+	if _wait_time > 0:
+		_wait_time = _wait_time - delta
 		return
 
 	# We move the list up
-	credits_list.position.y = credits_list.position.y - SCROLL_SPEED * delta
+	_credits_list.position.y = _credits_list.position.y - SCROLL_SPEED * delta
 
 	# When the list is completely out at the top, we put it back at the bottom
-	if credits_list.position.y < -credits_list.size.y:
-		credits_list.position.y = scroller.size.y
+	if _credits_list.position.y < -_credits_list.size.y:
+		_credits_list.position.y = _scroller.size.y
 
 
 # Creates the labels of the credits from the SECTIONS list
-func build_credits() -> void:
-	var title_box: StyleBoxTexture = create_title_box()
+func _build_credits() -> void:
+	var title_box: StyleBoxTexture = _create_title_box()
 
 	for section in SECTIONS:
 		# The title of the section with a highlighter stroke behind it
-		var title: Label = create_label(section["title"], 36)
+		var title: Label = _create_label(section["title"], 36)
 		title.add_theme_stylebox_override("normal", title_box)
-		credits_list.add_child(title)
+		_credits_list.add_child(title)
 
 		# The lines of the section
 		for line in section["lines"]:
-			var line_label: Label = create_label(line, 28)
-			credits_list.add_child(line_label)
+			var line_label: Label = _create_label(line, 28)
+			_credits_list.add_child(line_label)
 
 		# An empty space between two sections
 		var spacer: Control = Control.new()
 		spacer.custom_minimum_size.y = 30
-		credits_list.add_child(spacer)
+		_credits_list.add_child(spacer)
 
 	# The MIT license of Godot asks to give its text with the game, we take it from the engine so it is exact
-	var license_title: Label = create_label("Licence de Godot Engine", 36)
+	var license_title: Label = _create_label("Licence de Godot Engine", 36)
 	license_title.add_theme_stylebox_override("normal", title_box)
-	credits_list.add_child(license_title)
+	_credits_list.add_child(license_title)
 	for line in Engine.get_license_text().split("\n"):
-		credits_list.add_child(create_label(line, LICENSE_FONT_SIZE))
+		_credits_list.add_child(_create_label(line, LICENSE_FONT_SIZE))
 
 	var spacer_end: Control = Control.new()
 	spacer_end.custom_minimum_size.y = 30
-	credits_list.add_child(spacer_end)
+	_credits_list.add_child(spacer_end)
 	for line in FREETYPE_NOTICE:
-		credits_list.add_child(create_label(line, LICENSE_FONT_SIZE))
+		_credits_list.add_child(_create_label(line, LICENSE_FONT_SIZE))
 
 	# The last line of the credits
 	var spacer_thanks: Control = Control.new()
 	spacer_thanks.custom_minimum_size.y = 30
-	credits_list.add_child(spacer_thanks)
-	var thanks: Label = create_label("Merci d'avoir joué !", 36)
+	_credits_list.add_child(spacer_thanks)
+	var thanks: Label = _create_label("Merci d'avoir joué !", 36)
 	thanks.add_theme_stylebox_override("normal", title_box)
-	credits_list.add_child(thanks)
+	_credits_list.add_child(thanks)
 
 
 # Creates the highlighter stroke shown behind the titles
-func create_title_box() -> StyleBoxTexture:
+func _create_title_box() -> StyleBoxTexture:
 	var box: StyleBoxTexture = StyleBoxTexture.new()
 	box.texture = Highlighter.get_image("credits_highlight.png")
 
@@ -134,7 +134,7 @@ func create_title_box() -> StyleBoxTexture:
 
 
 # Creates a centered label with our font and ink color
-func create_label(text: String, font_size: int) -> Label:
+func _create_label(text: String, font_size: int) -> Label:
 	var label: Label = Label.new()
 	label.text = text
 

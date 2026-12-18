@@ -5,6 +5,16 @@ class_name StatModifier
 @export var _flat_bonus: int = 0
 @export var _multiplier_bonus: float = 0.0
 
+
+# Creates an effect made in the code (not loaded from a .tres file)
+static func create(stat_type: StatType.Type, flat_bonus: int = 0, multiplier_bonus: float = 0.0) -> StatModifier:
+	var modifier: StatModifier = StatModifier.new()
+	modifier._stat_type = stat_type
+	modifier._flat_bonus = flat_bonus
+	modifier._multiplier_bonus = multiplier_bonus
+	return modifier
+
+
 func get_stat_type() -> StatType.Type:
 	return _stat_type
 
@@ -13,11 +23,3 @@ func get_flat_bonus() -> int:
 
 func get_multiplier_bonus() -> float:
 	return _multiplier_bonus
-
-# text shown in the popups, e.g. "Connaissances : +10" or "Sommeil : +0,80"
-func display_text() -> String:
-	var stat_name: String = StatType.display_name(_stat_type)
-	if StatType.is_multiplier(_stat_type):
-		# %.2f writes a dot, replaced by a comma for the French display
-		return "%s : %s" % [stat_name, ("%+.2f" % _multiplier_bonus).replace(".", ",")]
-	return "%s : %+d" % [stat_name, _flat_bonus]

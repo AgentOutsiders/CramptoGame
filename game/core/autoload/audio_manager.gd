@@ -6,9 +6,9 @@ extends Node
 const DEFAULT_SFX: float = 80.0
 
 # Player for the click sound, created in _ready
-var click_player: AudioStreamPlayer
+var _click_player: AudioStreamPlayer
 # Player for the cash register sound of the shop
-var cash_player: AudioStreamPlayer
+var _cash_player: AudioStreamPlayer
 
 # Current volume of the sound effects
 var sfx_volume: float = DEFAULT_SFX
@@ -17,16 +17,16 @@ var sfx_volume: float = DEFAULT_SFX
 # Called once when the game starts
 func _ready() -> void:
 	# We create the player for the click sound and put it on the SFX bus
-	click_player = AudioStreamPlayer.new()
-	click_player.stream = load("res://assets/sounds/press_button.mp3")
-	click_player.bus = "SFX"
-	add_child(click_player)
+	_click_player = AudioStreamPlayer.new()
+	_click_player.stream = load("res://assets/sounds/press_button.mp3")
+	_click_player.bus = "SFX"
+	add_child(_click_player)
 
 	# We create the player for the cash register sound, also on the SFX bus
-	cash_player = AudioStreamPlayer.new()
-	cash_player.stream = load("res://assets/sounds/cash_register.mp3")
-	cash_player.bus = "SFX"
-	add_child(cash_player)
+	_cash_player = AudioStreamPlayer.new()
+	_cash_player.stream = load("res://assets/sounds/cash_register.mp3")
+	_cash_player.bus = "SFX"
+	add_child(_cash_player)
 
 	# We set the default volume
 	set_sfx_volume(DEFAULT_SFX)
@@ -34,22 +34,22 @@ func _ready() -> void:
 
 # Plays the click sound when a button is pressed
 func play_click() -> void:
-	click_player.play()
+	_click_player.play()
 
 
 # Plays the cash register sound when something is bought or sold in the shop
 func play_cash() -> void:
-	cash_player.play()
+	_cash_player.play()
 
 
 # Changes the volume of the sound effects
 func set_sfx_volume(value: float) -> void:
 	sfx_volume = value
-	set_bus_volume("SFX", value)
+	_set_bus_volume("SFX", value)
 
 
 # Changes the volume of an audio bus with a value between 0 and 100
-func set_bus_volume(bus_name: String, value: float) -> void:
+func _set_bus_volume(bus_name: String, value: float) -> void:
 	var bus_index: int = AudioServer.get_bus_index(bus_name)
 
 	# Godot uses decibels, so we convert the percent into decibels

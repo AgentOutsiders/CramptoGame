@@ -4,56 +4,52 @@
 extends Control
 class_name EventUI
 
-#fenetre principale
-@onready var title_label: Label = %TitleLabel
-@onready var description_rich_text_label: RichTextLabel = %DescriptionRichTextLabel
+# Main window: the title and the text of the moment or of the "Imprévu"
+@onready var _title_label: Label = %TitleLabel
+@onready var _description_rich_text_label: RichTextLabel = %DescriptionRichTextLabel
 # Cards of the choices, on one or two rows
-@onready var choice_container: HFlowContainer = %ChoiceFlowContainer
-@onready var background_texture_rect: TextureRect = %BackgroundTextureRect
+@onready var _choice_container: HFlowContainer = %ChoiceFlowContainer
 # Blue veil over the background, visible in the evening
-@onready var night_tint_color_rect: ColorRect = %NightTintColorRect
-@onready var title_panel: PanelContainer = $MainVBoxContainer/TitlePanel
-@onready var description_panel: PanelContainer = $MainVBoxContainer/DescriptionPanel
+@onready var _night_tint_color_rect: ColorRect = %NightTintColorRect
+@onready var _title_panel: PanelContainer = $MainVBoxContainer/TitlePanel
+@onready var _description_panel: PanelContainer = $MainVBoxContainer/DescriptionPanel
 
 
-#fenetre avec toute les infos sur le choix (description, state et objet prérequis)
-@onready var full_info_choice_label: Label = %FullInfoChoiceLabel
-# Price of the choice on the paper page: free, a cost or a gain
-# Title "Prix" and the space above it, hidden when the choice is free
-@onready var full_info_choice_texture_rect: TextureRect = %FullInfoChoiceTextureRect
-@onready var full_info_description_rich_text_label: RichTextLabel = %FullInfoDescriptionRichTextLabel
-@onready var full_info_money_label: Label = %FullInfoMoneyLabel
+# Window with all the details of the choice: its name, its picture, its text, its money, its effects and the item it needs
+@onready var _full_info_choice_label: Label = %FullInfoChoiceLabel
+@onready var _full_info_choice_texture_rect: TextureRect = %FullInfoChoiceTextureRect
+@onready var _full_info_description_rich_text_label: RichTextLabel = %FullInfoDescriptionRichTextLabel
+# Money now and after the choice
+@onready var _full_info_money_label: Label = %FullInfoMoneyLabel
 # School results and mood with their stats, what the choice changes blinks
-@onready var full_info_scores_panel: ScoresPanel = %FullInfoScoresPanel
-@onready var full_info_item_texture_rect: TextureRect = %FullInfoItemTextureRect
-# Paper page on the left of the window, smaller when the choice needs no item
-@onready var left_page_panel: PanelContainer = %LeftPagePanel
-# Photo frame around the item picture
-@onready var full_info_item_frame: PanelContainer = %FullInfoItemFrame
-@onready var full_info_item_name_label: Label = %FullInfoItemNameLabel
+@onready var _full_info_scores_panel: ScoresPanel = %FullInfoScoresPanel
+@onready var _full_info_item_texture_rect: TextureRect = %FullInfoItemTextureRect
+# Paper page on the left of the window with the item, hidden when the choice needs no item
+@onready var _left_page_panel: PanelContainer = %LeftPagePanel
+@onready var _full_info_item_name_label: Label = %FullInfoItemNameLabel
 # Category written next to the name of the choice, created in the code
-var full_info_category_label: Label
-@onready var full_info_choice_color_rect: ColorRect = %FullInfoChoiceColorRect
-@onready var cancel_button: Button = %CancelButton
-@onready var confir_button: Button = %ConfirButton
+var _full_info_category_label: Label
+@onready var _full_info_choice_color_rect: ColorRect = %FullInfoChoiceColorRect
+@onready var _cancel_button: Button = %CancelButton
+@onready var _confir_button: Button = %ConfirButton
 
 # Paper tags at the top of the screen with the week and the money
-@onready var week_label: Label = %WeekLabel
-@onready var money_tag: MoneyTag = %MoneyTag
+@onready var _week_label: Label = %WeekLabel
+@onready var _money_tag: MoneyTag = %MoneyTag
 # Deadline of the residence permit, under the money tag, only for the characters who must renew it
-@onready var situation_tag: SituationTag = %SituationTag
+@onready var _situation_tag: SituationTag = %SituationTag
 # Frieze with the days of the week at the top of the screen
-@onready var week_frieze: WeekFrieze = %WeekFrieze
+@onready var _week_frieze: WeekFrieze = %WeekFrieze
 # Animation "Semaine X" played before the first choice of the week
-@onready var screen_intro: ScreenIntro = %ScreenIntro
+@onready var _screen_intro: ScreenIntro = %ScreenIntro
 
-var selected_choice: Choice = null
+var _selected_choice: Choice = null
 # True while an "Imprévu" is shown, false while the choices of the moment are shown
-var is_showing_imprevu: bool = false
+var _is_showing_imprevu: bool = false
 # True while the cards change, the player cannot click during this time
-var is_changing: bool = false
+var _is_changing: bool = false
 # Paper tag "Imprévu !" shown over the title, created in the code
-var imprevu_tag: Label
+var _imprevu_tag: Label
 
 # Colors of the money in the dark block: green for a gain, red for a loss
 const GAIN_COLOR: Color = Color(0.3, 0.85, 0.4)
@@ -89,9 +85,9 @@ const TITLE_FLIP_TIME: float = 0.16
 const NIGHT_TINT_TIME: float = 0.6
 
 # Blinking of the money, kept to stop it when the window closes
-var money_tween: Tween
+var _money_tween: Tween
 
-#Constante qui contient la scène choice
+# Scene of a choice card
 const CHOICE_SCENE: PackedScene = preload("res://ui/event/choice.tscn")
 
 
@@ -100,12 +96,12 @@ func _ready() -> void:
 	Highlighter.apply(self)
 
 	# When the mouse goes on a button it gets highlighted, and when it leaves it is not anymore
-	cancel_button.mouse_entered.connect(cancel_button.grab_focus)
-	cancel_button.mouse_exited.connect(cancel_button.release_focus)
-	confir_button.mouse_entered.connect(confir_button.grab_focus)
-	confir_button.mouse_exited.connect(confir_button.release_focus)
+	_cancel_button.mouse_entered.connect(_cancel_button.grab_focus)
+	_cancel_button.mouse_exited.connect(_cancel_button.release_focus)
+	_confir_button.mouse_entered.connect(_confir_button.grab_focus)
+	_confir_button.mouse_exited.connect(_confir_button.release_focus)
 
-	full_info_choice_color_rect.visible = false
+	_full_info_choice_color_rect.visible = false
 	_make_imprevu_tag()
 
 	# When the scene is started alone for a test, there is no game yet, so we create one
@@ -119,72 +115,72 @@ func _ready() -> void:
 		return
 
 	# The evening veil is already there if the screen opens in the evening
-	night_tint_color_rect.modulate.a = 1.0 if GameManager.current_slot == GameManager.DaySlot.EVENING else 0.0
+	_night_tint_color_rect.modulate.a = 1.0 if GameManager.current_slot == GameManager.DaySlot.EVENING else 0.0
 	_update_header()
 	_show_current_step()
 
 	# Before the first choice of the week, we show "Semaine X" then the screen appears
 	if GameManager.get_slot_index() == 0:
-		var nodes_to_reveal: Array[Control] = [title_panel, description_panel, choice_container, $ScoresButton]
-		screen_intro.play("Semaine " + str(GameManager.current_week), nodes_to_reveal)
-		await screen_intro.finished
+		var nodes_to_reveal: Array[Control] = [_title_panel, _description_panel, _choice_container, $ScoresButton]
+		_screen_intro.play("Semaine " + str(GameManager.current_week), nodes_to_reveal)
+		await _screen_intro.finished
 	else:
 		_deal_cards()
-	_show_imprevu_tag(is_showing_imprevu, true)
+	_show_imprevu_tag(_is_showing_imprevu)
 
 
 # Writes the week, the moment of the day and the money at the top of the screen
 func _update_header() -> void:
-	week_label.text = GameManager.get_week_text() + "\n" + GameManager.get_slot_title()
+	_week_label.text = GameManager.get_week_text() + "\n" + GameManager.get_slot_title()
 	var moment: String = "matin" if GameManager.current_slot == GameManager.DaySlot.MORNING else "soir"
 	# The current day is highlighted in the frieze, the days before it are finished
-	week_frieze.show_week([GameManager.current_day], GameManager.current_day, moment)
+	_week_frieze.show_week([GameManager.current_day], GameManager.current_day, moment)
 	# The money is green, orange or red depending on how much the player has
-	money_tag.show_money(GameManager.money)
-	situation_tag.show_situation()
-	situation_tag.place_under(money_tag)
+	_money_tag.show_money(GameManager.money)
+	_situation_tag.show_situation()
+	_situation_tag.place_under(_money_tag)
 
 
 # Shows the "Imprévu" of this moment if there is one, otherwise the choices of the moment
 func _show_current_step() -> void:
-	is_showing_imprevu = false
+	_is_showing_imprevu = false
 	if GameManager.has_imprevu_now():
 		var event: Event = GameManager.pick_event()
 		if event != null:
-			is_showing_imprevu = true
+			_is_showing_imprevu = true
 			_fill(event.get_title(), event.get_description(), event.get_choices())
 		else:
 			# No event could be found, so the "Imprévu" is skipped
 			GameManager.complete_imprevu()
 
-	if not is_showing_imprevu:
+	if not _is_showing_imprevu:
 		# The moments of the day only have a title: the cards need all the room
 		_fill(GameManager.get_slot_title(), "", GameManager.get_slot_choices())
 
 
 # Writes the title and the text, and creates one card for each choice
 func _fill(title: String, description: String, choices: Array[Choice]) -> void:
-	title_label.text = title
-	description_rich_text_label.text = description
-	description_panel.visible = description != ""
+	_title_label.text = title
+	_description_rich_text_label.text = description
+	_description_panel.visible = description != ""
 	# The cards are cut in rows of the same length: 5 cards make a row of 3 and a row of 2
 	var row_count: int = ceili(choices.size() / float(MAX_CARDS_PER_ROW))
 	var cards_per_row: int = ceili(choices.size() / float(maxi(row_count, 1)))
-	choice_container.custom_minimum_size.x = cards_per_row * CARD_WIDTH + (cards_per_row - 1) * CARD_GAP
-	for child in choice_container.get_children():
-		choice_container.remove_child(child)
+	_choice_container.custom_minimum_size.x = cards_per_row * CARD_WIDTH + (cards_per_row - 1) * CARD_GAP
+	for child in _choice_container.get_children():
+		_choice_container.remove_child(child)
 		child.queue_free()
 	for choice: Choice in choices:
 		var choice_ui: ChoiceUI = CHOICE_SCENE.instantiate()
-		choice_container.add_child(choice_ui)
+		_choice_container.add_child(choice_ui)
 		choice_ui.setup(choice)
-		choice_ui.clicked.connect(full_info_choice_setup)
+		choice_ui.clicked.connect(_full_info_choice_setup)
 
 
 # The cards are dealt one after the other: they come from below, a bit turned, and land in their place
 func _deal_cards() -> void:
-	is_changing = true
-	var cards: Array[Node] = choice_container.get_children()
+	_is_changing = true
+	var cards: Array[Node] = _choice_container.get_children()
 	for card: Control in cards:
 		card.modulate.a = 0.0
 	# We wait one frame so the container has placed the cards
@@ -204,12 +200,12 @@ func _deal_cards() -> void:
 		tween.kill()
 	else:
 		await tween.finished
-	is_changing = false
+	_is_changing = false
 
 
 # The cards fall down and disappear, before new ones are dealt
 func _remove_cards() -> void:
-	var cards: Array[Node] = choice_container.get_children()
+	var cards: Array[Node] = _choice_container.get_children()
 	if cards.is_empty():
 		return
 	var tween: Tween = create_tween().set_parallel(true)
@@ -223,34 +219,34 @@ func _remove_cards() -> void:
 
 # Goes to the next step of the week: the choices after an "Imprévu", or the next moment of the day
 func _go_to_next_step(is_new_moment: bool) -> void:
-	is_changing = true
+	_is_changing = true
 	await _remove_cards()
 
 	if is_new_moment:
 		# The title and the text turn like a sheet of paper, and the sky changes between day and night
 		var is_evening: bool = GameManager.current_slot == GameManager.DaySlot.EVENING
 		var tint: Tween = create_tween()
-		tint.tween_property(night_tint_color_rect, "modulate:a", 1.0 if is_evening else 0.0, NIGHT_TINT_TIME)
-		imprevu_tag.visible = false
+		tint.tween_property(_night_tint_color_rect, "modulate:a", 1.0 if is_evening else 0.0, NIGHT_TINT_TIME)
+		_imprevu_tag.visible = false
 		await _flip_papers(true)
 		_update_header()
 		_show_current_step()
 		# The new cards are hidden while the papers turn, so they do not show up before being dealt
-		for card: Control in choice_container.get_children():
+		for card: Control in _choice_container.get_children():
 			card.modulate.a = 0.0
 		await _flip_papers(false)
-		_show_imprevu_tag(is_showing_imprevu, true)
+		_show_imprevu_tag(_is_showing_imprevu)
 		_deal_cards()
 	else:
 		_show_current_step()
-		_show_imprevu_tag(is_showing_imprevu, true)
+		_show_imprevu_tag(_is_showing_imprevu)
 		_deal_cards()
 
 
 # Folds (is_closing) or unfolds the title and the text, like a sheet of paper that is turned
 func _flip_papers(is_closing: bool) -> void:
 	var tween: Tween = create_tween().set_parallel(true)
-	for panel: Control in [title_panel, description_panel]:
+	for panel: Control in [_title_panel, _description_panel]:
 		panel.pivot_offset = panel.size / 2
 		if is_closing:
 			tween.tween_property(panel, "scale:y", 0.0, TITLE_FLIP_TIME).set_ease(Tween.EASE_IN)
@@ -262,16 +258,16 @@ func _flip_papers(is_closing: bool) -> void:
 # Creates the paper tag "Imprévu !" written in red pen on a small paper
 # A paper is used instead of a highlighter stroke, so the red text can be read with every highlighter color
 func _make_imprevu_tag() -> void:
-	imprevu_tag = Label.new()
-	imprevu_tag.text = "Imprévu !"
-	imprevu_tag.add_theme_font_size_override("font_size", 40)
-	imprevu_tag.add_theme_color_override("font_color", IMPREVU_INK_COLOR)
-	imprevu_tag.add_theme_stylebox_override("normal", _make_imprevu_paper())
-	imprevu_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	imprevu_tag.visible = false
-	add_child(imprevu_tag)
+	_imprevu_tag = Label.new()
+	_imprevu_tag.text = "Imprévu !"
+	_imprevu_tag.add_theme_font_size_override("font_size", 40)
+	_imprevu_tag.add_theme_color_override("font_color", IMPREVU_INK_COLOR)
+	_imprevu_tag.add_theme_stylebox_override("normal", _make_imprevu_paper())
+	_imprevu_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_imprevu_tag.visible = false
+	add_child(_imprevu_tag)
 	# The tag must stay under the window of the choice details and the intro
-	move_child(imprevu_tag, full_info_choice_color_rect.get_index())
+	move_child(_imprevu_tag, _full_info_choice_color_rect.get_index())
 
 
 # Paper behind the "Imprévu !" text
@@ -292,75 +288,72 @@ func _make_imprevu_paper() -> StyleBoxTexture:
 
 
 # Shows or hides the "Imprévu !" tag on the top left corner of the title, it lands with a small bounce
-func _show_imprevu_tag(is_tag_shown: bool, animate: bool) -> void:
-	imprevu_tag.visible = is_tag_shown
+func _show_imprevu_tag(is_tag_shown: bool) -> void:
+	_imprevu_tag.visible = is_tag_shown
 	if not is_tag_shown:
 		return
 	# The tag is hidden while it waits for its place, so it does not show up before its animation
-	if animate:
-		imprevu_tag.modulate.a = 0.0
+	_imprevu_tag.modulate.a = 0.0
 	await get_tree().process_frame
-	imprevu_tag.reset_size()
-	imprevu_tag.position = title_panel.global_position + Vector2(-60, -imprevu_tag.size.y * 0.6)
-	imprevu_tag.pivot_offset = imprevu_tag.size / 2
-	imprevu_tag.rotation = -0.1
-	if animate:
-		imprevu_tag.scale = Vector2(1.8, 1.8)
-		imprevu_tag.modulate.a = 0.0
-		var tween: Tween = create_tween().set_parallel(true)
-		tween.tween_property(imprevu_tag, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tween.tween_property(imprevu_tag, "modulate:a", 1.0, 0.15)
+	_imprevu_tag.reset_size()
+	_imprevu_tag.position = _title_panel.global_position + Vector2(-60, -_imprevu_tag.size.y * 0.6)
+	_imprevu_tag.pivot_offset = _imprevu_tag.size / 2
+	_imprevu_tag.rotation = -0.1
+	_imprevu_tag.scale = Vector2(1.8, 1.8)
+	var tween: Tween = create_tween().set_parallel(true)
+	tween.tween_property(_imprevu_tag, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_imprevu_tag, "modulate:a", 1.0, 0.15)
 
 
-#Fonction connecté au signal clicked des choices qui permet de faire apparaitre la fenêtre full info choice avec les bonnes info évidement
-func full_info_choice_setup(choice : Choice) -> void :
-	if is_changing:
+# Opens the window of the details of a choice, called when its card is clicked
+func _full_info_choice_setup(choice : Choice) -> void :
+	if _is_changing:
 		return
-	selected_choice = choice
-	full_info_choice_label.text = choice.get_choice_name()
+	_selected_choice = choice
+	_full_info_choice_label.text = choice.get_choice_name()
 	# The name of the choice gets a highlighter stroke behind it, in the chosen color
-	full_info_choice_label.add_theme_stylebox_override("normal", create_highlight_box())
-	full_info_choice_texture_rect.texture = choice.get_image()
+	_full_info_choice_label.add_theme_stylebox_override("normal", _create_highlight_box())
+	_full_info_choice_texture_rect.texture = choice.get_image()
 	# The description, then the sentence that explains why the choice has these effects
 	var text: String = choice.get_description()
 	# In the morning, every choice of the day that is not a class is an absence: the attendance goes down
-	if not is_showing_imprevu and GameManager.is_absence(choice):
+	if not _is_showing_imprevu and GameManager.is_absence(choice):
 		text += PARAGRAPH_GAP + "[color=%s]Absence en cours :[/color] Ce choix compte comme un cours séché, ton assiduité baisse." % ABSENCE_COLOR
 		text += _get_scholarship_absence_text()
 	if choice.get_explanation() != "":
 		text += PARAGRAPH_GAP + "[color=%s]Pourquoi :[/color] %s" % [WHY_COLOR, choice.get_explanation()]
 	text += _get_item_text(choice)
-	full_info_description_rich_text_label.bbcode_enabled = true
-	full_info_description_rich_text_label.text = text
-	show_money(choice.get_money_impact())
+	_full_info_description_rich_text_label.bbcode_enabled = true
+	_full_info_description_rich_text_label.text = text
+	_show_money(choice.get_money_impact())
 	# We show the stats of the player, then what this choice changes blinks
-	full_info_scores_panel.set_values(GameManager.stats)
-	full_info_scores_panel.show_preview(GameManager.get_choice_effects(choice, not is_showing_imprevu), 1)
+	_full_info_scores_panel.set_values(GameManager.stats)
+	_full_info_scores_panel.show_preview(GameManager.get_choice_effects(choice, not _is_showing_imprevu), 1)
 	_show_full_info_category(choice.get_category())
 	# The paper on the left only shows the item the choice needs, it is hidden when there is no item
 	var has_item: bool = choice.get_required_item() != null
-	left_page_panel.visible = has_item
+	_left_page_panel.visible = has_item
 	if has_item:
-		full_info_item_name_label.text = choice.get_required_item().get_item_name()
-		full_info_item_texture_rect.texture = choice.get_required_item().get_texture()
-	full_info_choice_color_rect.visible = true
+		_full_info_item_name_label.text = choice.get_required_item().get_item_name()
+		_full_info_item_texture_rect.texture = choice.get_required_item().get_texture()
+	_full_info_choice_color_rect.visible = true
 
 
 # Writes the category next to the name of the choice, in the color of the category
 func _show_full_info_category(category: ChoiceCategory.Type) -> void:
-	if full_info_category_label == null:
-		full_info_category_label = Label.new()
-		full_info_category_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		full_info_category_label.add_theme_font_size_override("font_size", 24)
-		full_info_choice_label.add_sibling(full_info_category_label)
-	full_info_category_label.visible = category != ChoiceCategory.Type.NONE
-	full_info_category_label.text = ChoiceCategory.display_name(category).to_upper()
+	if _full_info_category_label == null:
+		_full_info_category_label = Label.new()
+		_full_info_category_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_full_info_category_label.add_theme_font_size_override("font_size", 24)
+		_full_info_choice_label.add_sibling(_full_info_category_label)
+	_full_info_category_label.visible = category != ChoiceCategory.Type.NONE
+	_full_info_category_label.text = ChoiceCategory.display_name(category).to_upper()
 	# The colors of the categories are made for the paper, they are made lighter to be read on the dark window
-	full_info_category_label.add_theme_color_override("font_color", ChoiceCategory.get_color(category).lightened(0.45))
+	_full_info_category_label.add_theme_color_override("font_color", ChoiceCategory.get_color(category).lightened(0.45))
 
 
 # Creates the highlighter stroke shown behind the name of the choice, like the titles of the credits
-func create_highlight_box() -> StyleBoxTexture:
+func _create_highlight_box() -> StyleBoxTexture:
 	var box: StyleBoxTexture = StyleBoxTexture.new()
 	box.texture = Highlighter.get_image("credits_highlight.png")
 
@@ -378,75 +371,75 @@ func create_highlight_box() -> StyleBoxTexture:
 
 # Shows the money now and after the choice: green for a gain, red for a loss
 # Like the stats, the new value blinks
-func show_money(amount: int) -> void:
-	stop_money_blink()
+func _show_money(amount: int) -> void:
+	_stop_money_blink()
 	var current: int = GameManager.money
 	if amount == 0:
-		full_info_money_label.text = str(current) + " €"
-		full_info_money_label.add_theme_color_override("font_color", NEUTRAL_COLOR)
+		_full_info_money_label.text = str(current) + " €"
+		_full_info_money_label.add_theme_color_override("font_color", NEUTRAL_COLOR)
 		return
 
-	full_info_money_label.text = str(current) + " € → " + str(current + amount) + " €"
+	_full_info_money_label.text = str(current) + " € → " + str(current + amount) + " €"
 	if amount > 0:
-		full_info_money_label.add_theme_color_override("font_color", GAIN_COLOR)
+		_full_info_money_label.add_theme_color_override("font_color", GAIN_COLOR)
 	else:
-		full_info_money_label.add_theme_color_override("font_color", LOSS_COLOR)
+		_full_info_money_label.add_theme_color_override("font_color", LOSS_COLOR)
 
 	# modulate:a = opacity of the label, it goes from 1 to 0.2 then back to 1, in a loop
-	money_tween = create_tween().set_loops()
-	money_tween.tween_property(full_info_money_label, "modulate:a", 0.2, MONEY_BLINK_DURATION)
-	money_tween.tween_property(full_info_money_label, "modulate:a", 1.0, MONEY_BLINK_DURATION)
+	_money_tween = create_tween().set_loops()
+	_money_tween.tween_property(_full_info_money_label, "modulate:a", 0.2, MONEY_BLINK_DURATION)
+	_money_tween.tween_property(_full_info_money_label, "modulate:a", 1.0, MONEY_BLINK_DURATION)
 
 
 # Stops the money blinking and makes the label fully visible again
-func stop_money_blink() -> void:
-	if money_tween:
-		money_tween.kill()
-	full_info_money_label.modulate.a = 1.0
+func _stop_money_blink() -> void:
+	if _money_tween:
+		_money_tween.kill()
+	_full_info_money_label.modulate.a = 1.0
 
 
 # Closes the window of the choice details
-func close_full_info() -> void:
+func _close_full_info() -> void:
 	# We stop the blinking of the stats and the money while the window is closed
-	full_info_scores_panel.clear_preview()
-	stop_money_blink()
-	full_info_choice_color_rect.visible = false
+	_full_info_scores_panel.clear_preview()
+	_stop_money_blink()
+	_full_info_choice_color_rect.visible = false
 
 
 func _on_cancel_button_pressed() -> void:
 	AudioManager.play_click()
-	close_full_info()
+	_close_full_info()
 
 
 func _on_confir_button_pressed() -> void:
 	AudioManager.play_click()
-	if selected_choice == null or is_changing:
+	if _selected_choice == null or _is_changing:
 		return
 
 	# An unavailable choice cannot be opened, but we check again in case the situation changed
-	if not selected_choice.is_available():
+	if not _selected_choice.is_available():
 		return
 
-	var choice: Choice = selected_choice
+	var choice: Choice = _selected_choice
 	GameManager.apply_money_change(choice.get_money_impact())
 	# A used up item leaves the inventory, the other items are kept
 	if choice.get_required_item() != null and choice.is_item_used_up():
 		GameManager.use_item(choice.get_required_item())
-	for modifier: StatModifier in GameManager.get_choice_effects(choice, not is_showing_imprevu):
+	for modifier: StatModifier in GameManager.get_choice_effects(choice, not _is_showing_imprevu):
 		GameManager.apply_stat_modifier(modifier)
 	# The choices of the day are counted: classes followed or skipped, work, leisure...
-	if not is_showing_imprevu:
+	if not _is_showing_imprevu:
 		GameManager.record_day_choice(choice)
-	selected_choice = null
-	close_full_info()
+	_selected_choice = null
+	_close_full_info()
 
 	if GameManager.is_game_over:
 		return
-	money_tag.show_money(GameManager.money)
+	_money_tag.show_money(GameManager.money)
 	# The absences and the steps of the residence permit may have changed
-	situation_tag.show_situation()
+	_situation_tag.show_situation()
 
-	if is_showing_imprevu:
+	if _is_showing_imprevu:
 		# After the "Imprévu", the player still makes the choice of this moment
 		GameManager.complete_imprevu()
 		_go_to_next_step(false)

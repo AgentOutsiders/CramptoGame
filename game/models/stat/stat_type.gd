@@ -1,6 +1,6 @@
 class_name StatType
 
-# KNOWLEDGE replaces the old SCIENTIFIC and LITERATURE stats, merged into one
+# Stats of the player: the gauges go from 0 to 100, the multipliers (see is_multiplier) from 0.5 to 2
 enum Type {
 	KNOWLEDGE,
 	METHODOLOGY,

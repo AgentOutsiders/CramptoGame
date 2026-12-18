@@ -22,7 +22,6 @@ _name = "Casque audio"
 _price = 120.0
 _texture = ExtResource("3_icon")
 _stat_modifiers = Array[ExtResource("1_mod")]([SubResource("Resource_method"), SubResource("Resource_leisure")])
-_description = "Un casque audio."
 _max_owned = 1
 _can_be_used_in_events = true
 metadata/_custom_type_script = "uid://cdjt27bxeesjj"

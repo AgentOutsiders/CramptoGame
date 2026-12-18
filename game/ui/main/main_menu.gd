@@ -2,28 +2,28 @@
 extends Control
 
 # The three buttons of the menu
-@onready var play_button: Button = $CenterContainer/VBoxContainer/PlayButton
-@onready var settings_button: Button = $CenterContainer/VBoxContainer/SettingsButton
-@onready var quit_button: Button = $CenterContainer/VBoxContainer/QuitButton
+@onready var _play_button: Button = $CenterContainer/VBoxContainer/PlayButton
+@onready var _settings_button: Button = $CenterContainer/VBoxContainer/SettingsButton
+@onready var _quit_button: Button = $CenterContainer/VBoxContainer/QuitButton
 
 
 # Called when the scene is loaded
 func _ready() -> void:
 	# When a button is pressed, we call its function written below
-	play_button.pressed.connect(_on_play_pressed)
-	settings_button.pressed.connect(_on_settings_pressed)
-	quit_button.pressed.connect(_on_quit_pressed)
+	_play_button.pressed.connect(_on_play_pressed)
+	_settings_button.pressed.connect(_on_settings_pressed)
+	_quit_button.pressed.connect(_on_quit_pressed)
 
 	# When the mouse goes on a button, the button takes the focus so it gets highlighted
-	play_button.mouse_entered.connect(play_button.grab_focus)
-	settings_button.mouse_entered.connect(settings_button.grab_focus)
-	quit_button.mouse_entered.connect(quit_button.grab_focus)
+	_play_button.mouse_entered.connect(_play_button.grab_focus)
+	_settings_button.mouse_entered.connect(_settings_button.grab_focus)
+	_quit_button.mouse_entered.connect(_quit_button.grab_focus)
 
 	# We put the chosen highlighter color on the menu
 	Highlighter.apply(self)
 
 	# The Play button is highlighted when the menu opens
-	play_button.grab_focus()
+	_play_button.grab_focus()
 
 
 # Goes to the mode select screen

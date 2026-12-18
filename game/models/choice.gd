@@ -41,7 +41,7 @@ const PERMIT_STEP_APPOINTMENT: int = 2
 
 
 # Variant used for the chosen character, null when the choice is used as it is
-func get_active_variant() -> ChoiceVariant:
+func _get_active_variant() -> ChoiceVariant:
 	for variant: ChoiceVariant in _variants:
 		if variant != null and Situation.is_met(variant.get_condition()):
 			return variant
@@ -49,27 +49,27 @@ func get_active_variant() -> ChoiceVariant:
 
 
 func get_choice_name() -> String :
-	var variant: ChoiceVariant = get_active_variant()
-	if variant != null and variant._name != "":
-		return variant._name
+	var variant: ChoiceVariant = _get_active_variant()
+	if variant != null and variant.get_variant_name() != "":
+		return variant.get_variant_name()
 	return _name
 
 func get_description() -> String :
-	var variant: ChoiceVariant = get_active_variant()
-	if variant != null and variant._description != "":
-		return variant._description
+	var variant: ChoiceVariant = _get_active_variant()
+	if variant != null and variant.get_description() != "":
+		return variant.get_description()
 	return _description
 
 func get_explanation() -> String :
-	var variant: ChoiceVariant = get_active_variant()
-	if variant != null and variant._explanation != "":
-		return variant._explanation
+	var variant: ChoiceVariant = _get_active_variant()
+	if variant != null and variant.get_explanation() != "":
+		return variant.get_explanation()
 	return _explanation
 
 func get_money_impact() -> int :
-	var variant: ChoiceVariant = get_active_variant()
+	var variant: ChoiceVariant = _get_active_variant()
 	if variant != null and variant.has_own_effects():
-		return variant._money_impact
+		return variant.get_money_impact()
 	return _money_impact
 
 func get_required_item() -> Item :
@@ -79,12 +79,11 @@ func is_item_used_up() -> bool :
 	return _is_item_used_up
 
 func get_stat_modifiers() -> Array[StatModifier] :
-	var variant: ChoiceVariant = get_active_variant()
+	var variant: ChoiceVariant = _get_active_variant()
 	if variant != null and variant.has_own_effects():
-		variant._stats_modifiers.make_read_only()
-		return variant._stats_modifiers
-	_stats_modifiers.make_read_only();
-	return _stats_modifiers;
+		return variant.get_stat_modifiers()
+	_stats_modifiers.make_read_only()
+	return _stats_modifiers
 
 func get_image() -> Texture2D :
 	return _image

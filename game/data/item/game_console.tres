@@ -20,5 +20,4 @@ _name = "Console de jeu"
 _price = 350.0
 _texture = ExtResource("3")
 _stat_modifiers = Array[ExtResource("1")]([SubResource("Mod_0"), SubResource("Mod_1")])
-_description = "Une console de jeu."
 _max_owned = 1

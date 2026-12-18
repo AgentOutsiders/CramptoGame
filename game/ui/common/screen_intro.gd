@@ -24,10 +24,10 @@ const REVEAL_START_SCALE: float = 0.92
 const STROKE_EXTRA_WIDTH: float = 90.0
 
 # Nodes of the scene, found with their unique name thanks to the % sign
-@onready var dim_rect: ColorRect = %DimRect
-@onready var paper: PanelContainer = %IntroPaper
-@onready var stroke: NinePatchRect = %IntroStroke
-@onready var intro_label: Label = %IntroLabel
+@onready var _dim_rect: ColorRect = %DimRect
+@onready var _paper: PanelContainer = %IntroPaper
+@onready var _stroke: NinePatchRect = %IntroStroke
+@onready var _intro_label: Label = %IntroLabel
 
 
 # Plays the whole animation with the text, then shows the nodes of the list
@@ -35,15 +35,15 @@ func play(text: String, nodes_to_reveal: Array[Control]) -> void:
 	# The intro is visible and stops the clicks on the screen behind it
 	visible = true
 	# The dark veil disappears at the end of the animation, so we show it again in case the intro is played twice
-	dim_rect.modulate.a = 1.0
-	intro_label.text = text
+	_dim_rect.modulate.a = 1.0
+	_intro_label.text = text
 
 	# The stroke takes the chosen highlighter color, and is as wide as the text
-	stroke.texture = Highlighter.get_image("credits_highlight.png")
-	var font: Font = intro_label.get_theme_font("font")
-	var font_size: int = intro_label.get_theme_font_size("font_size")
+	_stroke.texture = Highlighter.get_image("credits_highlight.png")
+	var font: Font = _intro_label.get_theme_font("font")
+	var font_size: int = _intro_label.get_theme_font_size("font_size")
 	var text_width: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	stroke.custom_minimum_size.x = text_width + STROKE_EXTRA_WIDTH
+	_stroke.custom_minimum_size.x = text_width + STROKE_EXTRA_WIDTH
 
 	# The elements of the screen are invisible and a bit smaller at the start
 	for node in nodes_to_reveal:
@@ -51,21 +51,21 @@ func play(text: String, nodes_to_reveal: Array[Control]) -> void:
 
 	# We wait one frame so the containers have placed the paper and the stroke
 	await get_tree().process_frame
-	var center_y: float = paper.position.y
+	var center_y: float = _paper.position.y
 
 	# The stroke grows from its left side, like a highlighter going from left to right
-	stroke.pivot_offset = Vector2(0, stroke.size.y / 2)
-	stroke.scale.x = 0.0
+	_stroke.pivot_offset = Vector2(0, _stroke.size.y / 2)
+	_stroke.scale.x = 0.0
 
 	# 1. The paper falls from the top of the screen and bounces a little in the middle
-	paper.position.y = center_y - PAPER_TRAVEL
+	_paper.position.y = center_y - PAPER_TRAVEL
 	var drop: Tween = create_tween()
-	drop.tween_property(paper, "position:y", center_y, DROP_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	drop.tween_property(_paper, "position:y", center_y, DROP_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await drop.finished
 
 	# 2. The highlighter stroke is drawn under the text
 	var draw: Tween = create_tween()
-	draw.tween_property(stroke, "scale:x", 1.0, STROKE_TIME).set_ease(Tween.EASE_OUT)
+	draw.tween_property(_stroke, "scale:x", 1.0, STROKE_TIME).set_ease(Tween.EASE_OUT)
 	await draw.finished
 
 	# 3. The paper stays a moment so the player can read it
@@ -73,8 +73,8 @@ func play(text: String, nodes_to_reveal: Array[Control]) -> void:
 
 	# 4. The paper flies to the top and the dark veil disappears, at the same time
 	var leave: Tween = create_tween().set_parallel(true)
-	leave.tween_property(paper, "position:y", center_y - PAPER_TRAVEL, LEAVE_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	leave.tween_property(dim_rect, "modulate:a", 0.0, LEAVE_TIME)
+	leave.tween_property(_paper, "position:y", center_y - PAPER_TRAVEL, LEAVE_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	leave.tween_property(_dim_rect, "modulate:a", 0.0, LEAVE_TIME)
 
 	# 5. The elements of the screen appear one after the other and grow to their real size
 	for i in range(nodes_to_reveal.size()):

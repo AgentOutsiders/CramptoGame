@@ -1,3 +1,4 @@
+# An "Imprévu": a problem of daily life, with the choices the player can make to answer it
 extends Resource
 class_name Event
 
@@ -9,10 +10,10 @@ class_name Event
 
 func get_title() -> String :
 	return _title
-	
+
 func get_description() -> String :
 	return _description
-	
+
 func get_choices() -> Array[Choice] :
 	_choices.make_read_only()
 	return _choices

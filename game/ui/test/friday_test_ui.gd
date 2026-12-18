@@ -16,48 +16,48 @@ const SCORE_COUNT_TIME: float = 0.8
 const WRITING_TIME: float = 0.9
 const STAMP_TIME: float = 0.35
 
-@onready var week_label: Label = %WeekLabel
-@onready var week_frieze: WeekFrieze = %WeekFrieze
-@onready var money_tag: MoneyTag = %MoneyTag
+@onready var _week_label: Label = %WeekLabel
+@onready var _week_frieze: WeekFrieze = %WeekFrieze
+@onready var _money_tag: MoneyTag = %MoneyTag
 # Deadline of the residence permit, under the money tag, only for the characters who must renew it
-@onready var situation_tag: SituationTag = %SituationTag
-@onready var papers_container: HBoxContainer = %PapersHBoxContainer
-@onready var sheet_panel: PanelContainer = %SheetPanel
-@onready var report_panel: PanelContainer = %ReportPanel
+@onready var _situation_tag: SituationTag = %SituationTag
+@onready var _papers_container: HBoxContainer = %PapersHBoxContainer
+@onready var _sheet_panel: PanelContainer = %SheetPanel
+@onready var _report_panel: PanelContainer = %ReportPanel
 # Big number in the middle of the copy: "?/20" before the test, then the school score
-@onready var grade_label: Label = %GradeLabel
+@onready var _grade_label: Label = %GradeLabel
 # Stamp under the score once the test is done: "Réussi" or "Échec"
-@onready var result_label: Label = %ResultLabel
-@onready var info_label: Label = %InfoLabel
-@onready var report_title_label: Label = %ReportTitleLabel
+@onready var _result_label: Label = %ResultLabel
+@onready var _info_label: Label = %InfoLabel
+@onready var _report_title_label: Label = %ReportTitleLabel
 # Curve of all the scores of the semester
-@onready var grade_chart: GradeChart = %GradeChart
-@onready var average_label: Label = %AverageLabel
-@onready var minimum_label: Label = %MinimumLabel
-@onready var action_button: Button = %ActionButton
-@onready var screen_intro: ScreenIntro = %ScreenIntro
+@onready var _grade_chart: GradeChart = %GradeChart
+@onready var _average_label: Label = %AverageLabel
+@onready var _minimum_label: Label = %MinimumLabel
+@onready var _action_button: Button = %ActionButton
+@onready var _screen_intro: ScreenIntro = %ScreenIntro
 
 # School score of the player, known once the test is done
-var score: float = 0.0
+var _score: float = 0.0
 # True once the test is done: the button then goes back to the Friday evening, or to the end screen
-var is_test_done: bool = false
+var _is_test_done: bool = false
 # True when the test is passed
-var is_test_passed: bool = false
+var _is_test_passed: bool = false
 # True while an animation runs, the button does nothing during this time
-var is_busy: bool = false
+var _is_busy: bool = false
 # Height of each paper given in the scene, before it is fitted to its lines
-var paper_base_heights: Dictionary = {}
+var _paper_base_heights: Dictionary = {}
 
 
 func _ready() -> void:
 	# We put the chosen highlighter color on the screen
 	Highlighter.apply(self)
-	action_button.mouse_entered.connect(action_button.grab_focus)
-	action_button.mouse_exited.connect(action_button.release_focus)
-	action_button.pressed.connect(_on_action_pressed)
+	_action_button.mouse_entered.connect(_action_button.grab_focus)
+	_action_button.mouse_exited.connect(_action_button.release_focus)
+	_action_button.pressed.connect(_on_action_pressed)
 	# The papers keep a height where their lines stay regular down to the bottom
-	for paper: PanelContainer in [sheet_panel, report_panel]:
-		paper_base_heights[paper] = paper.custom_minimum_size.y
+	for paper: PanelContainer in [_sheet_panel, _report_panel]:
+		_paper_base_heights[paper] = paper.custom_minimum_size.y
 		var content: Control = paper.get_child(0)
 		content.minimum_size_changed.connect(_fit_paper_lines.bind(paper), CONNECT_DEFERRED)
 		_fit_paper_lines(paper)
@@ -71,43 +71,43 @@ func _ready() -> void:
 		GameManager.current_slot = GameManager.DaySlot.EVENING
 
 	# The header shows Friday, with the test as the moment of the day
-	week_label.text = GameManager.get_week_text() + "\nVendredi après-midi"
-	week_frieze.show_week([GameManager.TEST_DAY], GameManager.TEST_DAY, "contrôle")
-	money_tag.show_money(GameManager.money)
-	situation_tag.show_situation()
-	situation_tag.place_under(money_tag)
+	_week_label.text = GameManager.get_week_text() + "\nVendredi après-midi"
+	_week_frieze.show_week([GameManager.TEST_DAY], GameManager.TEST_DAY, "contrôle")
+	_money_tag.show_money(GameManager.money)
+	_situation_tag.show_situation()
+	_situation_tag.place_under(_money_tag)
 
 	# The school score stays hidden until the test: the copy shows "?/20" on a highlighter stroke
-	grade_label.text = "?/20"
-	grade_label.add_theme_stylebox_override("normal", _make_highlight_box(12))
+	_grade_label.text = "?/20"
+	_grade_label.add_theme_stylebox_override("normal", _make_highlight_box())
 	# The stamp keeps its place under the score, but it is invisible until the result
-	result_label.modulate.a = 0.0
-	info_label.text = "Il faut au moins %d/20 de scolarité pour réussir le contrôle. Sinon, la partie s'arrête." % int(FridayTest.PASS_SCORE)
+	_result_label.modulate.a = 0.0
+	_info_label.text = "Il faut au moins %d/20 de scolarité pour réussir le contrôle. Sinon, la partie s'arrête." % int(FridayTest.PASS_SCORE)
 	_fill_report(false)
 
 	# "Contrôle" is shown first, then the papers appear
-	var nodes_to_reveal: Array[Control] = [papers_container, action_button, $ScoresButton]
-	screen_intro.play("Contrôle", nodes_to_reveal)
+	var nodes_to_reveal: Array[Control] = [_papers_container, _action_button, $ScoresButton]
+	_screen_intro.play("Contrôle", nodes_to_reveal)
 
 
 # Writes a school score out of 20
 func _write_score(value: float) -> void:
-	grade_label.text = FridayTest.format_score(value) + "/20"
+	_grade_label.text = FridayTest.format_score(value) + "/20"
 
 
 # Draws the curve of the scores of the semester on the report
 # When has_new_score is true, the last score is the one of this week and gets a highlight
 func _fill_report(has_new_score: bool) -> void:
-	report_title_label.text = "Relevé des contrôles"
+	_report_title_label.text = "Relevé des contrôles"
 	if GameManager.selected_mode == GameManager.GameMode.YEAR:
-		report_title_label.text += " · S%d" % GameManager.current_semester
+		_report_title_label.text += " · S%d" % GameManager.current_semester
 	var scores: Array[float] = GameManager.test_scores
-	grade_chart.show_scores(scores, GameManager.SEMESTER_DURATION_WEEKS, has_new_score)
+	_grade_chart.show_scores(scores, GameManager.SEMESTER_DURATION_WEEKS, has_new_score)
 
 	# The number of tests passed, out of the tests of the semester
-	average_label.text = "Contrôles réussis : %d/%d" % [_count_passed(scores), GameManager.SEMESTER_DURATION_WEEKS]
-	average_label.add_theme_color_override("font_color", INK_COLOR)
-	minimum_label.text = "Chaque vendredi, il faut au moins %d/20 de scolarité." % int(FridayTest.PASS_SCORE)
+	_average_label.text = "Contrôles réussis : %d/%d" % [_count_passed(scores), GameManager.SEMESTER_DURATION_WEEKS]
+	_average_label.add_theme_color_override("font_color", INK_COLOR)
+	_minimum_label.text = "Chaque vendredi, il faut au moins %d/20 de scolarité." % int(FridayTest.PASS_SCORE)
 
 
 # Number of tests passed in the given scores
@@ -121,10 +121,10 @@ func _count_passed(scores: Array[float]) -> int:
 
 func _on_action_pressed() -> void:
 	AudioManager.play_click()
-	if is_busy:
+	if _is_busy:
 		return
-	if is_test_done:
-		if is_test_passed:
+	if _is_test_done:
+		if _is_test_passed:
 			# Back to the day screen, for the Friday evening
 			get_tree().change_scene_to_file(GameManager.DAY_SCENE_PATH)
 		else:
@@ -136,57 +136,57 @@ func _on_action_pressed() -> void:
 
 # The player takes the test: the copy is written, the score counts up, then the result is stamped in green or red pen
 func _take_test() -> void:
-	is_busy = true
-	action_button.visible = false
-	is_test_passed = GameManager.take_friday_test()
-	score = GameManager.get_last_test_score()
+	_is_busy = true
+	_action_button.visible = false
+	_is_test_passed = GameManager.take_friday_test()
+	_score = GameManager.get_last_test_score()
 
 	# The copy shakes a bit while the player writes
-	info_label.text = "Tu écris ta copie..."
+	_info_label.text = "Tu écris ta copie..."
 	var writing: Tween = create_tween()
-	sheet_panel.pivot_offset = sheet_panel.size / 2
+	_sheet_panel.pivot_offset = _sheet_panel.size / 2
 	for step in range(6):
-		writing.tween_property(sheet_panel, "rotation", 0.004 if step % 2 == 0 else -0.004, WRITING_TIME / 6.0)
-	writing.tween_property(sheet_panel, "rotation", 0.0, 0.05)
+		writing.tween_property(_sheet_panel, "rotation", 0.004 if step % 2 == 0 else -0.004, WRITING_TIME / 6.0)
+	writing.tween_property(_sheet_panel, "rotation", 0.0, 0.05)
 	await writing.finished
 
 	# The school score counts up from 0 to its value
 	var counter: Tween = create_tween()
-	counter.tween_method(_write_score, 0.0, score, SCORE_COUNT_TIME).set_ease(Tween.EASE_OUT)
+	counter.tween_method(_write_score, 0.0, _score, SCORE_COUNT_TIME).set_ease(Tween.EASE_OUT)
 	await counter.finished
 
 	# The result comes under the score: it comes big and turned, then lands like a stamp
-	result_label.text = "Réussi" if is_test_passed else "Échec"
+	_result_label.text = "Réussi" if _is_test_passed else "Échec"
 	# Green pen for a success, red pen under 10/20, with a circle of the same color
-	var pen_color: Color = GAIN_COLOR if is_test_passed else RED_PEN_COLOR
-	result_label.add_theme_color_override("font_color", pen_color)
-	result_label.add_theme_stylebox_override("normal", _make_circle_box(pen_color))
+	var pen_color: Color = GAIN_COLOR if _is_test_passed else RED_PEN_COLOR
+	_result_label.add_theme_color_override("font_color", pen_color)
+	_result_label.add_theme_stylebox_override("normal", _make_circle_box(pen_color))
 	# We wait one frame so the label has the size of the result, then it turns around its middle
 	await get_tree().process_frame
-	result_label.pivot_offset = result_label.size / 2
-	result_label.scale = Vector2(2.4, 2.4)
-	result_label.rotation = -0.3
+	_result_label.pivot_offset = _result_label.size / 2
+	_result_label.scale = Vector2(2.4, 2.4)
+	_result_label.rotation = -0.3
 	var stamp: Tween = create_tween().set_parallel(true)
-	stamp.tween_property(result_label, "modulate:a", 1.0, STAMP_TIME * 0.5)
-	stamp.tween_property(result_label, "scale", Vector2.ONE, STAMP_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	stamp.tween_property(result_label, "rotation", -0.12, STAMP_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	stamp.tween_property(_result_label, "modulate:a", 1.0, STAMP_TIME * 0.5)
+	stamp.tween_property(_result_label, "scale", Vector2.ONE, STAMP_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	stamp.tween_property(_result_label, "rotation", -0.12, STAMP_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await stamp.finished
 	AudioManager.play_click()
 
 	# The text under the stamp explains where the semester is
-	info_label.text = _get_semester_text()
+	_info_label.text = _get_semester_text()
 	_fill_report(true)
-	_pop(average_label)
+	_pop(_average_label)
 
-	is_test_done = true
-	action_button.text = "Continuer"
-	action_button.visible = true
-	is_busy = false
+	_is_test_done = true
+	_action_button.text = "Continuer"
+	_action_button.visible = true
+	_is_busy = false
 
 
 # Text under the stamp: the minimum when the test is failed, otherwise the tests left in the semester
 func _get_semester_text() -> String:
-	if not is_test_passed:
+	if not _is_test_passed:
 		return "Il fallait au moins %d/20 de scolarité : la partie s'arrête." % int(FridayTest.PASS_SCORE)
 	var weeks_left: int = GameManager.SEMESTER_DURATION_WEEKS - GameManager.current_week
 	if weeks_left <= 0:
@@ -203,7 +203,7 @@ func _fit_paper_lines(paper: PanelContainer) -> void:
 	if box == null:
 		return
 	var content: Control = paper.get_child(0)
-	var height: float = maxf(paper_base_heights[paper], content.get_combined_minimum_size().y + box.get_minimum_size().y)
+	var height: float = maxf(_paper_base_heights[paper], content.get_combined_minimum_size().y + box.get_minimum_size().y)
 	var fixed_height: float = box.texture_margin_top + box.texture_margin_bottom
 	var line_count: int = ceili((height - fixed_height) / PAPER_LINE_SPACING)
 	paper.custom_minimum_size.y = line_count * PAPER_LINE_SPACING + fixed_height
@@ -231,15 +231,14 @@ func _make_circle_box(color: Color) -> StyleBoxFlat:
 	return box
 
 
-# Highlighter stroke behind a text, in the chosen color, like the names of the choices
-# vertical_margin is the space above and under the text: 0 keeps the height of the line
-func _make_highlight_box(vertical_margin: int) -> StyleBoxTexture:
+# Highlighter stroke behind the score, in the chosen color, like the names of the choices
+func _make_highlight_box() -> StyleBoxTexture:
 	var box: StyleBoxTexture = StyleBoxTexture.new()
 	box.texture = Highlighter.get_image("credits_highlight.png")
 	box.texture_margin_left = 48
 	box.texture_margin_right = 64
 	box.content_margin_left = 24
 	box.content_margin_right = 32
-	box.content_margin_top = vertical_margin
-	box.content_margin_bottom = vertical_margin
+	box.content_margin_top = 12
+	box.content_margin_bottom = 12
 	return box

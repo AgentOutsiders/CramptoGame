@@ -22,7 +22,6 @@ _name = "Cafetière"
 _price = 60.0
 _texture = ExtResource("3_icon")
 _stat_modifiers = Array[ExtResource("1_mod")]([SubResource("Resource_att"), SubResource("Resource_sleep")])
-_description = "Une cafetière."
 _max_owned = 1
 _can_be_used_in_events = true
 metadata/_custom_type_script = "uid://cdjt27bxeesjj"

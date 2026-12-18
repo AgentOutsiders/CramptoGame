@@ -28,7 +28,7 @@ const FLOAT_TIME: float = 1.2
 @export var tag_offset: Vector2 = Vector2.ZERO
 
 # true while the mouse is on the object
-var hovered: bool = false
+var _hovered: bool = false
 # Clickable pixels of the object, made from the click mask
 var _bitmap: BitMap
 var _tag: PanelContainer
@@ -113,7 +113,7 @@ func _has_point(point: Vector2) -> bool:
 
 # Draws the outline in the highlighter color when the mouse is on the object
 func _draw() -> void:
-	if hovered:
+	if _hovered:
 		draw_texture_rect(outline, Rect2(Vector2.ZERO, size), false, Highlighter.get_color())
 
 
@@ -125,10 +125,10 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _on_mouse_entered() -> void:
-	hovered = true
+	_hovered = true
 	queue_redraw()
 
 
 func _on_mouse_exited() -> void:
-	hovered = false
+	_hovered = false
 	queue_redraw()

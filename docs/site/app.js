@@ -737,7 +737,7 @@ function startTrialWeek() {
   trial.isTestDone = false;
   trial.weekLog = [];
   state.workSlots = 0;
-  // Like check_permit_file_by_parents() of the game: on the chosen week, the parents send the online file
+  // Like _check_permit_file_by_parents() of the game: on the chosen week, the parents send the online file
   if (trial.character.permitFileByParentsWeek > 0 && state.fileWeek === 0 && state.week >= trial.character.permitFileByParentsWeek) {
     state.fileWeek = state.week;
     trial.log.unshift("S" + state.week + " · Tes parents ont envoyé ton dossier en ligne.");

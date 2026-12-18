@@ -16,94 +16,85 @@ const CARD_GAP: float = 24.0
 const CARD_TOP_LIMIT: float = 180.0
 const CARD_BOTTOM_MARGIN: float = 20.0
 
-@onready var week_tag: PanelContainer = %WeekTag
-@onready var week_label: Label = %WeekLabel
-@onready var money_tag: MoneyTag = %MoneyTag
+@onready var _week_tag: PanelContainer = %WeekTag
+@onready var _week_label: Label = %WeekLabel
+@onready var _money_tag: MoneyTag = %MoneyTag
 # Deadline of the residence permit and state of the grant, only for the characters who have these rules
 # In the room it goes under the week tag, so it does not hide the board of the results
-@onready var situation_tag: SituationTag = %SituationTag
-@onready var week_frieze: WeekFrieze = %WeekFrieze
+@onready var _situation_tag: SituationTag = %SituationTag
+@onready var _week_frieze: WeekFrieze = %WeekFrieze
 
-@onready var bed_hotspot: RoomHotspot = %BedHotspot
-@onready var jacket_hotspot: RoomHotspot = %JacketHotspot
-@onready var books_hotspot: RoomHotspot = %BooksHotspot
-@onready var computer_hotspot: RoomHotspot = %ComputerHotspot
-@onready var board_hotspot: RoomHotspot = %BoardHotspot
+@onready var _bed_hotspot: RoomHotspot = %BedHotspot
+@onready var _jacket_hotspot: RoomHotspot = %JacketHotspot
+@onready var _books_hotspot: RoomHotspot = %BooksHotspot
+@onready var _computer_hotspot: RoomHotspot = %ComputerHotspot
+@onready var _board_hotspot: RoomHotspot = %BoardHotspot
 
 # Card shown next to the object under the mouse, and the box where its lines are written
-@onready var activity_card: PanelContainer = %ActivityCard
-@onready var card_box: VBoxContainer = %CardVBoxContainer
+@onready var _activity_card: PanelContainer = %ActivityCard
+@onready var _card_box: VBoxContainer = %CardVBoxContainer
 # Hidden button of the other screens, used to open the results window from the board
-@onready var scores_button: ScoresButton = %ScoresButton
+@onready var _scores_button: ScoresButton = %ScoresButton
 # Animation "Week-end" played when the week-end starts
-@onready var screen_intro: ScreenIntro = %ScreenIntro
+@onready var _screen_intro: ScreenIntro = %ScreenIntro
 
 # Effects of each activity on the stats
-var study_modifiers: Array[StatModifier] = []
-var socialize_modifiers: Array[StatModifier] = []
-var rest_modifiers: Array[StatModifier] = []
+var _study_modifiers: Array[StatModifier] = []
+var _socialize_modifiers: Array[StatModifier] = []
+var _rest_modifiers: Array[StatModifier] = []
 # Object whose card is shown, used to place the card again when its size changes
-var card_hotspot: RoomHotspot = null
+var _card_hotspot: RoomHotspot = null
 
 
 func _ready() -> void:
 	# We create the effects of each activity
 	# Each activity also costs a little, so the player has to balance them
 	# Studying at the week-end gives less than a revision during the week: no methodology
-	study_modifiers = [make_modifier(StatType.Type.KNOWLEDGE, 2), make_modifier(StatType.Type.LEISURE, -2)]
-	socialize_modifiers = [make_modifier(StatType.Type.SOCIAL_LIFE, 5), make_modifier(StatType.Type.LEISURE, 2), make_modifier(StatType.Type.SLEEP, 0, -0.03)]
-	rest_modifiers = [make_modifier(StatType.Type.SLEEP, 0, 0.05), make_modifier(StatType.Type.LEISURE, 1)]
+	_study_modifiers = [StatModifier.create(StatType.Type.KNOWLEDGE, 2), StatModifier.create(StatType.Type.LEISURE, -2)]
+	_socialize_modifiers = [StatModifier.create(StatType.Type.SOCIAL_LIFE, 5), StatModifier.create(StatType.Type.LEISURE, 2), StatModifier.create(StatType.Type.SLEEP, 0, -0.03)]
+	_rest_modifiers = [StatModifier.create(StatType.Type.SLEEP, 0, 0.05), StatModifier.create(StatType.Type.LEISURE, 1)]
 
 	# We show the week and the money of the player
-	week_label.text = GameManager.get_week_text() + "\nWeek-end"
+	_week_label.text = GameManager.get_week_text() + "\nWeek-end"
 	# The money is green, orange or red depending on how much the player has
-	money_tag.show_money(GameManager.money)
-	situation_tag.show_situation()
-	situation_tag.place_under(week_tag)
+	_money_tag.show_money(GameManager.money)
+	_situation_tag.show_situation()
+	_situation_tag.place_under(_week_tag)
 	# Saturday and Sunday are highlighted in the frieze, the five school days are finished
-	week_frieze.show_week([5, 6], GameManager.SCHOOL_DAYS_PER_WEEK)
+	_week_frieze.show_week([5, 6], GameManager.SCHOOL_DAYS_PER_WEEK)
 
 	# When the mouse goes on an object, its card shows what it does
 	# bind gives the object and the text of its card to the function when it is called
-	books_hotspot.mouse_entered.connect(_show_activity_card.bind(books_hotspot, "Réviser", study_modifiers))
-	jacket_hotspot.mouse_entered.connect(_show_activity_card.bind(jacket_hotspot, "Sortir", socialize_modifiers))
-	bed_hotspot.mouse_entered.connect(_show_activity_card.bind(bed_hotspot, "Se reposer", rest_modifiers))
-	computer_hotspot.mouse_entered.connect(_show_info_card.bind(computer_hotspot, "Boutique", "Acheter des objets qui t'aident pour tes stats."))
-	board_hotspot.mouse_entered.connect(_show_info_card.bind(board_hotspot, "Mes résultats", "Voir ta scolarité, ton moral et toutes tes stats."))
+	_books_hotspot.mouse_entered.connect(_show_activity_card.bind(_books_hotspot, "Réviser", _study_modifiers))
+	_jacket_hotspot.mouse_entered.connect(_show_activity_card.bind(_jacket_hotspot, "Sortir", _socialize_modifiers))
+	_bed_hotspot.mouse_entered.connect(_show_activity_card.bind(_bed_hotspot, "Se reposer", _rest_modifiers))
+	_computer_hotspot.mouse_entered.connect(_show_info_card.bind(_computer_hotspot, "Boutique", "Acheter des objets qui t'aident pour tes stats."))
+	_board_hotspot.mouse_entered.connect(_show_info_card.bind(_board_hotspot, "Mes résultats", "Voir ta scolarité, ton moral et toutes tes stats."))
 	# When the lines of the card change size, the card takes their new size
-	activity_card.minimum_size_changed.connect(_fit_card)
+	_activity_card.minimum_size_changed.connect(_fit_card)
 	# When the mouse leaves an object, its card is hidden
-	for hotspot in [books_hotspot, jacket_hotspot, bed_hotspot, computer_hotspot, board_hotspot]:
+	for hotspot in [_books_hotspot, _jacket_hotspot, _bed_hotspot, _computer_hotspot, _board_hotspot]:
 		hotspot.mouse_exited.connect(_hide_card)
 
 	# When an object is clicked, we call its function written below
-	books_hotspot.pressed.connect(_on_activity_pressed.bind(study_modifiers))
-	jacket_hotspot.pressed.connect(_on_activity_pressed.bind(socialize_modifiers))
-	bed_hotspot.pressed.connect(_on_activity_pressed.bind(rest_modifiers))
-	computer_hotspot.pressed.connect(_on_shop_pressed)
-	board_hotspot.pressed.connect(_on_board_pressed)
+	_books_hotspot.pressed.connect(_on_activity_pressed.bind(_study_modifiers))
+	_jacket_hotspot.pressed.connect(_on_activity_pressed.bind(_socialize_modifiers))
+	_bed_hotspot.pressed.connect(_on_activity_pressed.bind(_rest_modifiers))
+	_computer_hotspot.pressed.connect(_on_shop_pressed)
+	_board_hotspot.pressed.connect(_on_board_pressed)
 
 	# When the week-end starts, we show "Week-end" then the objects of the room appear
 	# We don't show it again when the player comes back from the shop
 	if GameManager.show_weekend_intro:
 		GameManager.show_weekend_intro = false
 		var nodes_to_reveal: Array[Control] = [$RoomControl]
-		screen_intro.play("Week-end", nodes_to_reveal)
+		_screen_intro.play("Week-end", nodes_to_reveal)
 
 
-# Creates the effect of an activity on one stat
-func make_modifier(stat_type: StatType.Type, flat_bonus: int = 0, multiplier_bonus: float = 0.0) -> StatModifier:
-	var modifier: StatModifier = StatModifier.new()
-	modifier._stat_type = stat_type
-	modifier._flat_bonus = flat_bonus
-	modifier._multiplier_bonus = multiplier_bonus
-	return modifier
-
-
-# Card of an activity: what each stat wins or loses, then the mood and the chance at the next test, before and after
+# Card of an activity: what each stat wins or loses, then the mood and the school score, before and after
 func _show_activity_card(hotspot: RoomHotspot, title: String, modifiers: Array[StatModifier]) -> void:
 	_clear_card()
-	card_box.add_child(_make_label(title, 28, TEXT_COLOR))
+	_card_box.add_child(_make_label(title, 28, TEXT_COLOR))
 
 	# One line for each stat changed by the activity, green when it goes up and red when it goes down
 	for modifier in modifiers:
@@ -114,9 +105,9 @@ func _show_activity_card(hotspot: RoomHotspot, title: String, modifiers: Array[S
 			change = modifier.get_multiplier_bonus()
 			text = ("%+.2f" % change).replace(".", ",")
 		var color: Color = GAIN_COLOR if change >= 0 else LOSS_COLOR
-		card_box.add_child(_make_row(StatType.display_name(type), text, color))
+		_card_box.add_child(_make_row(StatType.display_name(type), text, color))
 
-	card_box.add_child(_make_line())
+	_card_box.add_child(_make_line())
 
 	# The mood, computed with the stats after the activity
 	var before: Dictionary = GameManager.stats
@@ -127,67 +118,67 @@ func _show_activity_card(hotspot: RoomHotspot, title: String, modifiers: Array[S
 		var score_after: float = FridayTest.get_score(after)
 		var score_text: String = FridayTest.format_score(FridayTest.get_score(before)) + " → " + FridayTest.format_score(score_after)
 		var color: Color = TEXT_COLOR if FridayTest.is_passing(score_after) else LOSS_COLOR
-		card_box.add_child(_make_row("Scolarité", score_text, color))
+		_card_box.add_child(_make_row("Scolarité", score_text, color))
 
 	# The player must know that this choice ends the week-end
-	card_box.add_child(_make_label("Termine le week-end", 18, SOFT_TEXT_COLOR))
+	_card_box.add_child(_make_label("Termine le week-end", 18, SOFT_TEXT_COLOR))
 	_place_card(hotspot)
 
 
 # Card of an object that is not an activity: a title and a short text
 func _show_info_card(hotspot: RoomHotspot, title: String, text: String) -> void:
 	_clear_card()
-	card_box.add_child(_make_label(title, 28, TEXT_COLOR))
+	_card_box.add_child(_make_label(title, 28, TEXT_COLOR))
 	var label: Label = _make_label(text, 20, TEXT_COLOR)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size.x = 300
-	card_box.add_child(label)
-	card_box.add_child(_make_label("Ne termine pas le week-end", 18, SOFT_TEXT_COLOR))
+	_card_box.add_child(label)
+	_card_box.add_child(_make_label("Ne termine pas le week-end", 18, SOFT_TEXT_COLOR))
 	_place_card(hotspot)
 
 
-# Line "Scolarité   50 → 53", the new value is red when it is under the minimum
+# Line "Moral   50 → 53", the new value is red when it is under the minimum
 func _add_score_row(title: String, before: float, after: float, limit: float) -> void:
 	var color: Color = TEXT_COLOR
 	if after < limit:
 		color = LOSS_COLOR
-	card_box.add_child(_make_row(title, "%d → %d" % [before, after], color))
+	_card_box.add_child(_make_row(title, "%d → %d" % [before, after], color))
 
 
 # Removes the lines of the old card
 # They are taken out of the card at once: with queue_free alone they would stay until the end of the frame,
 # and the card would measure them with the new lines, leaving a big empty space when the mouse moves fast
 func _clear_card() -> void:
-	for child in card_box.get_children():
-		card_box.remove_child(child)
+	for child in _card_box.get_children():
+		_card_box.remove_child(child)
 		child.queue_free()
 
 
 # Shows the card next to the object
 func _place_card(hotspot: RoomHotspot) -> void:
-	card_hotspot = hotspot
-	activity_card.visible = true
+	_card_hotspot = hotspot
+	_activity_card.visible = true
 	_fit_card()
 
 
 # Gives the card the size of its lines, then puts it on the left of the object when the object is on the right of the screen, and the other way
 # Also called each time the lines change size, for example when a long text finds its width, so no empty space stays in the card
 func _fit_card() -> void:
-	if card_hotspot == null or not activity_card.visible:
+	if _card_hotspot == null or not _activity_card.visible:
 		return
-	activity_card.reset_size()
-	var card_size: Vector2 = activity_card.size
-	var object_rect: Rect2 = card_hotspot.get_global_rect()
+	_activity_card.reset_size()
+	var card_size: Vector2 = _activity_card.size
+	var object_rect: Rect2 = _card_hotspot.get_global_rect()
 	var x: float = object_rect.end.x + CARD_GAP
 	if object_rect.get_center().x > size.x / 2.0:
 		x = object_rect.position.x - card_size.x - CARD_GAP
 	var y: float = object_rect.get_center().y - card_size.y / 2.0
 	y = clampf(y, CARD_TOP_LIMIT, size.y - card_size.y - CARD_BOTTOM_MARGIN)
-	activity_card.position = Vector2(x, y)
+	_activity_card.position = Vector2(x, y)
 
 
 func _hide_card() -> void:
-	activity_card.visible = false
+	_activity_card.visible = false
 
 
 # Label written on the card
@@ -226,7 +217,7 @@ func _on_shop_pressed() -> void:
 func _on_board_pressed() -> void:
 	AudioManager.play_click()
 	_hide_card()
-	scores_button.open_window()
+	_scores_button.open_window()
 
 
 # Applies the effects of the chosen activity, then starts the next week

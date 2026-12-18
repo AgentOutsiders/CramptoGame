@@ -24,14 +24,14 @@ const HOVER_DISTANCE: float = 16.0
 # Time to draw the line to the new score, in seconds
 const DRAW_TIME: float = 0.6
 
-var scores: Array[float] = []
-var week_count: int = 16
+var _scores: Array[float] = []
+var _week_count: int = 16
 # Part of the last segment that is drawn, from 0 to 1, it grows when a new score comes
-var last_progress: float = 1.0
+var _last_progress: float = 1.0
 # True when the last point is the score of this week: it gets a highlighter circle
-var has_new_score: bool = false
+var _has_new_score: bool = false
 # Index of the point under the mouse, -1 when there is none
-var hovered_index: int = -1
+var _hovered_index: int = -1
 
 
 func _ready() -> void:
@@ -41,10 +41,10 @@ func _ready() -> void:
 
 # Shows the scores, and draws the line to the last one when it is new
 func show_scores(new_scores: Array[float], total_weeks: int, is_new: bool) -> void:
-	scores = new_scores.duplicate()
-	week_count = maxi(total_weeks, scores.size())
-	has_new_score = is_new
-	last_progress = 0.0 if is_new else 1.0
+	_scores = new_scores.duplicate()
+	_week_count = maxi(total_weeks, _scores.size())
+	_has_new_score = is_new
+	_last_progress = 0.0 if is_new else 1.0
 	queue_redraw()
 	if is_new:
 		var tween: Tween = create_tween()
@@ -52,13 +52,13 @@ func show_scores(new_scores: Array[float], total_weeks: int, is_new: bool) -> vo
 
 
 func _set_last_progress(value: float) -> void:
-	last_progress = value
+	_last_progress = value
 	queue_redraw()
 
 
 func _set_hovered_index(index: int) -> void:
-	if index != hovered_index:
-		hovered_index = index
+	if index != _hovered_index:
+		_hovered_index = index
 		queue_redraw()
 
 
@@ -66,8 +66,8 @@ func _set_hovered_index(index: int) -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var found: int = -1
-		for index in range(scores.size()):
-			if event.position.distance_to(_get_point(index, scores[index])) <= HOVER_DISTANCE:
+		for index in range(_scores.size()):
+			if event.position.distance_to(_get_point(index, _scores[index])) <= HOVER_DISTANCE:
 				found = index
 		_set_hovered_index(found)
 
@@ -76,7 +76,7 @@ func _gui_input(event: InputEvent) -> void:
 func _get_point(week_index: int, value: float) -> Vector2:
 	var width: float = size.x - LEFT_MARGIN - RIGHT_MARGIN
 	var height: float = size.y - TOP_MARGIN - BOTTOM_MARGIN
-	var x: float = LEFT_MARGIN + width * week_index / maxf(week_count - 1, 1)
+	var x: float = LEFT_MARGIN + width * week_index / maxf(_week_count - 1, 1)
 	var y: float = TOP_MARGIN + height * (1.0 - value / FridayTest.MAX_SCORE)
 	return Vector2(x, y)
 
@@ -103,46 +103,46 @@ func _draw_scale(font: Font) -> void:
 
 # Number of each week under the chart, darker for the weeks already done
 func _draw_weeks(font: Font) -> void:
-	for index in range(week_count):
+	for index in range(_week_count):
 		var x: float = _get_point(index, 0.0).x
 		var text: String = str(index + 1)
 		var text_width: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x
-		var color: Color = INK_COLOR if index < scores.size() else SOFT_INK_COLOR
+		var color: Color = INK_COLOR if index < _scores.size() else SOFT_INK_COLOR
 		draw_string(font, Vector2(x - text_width / 2, size.y - 4), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, color)
 		# The weeks to come are small empty circles on the bottom line
-		if index >= scores.size():
+		if index >= _scores.size():
 			draw_arc(_get_point(index, 0.0), 3.0, 0, TAU, 12, SOFT_INK_COLOR, 1.5, true)
 
 
 # Pen line between the scores, then a point on each score: red under the minimum
 func _draw_curve() -> void:
-	var last_index: int = scores.size() - 1
-	for index in range(1, scores.size()):
-		var start: Vector2 = _get_point(index - 1, scores[index - 1])
-		var end: Vector2 = _get_point(index, scores[index])
+	var last_index: int = _scores.size() - 1
+	for index in range(1, _scores.size()):
+		var start: Vector2 = _get_point(index - 1, _scores[index - 1])
+		var end: Vector2 = _get_point(index, _scores[index])
 		if index == last_index:
-			end = start.lerp(end, last_progress)
+			end = start.lerp(end, _last_progress)
 		draw_line(start, end, INK_COLOR, LINE_WIDTH, true)
-	for index in range(scores.size()):
+	for index in range(_scores.size()):
 		# The new point appears when the line reaches it
-		if index == last_index and last_progress < 1.0:
+		if index == last_index and _last_progress < 1.0:
 			continue
-		var point: Vector2 = _get_point(index, scores[index])
-		if index == hovered_index or (index == last_index and has_new_score):
+		var point: Vector2 = _get_point(index, _scores[index])
+		if index == _hovered_index or (index == last_index and _has_new_score):
 			draw_circle(point, POINT_RADIUS * 2.4, Color(Highlighter.get_color(), 0.6))
-		var color: Color = INK_COLOR if FridayTest.is_passing(scores[index]) else LOSS_COLOR
+		var color: Color = INK_COLOR if FridayTest.is_passing(_scores[index]) else LOSS_COLOR
 		draw_circle(point, POINT_RADIUS, color)
 
 
 # Small paper bubble above the point under the mouse, with the week and the score
 func _draw_bubble(font: Font) -> void:
-	if hovered_index < 0 or hovered_index >= scores.size():
+	if _hovered_index < 0 or _hovered_index >= _scores.size():
 		return
-	var value: float = scores[hovered_index]
-	var text: String = "Semaine %d : %s/20" % [hovered_index + 1, FridayTest.format_score(value)]
+	var value: float = _scores[_hovered_index]
+	var text: String = "Semaine %d : %s/20" % [_hovered_index + 1, FridayTest.format_score(value)]
 	var text_size: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, BUBBLE_FONT_SIZE)
 	var box_size: Vector2 = text_size + Vector2(20, 12)
-	var point: Vector2 = _get_point(hovered_index, value)
+	var point: Vector2 = _get_point(_hovered_index, value)
 	# The bubble goes above the point, or under it when there is no space, and stays inside the chart
 	var box_y: float = point.y - POINT_RADIUS * 3 - box_size.y
 	if box_y < 0:

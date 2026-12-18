@@ -19,11 +19,6 @@ static func get_score(values: Dictionary) -> float:
 	return clampf(knowledge * habits / KNOWLEDGE_PER_POINT, 0.0, MAX_SCORE)
 
 
-# School score of the player now, with their real stats
-static func get_current_score() -> float:
-	return get_score(GameManager.stats)
-
-
 # True when the score passes the test
 # The score is rounded like it is written, so a score shown as "10,0" always passes
 static func is_passing(score: float) -> bool:

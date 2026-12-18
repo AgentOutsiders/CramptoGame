@@ -1,4 +1,4 @@
-# Paper tag with the money of the player, used on the event and week-end screens
+# Paper tag with the money of the player, used on the day, test and week-end screens
 # The second line shows what the player earns or pays every 4 weeks, the details are shown on hover
 extends PanelContainer
 class_name MoneyTag
@@ -12,32 +12,32 @@ const EARN_COLOR: Color = Color(0.3, 0.85, 0.4)
 const PAY_COLOR: Color = Color(1, 0.45, 0.45)
 const BUBBLE_TEXT_COLOR: Color = Color(0.85, 0.88, 0.95)
 
-@onready var amount_label: Label = %AmountLabel
-@onready var monthly_label: Label = %MonthlyLabel
+@onready var _amount_label: Label = %AmountLabel
+@onready var _monthly_label: Label = %MonthlyLabel
 
 
 # Writes the money of the player with a color that shows if it is enough
 # Under one month of payments the money is low, under two months it is medium
 func show_money(money: int) -> void:
-	amount_label.text = str(money) + " €"
+	_amount_label.text = str(money) + " €"
 	var cost: int = -GameManager.get_monthly_balance()
 	if money < cost:
-		amount_label.add_theme_color_override("font_color", LOW_COLOR)
+		_amount_label.add_theme_color_override("font_color", LOW_COLOR)
 	elif money < cost * 2:
-		amount_label.add_theme_color_override("font_color", MEDIUM_COLOR)
+		_amount_label.add_theme_color_override("font_color", MEDIUM_COLOR)
 	else:
-		amount_label.add_theme_color_override("font_color", GOOD_COLOR)
+		_amount_label.add_theme_color_override("font_color", GOOD_COLOR)
 	_show_monthly()
 
 
 # Writes the monthly total: green with a + when the player earns money, red when they lose some
 func _show_monthly() -> void:
 	var balance: int = GameManager.get_monthly_balance()
-	monthly_label.text = _format(balance)
+	_monthly_label.text = _format(balance)
 	if balance >= 0:
-		monthly_label.add_theme_color_override("font_color", GOOD_COLOR)
+		_monthly_label.add_theme_color_override("font_color", GOOD_COLOR)
 	else:
-		monthly_label.add_theme_color_override("font_color", LOW_COLOR)
+		_monthly_label.add_theme_color_override("font_color", LOW_COLOR)
 	# A tooltip only shows when its text is not empty, the real content is made in _make_custom_tooltip
 	tooltip_text = "details"
 

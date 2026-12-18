@@ -57,6 +57,10 @@ const MAX_MULTIPLIER: float = 2.0
 # The mood goes from 0 to 100
 const MAX_MOOD: int = 100
 
+# Color of the titles and of the values, of the stat names and of the explanations, and of the maximum written after a score
+const TITLE_COLOR: Color = Color.WHITE
+const TEXT_COLOR: Color = Color(0.78, 0.83, 0.93)
+const MAXIMUM_COLOR: Color = Color(0.55, 0.62, 0.75)
 # All the small stat bars are blue, and orange when a choice changes them
 const STAT_COLOR: Color = Color(0.2, 0.55, 0.95)
 const CHANGE_COLOR: Color = Color(1, 0.65, 0.2)
@@ -104,8 +108,8 @@ func _ready() -> void:
 		columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		add_child(columns)
 		# The title is above the column, so the score row only says it is the current value
-		_add_section(_add_column(columns, SCHOOL, "Scolarité", school_icon, school_text), SCHOOL, "Actuel", SCHOOL_STATS)
-		_add_section(_add_column(columns, MOOD, "Moral", mood_icon, mood_text), MOOD, "Actuel", MOOD_STATS)
+		_add_section(_add_column(columns, "Scolarité", school_icon, school_text), SCHOOL, "Actuel", SCHOOL_STATS)
+		_add_section(_add_column(columns, "Moral", mood_icon, mood_text), MOOD, "Actuel", MOOD_STATS)
 	else:
 		# One grid for the two scores, so their bars and values are in the same columns
 		var grid: GridContainer = _make_grid()
@@ -118,7 +122,7 @@ func _ready() -> void:
 			grid.add_child(spacer)
 		_add_section(grid, MOOD, "Moral", MOOD_STATS)
 
-	_warning_label = _make_label("", stat_font_size, _danger_color())
+	_warning_label = _make_label("", stat_font_size, DANGER_COLOR)
 	_warning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_warning_label.custom_minimum_size.x = bar_width + value_width
 	_warning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -202,7 +206,7 @@ func _make_grid() -> GridContainer:
 
 
 # Adds a framed column with a title, a grid for a score and its explanation under it, returns the grid
-func _add_column(columns: HBoxContainer, key: String, title: String, icon: Texture2D, text: String) -> GridContainer:
+func _add_column(columns: HBoxContainer, title: String, icon: Texture2D, text: String) -> GridContainer:
 	var box: PanelContainer = PanelContainer.new()
 	# The column number is the number of columns already in the row
 	var index: int = columns.get_child_count()
@@ -223,7 +227,7 @@ func _add_column(columns: HBoxContainer, key: String, title: String, icon: Textu
 	header.add_theme_constant_override("separation", 12)
 	column.add_child(header)
 	header.add_child(_make_icon(icon, 64))
-	header.add_child(_make_label(title, score_font_size, _title_color()))
+	header.add_child(_make_label(title, score_font_size, TITLE_COLOR))
 
 	var grid: GridContainer = _make_grid()
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -237,7 +241,7 @@ func _add_column(columns: HBoxContainer, key: String, title: String, icon: Textu
 		text_row.add_theme_constant_override("separation", 12)
 		column.add_child(text_row)
 		text_row.add_child(_make_icon(info_icon, 52))
-		var label: Label = _make_label(text, stat_font_size, _text_color())
+		var label: Label = _make_label(text, stat_font_size, TEXT_COLOR)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		# Minimum width of 1 so the text wraps instead of making the column wider
 		label.custom_minimum_size.x = 1
@@ -249,7 +253,7 @@ func _add_column(columns: HBoxContainer, key: String, title: String, icon: Textu
 	return grid
 
 
-# Style of a framed box: a light border with round corners, also used by the briefing for the money
+# Style of a framed box: a light border with round corners, also used by the tutorial around its pictures
 static func make_box_style() -> StyleBoxFlat:
 	var style: StyleBoxFlat = StyleBoxFlat.new()
 	style.bg_color = Color(1, 1, 1, 0.04)
@@ -261,15 +265,6 @@ static func make_box_style() -> StyleBoxFlat:
 	style.content_margin_top = 20
 	style.content_margin_bottom = 20
 	return style
-
-
-# Thin line that separates two parts of a framed box, also used by the briefing
-static func make_line() -> ColorRect:
-	var line: ColorRect = ColorRect.new()
-	line.color = Color(0.55, 0.65, 0.85, 0.35)
-	line.custom_minimum_size.y = 2
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return line
 
 
 # Square icon of the given size, the picture keeps its proportions inside
@@ -286,24 +281,22 @@ func _make_icon(texture: Texture2D, icon_size: float) -> TextureRect:
 # Adds a score with its big bar, then one smaller row for each stat used to compute it
 func _add_section(grid: GridContainer, key: String, title: String, types: Array) -> void:
 	# The score row: bigger text and a thicker bar with a mark at the minimum
-	grid.add_child(_make_label(title, score_font_size, _title_color()))
-	var score_bar: ProgressBar = _make_bar(score_bar_height, _safe_color())
+	grid.add_child(_make_label(title, score_font_size, TITLE_COLOR))
+	var score_bar: ProgressBar = _make_bar(score_bar_height, SAFE_COLOR)
 	# The school score goes from 0 to 20, the mood from 0 to 100
 	if key == SCHOOL:
 		score_bar.max_value = FridayTest.MAX_SCORE
 		score_bar.step = 0.1
 	grid.add_child(score_bar)
 	_add_limit_mark(score_bar, key)
-	var score_label: Label = _make_label("", score_font_size, _safe_color())
-	score_label.custom_minimum_size.x = value_width
+	var score_label: Label = _make_label("", score_font_size, SAFE_COLOR)
 	# The maximum is written in grey after the value: "80 / 100"
 	var value_box: HBoxContainer = HBoxContainer.new()
 	value_box.add_theme_constant_override("separation", 0)
 	grid.add_child(value_box)
-	score_label.custom_minimum_size.x = 0
 	value_box.add_child(score_label)
 	# Its text is written in _update_rows
-	var maximum_label: Label = _make_label("", score_font_size, _maximum_color())
+	var maximum_label: Label = _make_label("", score_font_size, MAXIMUM_COLOR)
 	value_box.add_child(maximum_label)
 	_headers[key] = maximum_label
 	# The value width is kept for the whole "80 / 100", so nothing moves during a preview
@@ -315,7 +308,7 @@ func _add_section(grid: GridContainer, key: String, title: String, types: Array)
 	for type in types:
 		var name_margin: MarginContainer = MarginContainer.new()
 		name_margin.add_theme_constant_override("margin_left", stat_indent)
-		name_margin.add_child(_make_label(StatType.display_name(type), stat_font_size, _text_color()))
+		name_margin.add_child(_make_label(StatType.display_name(type), stat_font_size, TEXT_COLOR))
 		grid.add_child(name_margin)
 
 		var bar: ProgressBar = _make_bar(stat_bar_height, STAT_COLOR)
@@ -327,7 +320,7 @@ func _add_section(grid: GridContainer, key: String, title: String, types: Array)
 			bar.max_value = MAX_MULTIPLIER
 			bar.step = 0.01
 		grid.add_child(bar)
-		var label: Label = _make_label("", stat_font_size, _value_color(STAT_COLOR))
+		var label: Label = _make_label("", stat_font_size, STAT_COLOR)
 		grid.add_child(label)
 		_bars[type] = bar
 		_labels[type] = label
@@ -447,16 +440,16 @@ func _preview_row(key: Variant, current: float, target: float) -> void:
 func _color_stat(type: StatType.Type, color: Color) -> void:
 	var fill: StyleBoxFlat = _bars[type].get_theme_stylebox("fill") as StyleBoxFlat
 	fill.bg_color = color
-	_labels[type].add_theme_color_override("font_color", _value_color(color))
+	_labels[type].add_theme_color_override("font_color", color)
 
 
 # Puts a score in green, orange or red depending on how far it is from its limit
 func _color_score(key: String, score: float, limit: float, close_margin: float) -> void:
-	var color: Color = _safe_color()
+	var color: Color = SAFE_COLOR
 	if score < limit:
-		color = _danger_color()
+		color = DANGER_COLOR
 	elif score < limit + close_margin:
-		color = _close_color()
+		color = CLOSE_COLOR
 	_labels[key].add_theme_color_override("font_color", color)
 	var fill: StyleBoxFlat = _bars[key].get_theme_stylebox("fill") as StyleBoxFlat
 	fill.bg_color = color
@@ -499,36 +492,3 @@ func _make_bar(height: float, color: Color) -> ProgressBar:
 	bar.add_theme_stylebox_override("background", background)
 	bar.add_theme_stylebox_override("fill", fill)
 	return bar
-
-
-# Color of the titles and of the values
-func _title_color() -> Color:
-	return Color.WHITE
-
-
-# Color of the stat names and of the explanations
-func _text_color() -> Color:
-	return Color(0.78, 0.83, 0.93)
-
-
-# Color of the maximum written after a score
-func _maximum_color() -> Color:
-	return Color(0.55, 0.62, 0.75)
-
-
-# Color of the value of a stat
-func _value_color(color: Color) -> Color:
-	return color
-
-
-# Colors of a score: safe, close to the minimum, or under it
-func _safe_color() -> Color:
-	return _value_color(SAFE_COLOR)
-
-
-func _close_color() -> Color:
-	return _value_color(CLOSE_COLOR)
-
-
-func _danger_color() -> Color:
-	return _value_color(DANGER_COLOR)

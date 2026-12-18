@@ -31,16 +31,16 @@ const BOX_MARGIN: float = 28.0
 # A static variable keeps its value when the scene is loaded again
 static var has_seen_all_pages: bool = false
 
-@onready var scores_panel: ScoresPanel = %ScoresPanel
-@onready var money_panel: PanelContainer = %MoneyPanel
-@onready var situation_label: RichTextLabel = %SituationRichTextLabel
-@onready var balance_label: Label = %BalanceLabel
-@onready var weekly_panel: PanelContainer = %WeeklyPanel
-@onready var weekly_label: RichTextLabel = %WeeklyRichTextLabel
-@onready var carousel: PageCarousel = %PageCarousel
-@onready var pages_container: MarginContainer = %PagesContainer
-@onready var back_button: Button = %BackButton
-@onready var start_button: Button = %StartButton
+@onready var _scores_panel: ScoresPanel = %ScoresPanel
+@onready var _money_panel: PanelContainer = %MoneyPanel
+@onready var _situation_label: RichTextLabel = %SituationRichTextLabel
+@onready var _balance_label: Label = %BalanceLabel
+@onready var _weekly_panel: PanelContainer = %WeeklyPanel
+@onready var _weekly_label: RichTextLabel = %WeeklyRichTextLabel
+@onready var _carousel: PageCarousel = %PageCarousel
+@onready var _pages_container: MarginContainer = %PagesContainer
+@onready var _back_button: Button = %BackButton
+@onready var _start_button: Button = %StartButton
 
 
 func _ready() -> void:
@@ -48,54 +48,54 @@ func _ready() -> void:
 	Highlighter.apply(self)
 
 	# When the mouse goes on a button it gets highlighted, and when it leaves it is not anymore
-	back_button.mouse_entered.connect(back_button.grab_focus)
-	back_button.mouse_exited.connect(back_button.release_focus)
-	start_button.mouse_entered.connect(start_button.grab_focus)
-	start_button.mouse_exited.connect(start_button.release_focus)
+	_back_button.mouse_entered.connect(_back_button.grab_focus)
+	_back_button.mouse_exited.connect(_back_button.release_focus)
+	_start_button.mouse_entered.connect(_start_button.grab_focus)
+	_start_button.mouse_exited.connect(_start_button.release_focus)
 
 	# When a button is pressed, we call its function written below
-	back_button.pressed.connect(_on_back_pressed)
-	start_button.pressed.connect(_on_start_pressed)
+	_back_button.pressed.connect(_on_back_pressed)
+	_start_button.pressed.connect(_on_start_pressed)
 
 	# The text about the balance goes under the mood, at the end of its column
-	var columns: HBoxContainer = scores_panel.get_columns()
+	var columns: HBoxContainer = _scores_panel.get_columns()
 	var mood_column: VBoxContainer = columns.get_child(1).get_child(0)
-	balance_label.reparent(mood_column)
+	_balance_label.reparent(mood_column)
 
 	# The two boxes of the scores panel go in the container of the pages, with the money box and the box of each week
 	# Only the current page is visible, and the panel takes its height
-	var pages: Array[Control] = [columns.get_child(0), columns.get_child(1), money_panel, weekly_panel]
+	var pages: Array[Control] = [columns.get_child(0), columns.get_child(1), _money_panel, _weekly_panel]
 	for page in pages:
-		page.reparent(pages_container)
+		page.reparent(_pages_container)
 		page.custom_minimum_size = Vector2(PAGE_WIDTH, 0)
 	# The scores panel is now empty, we hide it
-	scores_panel.visible = false
+	_scores_panel.visible = false
 
 	# The start button is greyed until every page has been seen
-	start_button.disabled = not has_seen_all_pages
+	_start_button.disabled = not has_seen_all_pages
 	# When the player has seen the last page not seen yet, we call _on_all_pages_seen
-	carousel.all_pages_seen.connect(_on_all_pages_seen)
-	carousel.set_pages(pages)
-	weekly_label.text = _get_weekly_text()
+	_carousel.all_pages_seen.connect(_on_all_pages_seen)
+	_carousel.set_pages(pages)
+	_weekly_label.text = _get_weekly_text()
 
 	var character: CharacterData = GameManager.selected_character
 	if character == null:
 		# The scene was started alone for a test, we take the first character
 		character = load("res://data/character/character1.tres")
 		GameManager.selected_character = character
-	show_character(character)
+	_show_character(character)
 
 
 # Shows the two scores of the chosen character at the start of the game
-func show_character(character: CharacterData) -> void:
+func _show_character(character: CharacterData) -> void:
 	# We show the two scores of the character with the stats used to compute them
-	scores_panel.set_values(GameManager.make_start_stats(character))
+	_scores_panel.set_values(GameManager.make_start_stats(character))
 
 	# The label takes the width of the page, without the margins of the box
 	# The long names of the money lines are cut to fit their column, so each amount stays on the last line of its name
 	var label_width: float = PAGE_WIDTH - BOX_MARGIN * 2
 	var name_width: float = label_width - NAME_LEFT_PADDING - NAME_RIGHT_PADDING - _get_amounts_width(character) - WIDTH_MARGIN
-	situation_label.text = _get_money_text(character, name_width) + PARAGRAPH_GAP + _get_rules_text(character)
+	_situation_label.text = _get_money_text(character, name_width) + PARAGRAPH_GAP + _get_rules_text(character)
 
 
 # Goes back to the character select
@@ -109,7 +109,7 @@ func _on_back_pressed() -> void:
 # Every page has been seen: the player can start
 func _on_all_pages_seen() -> void:
 	has_seen_all_pages = true
-	start_button.disabled = false
+	_start_button.disabled = false
 
 
 # Goes to the tutorial, the game starts after it
@@ -163,7 +163,7 @@ func _make_weekly_row(stat: String, change: String, meaning: String, background:
 # Money at the start, then what is paid and earned every 4 weeks, with the total
 # name_width is the width of the column of the names, under 0 the names are not cut
 func _get_money_text(character: CharacterData, name_width: float) -> String:
-	var text: String = "[color=%s]Au départ : %d €[/color]\n" % [TITLE_COLOR, character.starting_money]
+	var text: String = "[color=%s]Au départ : %d €[/color]\n" % [TITLE_COLOR, character.get_starting_money()]
 	text += "[color=%s]Toutes les %d semaines :[/color]" % [TITLE_COLOR, GameManager.RENT_FREQUENCY_WEEKS]
 	# A table with two columns: the names on the left, the amounts on the right
 	text += "\n[table=2]"
@@ -187,8 +187,8 @@ func _make_row(name: String, amount: String, name_width: float) -> String:
 func _cut_text(text: String, width: float) -> PackedStringArray:
 	if width <= 0.0:
 		return PackedStringArray([text])
-	var font: Font = situation_label.get_theme_font("normal_font")
-	var font_size: int = situation_label.get_theme_font_size("normal_font_size")
+	var font: Font = _situation_label.get_theme_font("normal_font")
+	var font_size: int = _situation_label.get_theme_font_size("normal_font_size")
 	var lines: PackedStringArray = []
 	var line: String = ""
 	for word in text.split(" "):
@@ -204,8 +204,8 @@ func _cut_text(text: String, width: float) -> PackedStringArray:
 
 # Width of the widest amount of the money table, it is the width of the column of the amounts
 func _get_amounts_width(character: CharacterData) -> float:
-	var font: Font = situation_label.get_theme_font("normal_font")
-	var font_size: int = situation_label.get_theme_font_size("normal_font_size")
+	var font: Font = _situation_label.get_theme_font("normal_font")
+	var font_size: int = _situation_label.get_theme_font_size("normal_font_size")
 	var width: float = 0.0
 	var total: int = 0
 	var amounts: Array[int] = []
@@ -230,39 +230,39 @@ func _format_amount(amount: int) -> String:
 # The rules that come from the situation of the character, one line each
 func _get_rules_text(character: CharacterData) -> String:
 	var rules: Array[String] = []
-	if character.rent_payer == Situation.RENT_PAID_BY_PARENTS_VALUE:
+	if character.get_rent_payer() == Situation.RENT_PAID_BY_PARENTS_VALUE:
 		rules.append("Tes parents paient ton loyer : travailler n'est pas une obligation.")
-	elif character.rent_payer == Situation.RENT_LIVES_WITH_PARENTS:
+	elif character.get_rent_payer() == Situation.RENT_LIVES_WITH_PARENTS:
 		rules.append("Tu vis en famille : le soir, on compte aussi sur toi.")
-	elif character.rent_payer == Situation.RENT_HOST_FAMILY:
+	elif character.get_rent_payer() == Situation.RENT_HOST_FAMILY:
 		rules.append("Famille d'accueil : tes parents en paient une partie, le reste est pour toi.")
-	if character.scholarship == CharacterData.SCHOLARSHIP_HOUSING:
+	if character.get_scholarship() == CharacterData.SCHOLARSHIP_HOUSING:
 		rules.append("Colocation : l'aide au logement paie une partie du loyer, le reste est pour toi.")
-	if character.has_job:
+	if character.has_job():
 		var pay: int = (load(JOB_CHOICE_PATH) as Choice).get_money_impact()
 		rules.append("Job fixe le soir : %d € par service." % pay)
-	if character.nationality == Situation.NATIONALITY_OUTSIDE_EU:
+	if character.get_nationality() == Situation.NATIONALITY_OUTSIDE_EU:
 		rules.append("Hors UE : %d travaux au plus par semaine." % GameManager.MAX_WORK_SLOTS_PER_WEEK)
-	if character.scholarship == CharacterData.SCHOLARSHIP_CROUS:
+	if character.get_scholarship() == CharacterData.SCHOLARSHIP_CROUS:
 		rules.append("Bourse CROUS : suspendue jusqu'à la fin du semestre au %de cours séché." % GameManager.CROUS_MAX_ABSENCES)
-	elif character.scholarship == CharacterData.SCHOLARSHIP_MERIT:
+	elif character.get_scholarship() == CharacterData.SCHOLARSHIP_MERIT:
 		rules.append("Bourse au mérite : %d/20 de scolarité exigée au contrôle de la semaine %d, sinon elle baisse de moitié." % [
 			int(GameManager.MERIT_MIN_SCORE), GameManager.MERIT_REVIEW_WEEK])
-	if character.has_long_commute:
+	if character.has_long_commute():
 		rules.append("Une heure de trajet : chaque cours te coûte du sommeil.")
-	if character.is_learning_french:
+	if character.is_learning_french():
 		rules.append("Tu apprends le français : réviser et remplir des papiers te prend plus de temps.")
-	if character.residence_permit_week > 0 and character.permit_file_by_parents_week > 0:
+	if character.get_residence_permit_week() > 0 and character.get_permit_file_by_parents_week() > 0:
 		var price: int = -(load(APPOINTMENT_CHOICE_PATH) as Choice).get_money_impact()
 		rules.append(("Titre de séjour : il expire fin semaine %d. Tes parents envoient ton dossier en ligne en semaine %d : "
 			+ "à toi d'aller à la préfecture un matin, une semaine après au moins (%d\u00a0€). Sinon, OQTF.") % [
-				character.residence_permit_week, character.permit_file_by_parents_week, price])
-	elif character.residence_permit_week > 0:
+				character.get_residence_permit_week(), character.get_permit_file_by_parents_week(), price])
+	elif character.get_residence_permit_week() > 0:
 		var price: int = -(load(APPOINTMENT_CHOICE_PATH) as Choice).get_money_impact()
-		var evenings: String = "deux soirs" if character.is_learning_french else "un soir"
+		var evenings: String = "deux soirs" if character.is_learning_french() else "un soir"
 		rules.append(("Titre de séjour : il expire fin semaine %d. Dossier en ligne (%s), "
-			+ "puis préfecture un matin, une semaine après au moins (%d\u00a0€). Sinon, OQTF.") % [character.residence_permit_week, evenings, price])
-	elif character.nationality == Situation.NATIONALITY_EU:
+			+ "puis préfecture un matin, une semaine après au moins (%d\u00a0€). Sinon, OQTF.") % [character.get_residence_permit_week(), evenings, price])
+	elif character.get_nationality() == Situation.NATIONALITY_EU:
 		rules.append("Citoyens de l'UE : pas de titre de séjour à renouveler.")
 	rules.append("Sans argent pour payer, la partie s'arrête.")
 	return "• " + "\n• ".join(rules)

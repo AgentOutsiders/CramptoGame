@@ -1,4 +1,4 @@
-# Paper frieze with the days of the week, used on the day and week-end screens
+# Paper frieze with the days of the week, used on the day, test and week-end screens
 extends PanelContainer
 class_name WeekFrieze
 
@@ -10,7 +10,7 @@ const OTHER_DAY_COLOR: Color = Color(0.11, 0.14, 0.3, 0.35)
 # Time for the highlighter stroke of the current day to be drawn
 const STROKE_TIME: float = 0.3
 
-@onready var days_container: HBoxContainer = %DaysHBoxContainer
+@onready var _days_container: HBoxContainer = %DaysHBoxContainer
 
 
 # Creates the days of the week
@@ -18,7 +18,7 @@ const STROKE_TIME: float = 0.3
 # The days before finished_day_count are finished, they have a dot under them
 func show_week(highlighted_days: Array[int], finished_day_count: int = 0, moment_text: String = "") -> void:
 	# The frieze can be drawn again during the week, so we remove the old days
-	for child in days_container.get_children():
+	for child in _days_container.get_children():
 		child.queue_free()
 
 	for day in range(DAY_NAMES.size()):
@@ -26,7 +26,7 @@ func show_week(highlighted_days: Array[int], finished_day_count: int = 0, moment
 		day_box.custom_minimum_size = Vector2(108, 0)
 		day_box.add_theme_constant_override("separation", -18)
 		day_box.alignment = BoxContainer.ALIGNMENT_CENTER
-		days_container.add_child(day_box)
+		_days_container.add_child(day_box)
 
 		# Name of the day
 		var day_label: Label = Label.new()

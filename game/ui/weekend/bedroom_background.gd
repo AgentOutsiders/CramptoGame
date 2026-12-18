@@ -16,11 +16,11 @@ const COLUMNS: int = 12
 const FRAME_TIME: float = 0.08
 
 # Picture over the room that shows the window animation
-var window: TextureRect
-var atlas: AtlasTexture
-var frame: int = 0
-var frame_count: int = 1
-var time: float = 0.0
+var _window: TextureRect
+var _atlas: AtlasTexture
+var _frame: int = 0
+var _frame_count: int = 1
+var _time: float = 0.0
 
 
 func _ready() -> void:
@@ -30,38 +30,38 @@ func _ready() -> void:
 	var file: String = SeasonBackground.FILES[index].get_basename()
 	texture = load(FOLDER + file + ".png")
 
-	atlas = AtlasTexture.new()
-	atlas.atlas = load(FOLDER + file + "_window.png")
-	frame_count = COLUMNS * floori(atlas.atlas.get_height() / float(FRAME_HEIGHT))
+	_atlas = AtlasTexture.new()
+	_atlas.atlas = load(FOLDER + file + "_window.png")
+	_frame_count = COLUMNS * floori(_atlas.atlas.get_height() / float(FRAME_HEIGHT))
 
 	# The window follows the room picture when the screen is resized, because the anchors are in percent
-	window = TextureRect.new()
-	window.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	window.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	window.anchor_left = WINDOW_RECT.position.x / ROOM_SIZE.x
-	window.anchor_top = WINDOW_RECT.position.y / ROOM_SIZE.y
-	window.anchor_right = WINDOW_RECT.end.x / ROOM_SIZE.x
-	window.anchor_bottom = WINDOW_RECT.end.y / ROOM_SIZE.y
-	window.texture = atlas
-	add_child(window)
+	_window = TextureRect.new()
+	_window.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_window.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_window.anchor_left = WINDOW_RECT.position.x / ROOM_SIZE.x
+	_window.anchor_top = WINDOW_RECT.position.y / ROOM_SIZE.y
+	_window.anchor_right = WINDOW_RECT.end.x / ROOM_SIZE.x
+	_window.anchor_bottom = WINDOW_RECT.end.y / ROOM_SIZE.y
+	_window.texture = _atlas
+	add_child(_window)
 
 	# The first frame depends on the time since the game was launched, like SeasonBackground
-	frame = floori(Time.get_ticks_msec() / (FRAME_TIME * 1000.0)) % frame_count
-	show_frame(frame)
+	_frame = floori(Time.get_ticks_msec() / (FRAME_TIME * 1000.0)) % _frame_count
+	_show_frame(_frame)
 
 
 # Called every frame, goes to the next picture of the animation every FRAME_TIME seconds
 func _process(delta: float) -> void:
-	time = time + delta
-	if time >= FRAME_TIME:
-		time = time - FRAME_TIME
-		frame = (frame + 1) % frame_count
-		show_frame(frame)
+	_time = _time + delta
+	if _time >= FRAME_TIME:
+		_time = _time - FRAME_TIME
+		_frame = (_frame + 1) % _frame_count
+		_show_frame(_frame)
 
 
 # Shows one frame by moving the visible part of the window sheet
-func show_frame(number: int) -> void:
+func _show_frame(number: int) -> void:
 	var x: int = (number % COLUMNS) * FRAME_WIDTH
 	var y: int = floori(number / float(COLUMNS)) * FRAME_HEIGHT
-	atlas.region = Rect2(x, y, FRAME_WIDTH, FRAME_HEIGHT)
+	_atlas.region = Rect2(x, y, FRAME_WIDTH, FRAME_HEIGHT)

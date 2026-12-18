@@ -29,13 +29,13 @@ func get_color() -> Color:
 
 
 # Returns the image folder of the current color
-func get_folder() -> String:
+func _get_folder() -> String:
 	return IMAGES_PATH + COLORS[current_index]["folder"] + "/"
 
 
 # Loads an image from the folder of the current color
 func get_image(file_name: String) -> Texture2D:
-	return load(get_folder() + file_name)
+	return load(_get_folder() + file_name)
 
 
 # Puts the current color on a node and on all its children

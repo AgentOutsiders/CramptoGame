@@ -576,11 +576,11 @@ Une version précédente des personnages utilisait d'autres situations. Leurs r�
 
 | Règle | Ce qu'elle fait | Où |
 |---|---|---|
-| **Bourse CROUS** (`scholarship` = Bourse CROUS) | Suspendue jusqu'à la fin du semestre au 4ᵉ cours séché ; l'étiquette compte les absences | `game_manager.gd` (`CROUS_MAX_ABSENCES`) |
-| **Bourse au mérite** (`scholarship` = Bourse au mérite) | Réduite de moitié si la scolarité est sous 12/20 au contrôle de la semaine 8 | `game_manager.gd` (`MERIT_…`) |
-| **Trajet long** (`has_long_commute`) | Chaque cours coûte Sommeil −0,03 au lieu de −0,01 | variante de `aller_en_cours.tres` |
-| **Loyer payé par les parents** (`rent_payer` = Ses parents) | Le loyer part puis revient : le total est nul | `get_situation_lines()` |
-| **Participation à la maison** (vit chez ses parents avec `rent_amount` > 0) | Une somme à donner à la maison toutes les 4 semaines | `get_situation_lines()` |
+| **Bourse CROUS** (`_scholarship` = Bourse CROUS) | Suspendue jusqu'à la fin du semestre au 4ᵉ cours séché ; l'étiquette compte les absences | `game_manager.gd` (`CROUS_MAX_ABSENCES`) |
+| **Bourse au mérite** (`_scholarship` = Bourse au mérite) | Réduite de moitié si la scolarité est sous 12/20 au contrôle de la semaine 8 | `game_manager.gd` (`MERIT_…`) |
+| **Trajet long** (`_has_long_commute`) | Chaque cours coûte Sommeil −0,03 au lieu de −0,01 | variante de `aller_en_cours.tres` |
+| **Loyer payé par les parents** (`_rent_payer` = Ses parents) | Le loyer part puis revient : le total est nul | `get_situation_lines()` |
+| **Participation à la maison** (vit chez ses parents avec `_rent_amount` > 0) | Une somme à donner à la maison toutes les 4 semaines | `get_situation_lines()` |
 
 ---
 
@@ -907,13 +907,13 @@ Les règles inspirées de la réalité sont marquées dans le code par un commen
 - Moteur : **Godot 4.7**, langage **GDScript**.
 - Le projet Godot est dans le dossier `game/`.
 - Le jeu exporté (Windows et Linux) et les installateurs sont produits dans `build/`, ignoré par git (voir A.11).
-- Conventions de nommage : voir `docs/naming_rules.md` (`snake_case` pour les variables et fonctions, `PascalCase` pour les classes, `SCREAMING_SNAKE_CASE` pour les constantes, `is_` / `has_` / `can_` pour les booléens). Les commentaires du code sont en anglais simple ; les textes du jeu sont en français.
+- Conventions de nommage : voir `docs/naming_rules.md` (`snake_case` pour les variables et fonctions, `PascalCase` pour les classes, `SCREAMING_SNAKE_CASE` pour les constantes, `is_` / `has_` / `can_` pour les booléens). Nous suivons la règle de `naming_rules.md` pour les attributs comme pour les méthodes. Une méthode est publique si un autre script l'appelle, privée (`_nom()`) sinon ; les fonctions branchées sur un signal sont privées (`_on_back_pressed()`). Un attribut est **privé** (`_nom`) quand seul son propre script s'en sert : les nœuds et l'état interne d'un écran, et les champs des données fixes (`.tres`), lus par des getters sans setter car ces données sont partagées et en lecture seule. Il est **public** quand d'autres scripts en ont besoin : l'état de la partie dans `GameManager`, les réglages des autoloads modifiés par l'écran des paramètres, et les `@export` des composants d'interface, réglés dans l'inspecteur par chaque scène qui les utilise. Les commentaires du code sont en anglais simple ; les textes du jeu sont en français.
 
 ### A.2 Où sont les règles
 
 | Fichier | Contenu |
 |---|---|
-| `core/autoload/game_manager.gd` | **Le cœur du jeu** (autoload `GameManager`) : toutes les constantes de règles, l'état de la partie, le déroulé des semaines, les paiements, le titre de séjour, l'usure, les défaites. Les dossiers de `data/` ne sont lus qu'une fois : `load_resources` garde leurs ressources dans un cache (`resource_cache`) |
+| `core/autoload/game_manager.gd` | **Le cœur du jeu** (autoload `GameManager`) : toutes les constantes de règles, l'état de la partie, le déroulé des semaines, les paiements, le titre de séjour, l'usure, les défaites. Les dossiers de `data/` ne sont lus qu'une fois : `_load_resources` garde leurs ressources dans un cache (`resource_cache`) |
 | `models/friday_test.gd` | Le calcul de la scolarité (sur 20) et la règle du contrôle (au moins 10/20 pour le réussir) |
 | `models/situation.gd` | Les situations (`Situation.Type`) qui débloquent ou modifient les choix, et les raisons affichées sur les cartes grisées |
 | `models/choice.gd` | Un choix : texte, effets, catégorie, moments, conditions, situations qui le retirent du soir, variantes, étape du titre de séjour, raison d'indisponibilité |
@@ -969,11 +969,11 @@ Dans `models/friday_test.gd` : `KNOWLEDGE_PER_POINT` = 5 (connaissances pour un 
 
 Ouvrir `data/character/characterX.tres` dans l'inspecteur de Godot :
 
-- **Stats** : `knowledge`, `social_life`, `hobby` (0 à 100) ; `methodology`, `attendance`, `sleep` (×0,5 à ×2).
-- **Situation** : `mobility` (profil), `nationality` (Française, Citoyen de l'UE, Hors UE), `rent_payer` (lui-même, ses parents, vit chez ses parents, famille d'accueil), `has_job`, `scholarship` (aucune, CROUS, mérite, aide au logement), `is_learning_french`, `is_family_abroad`, `has_long_commute`, `residence_permit_week` (0 = pas de titre de séjour), `permit_file_by_parents_week` (semaine où les parents envoient le dossier en ligne, 0 = le personnage le fait seul).
-- **Money** : `starting_money`, `rent_amount` (loyer ou famille d'accueil), `scholarship_amount` (bourse ou aide au logement), `family_support` (virement des parents, ou leur part de la famille d'accueil).
+- **Stats** : `_knowledge`, `_social_life`, `_hobby` (0 à 100) ; `_methodology`, `_attendance`, `_sleep` (×0,5 à ×2).
+- **Situation** : `_mobility` (profil), `_nationality` (Française, Citoyen de l'UE, Hors UE), `_rent_payer` (lui-même, ses parents, vit chez ses parents, famille d'accueil), `_has_job`, `_scholarship` (aucune, CROUS, mérite, aide au logement), `_is_learning_french`, `_is_family_abroad`, `_has_long_commute`, `_residence_permit_week` (0 = pas de titre de séjour), `_permit_file_by_parents_week` (semaine où les parents envoient le dossier en ligne, 0 = le personnage le fait seul).
+- **Money** : `_starting_money`, `_rent_amount` (loyer ou famille d'accueil), `_scholarship_amount` (bourse ou aide au logement), `_family_support` (virement des parents, ou leur part de la famille d'accueil).
 
-Le briefing, l'étiquette du porte-monnaie, l'étiquette de situation et les règles se mettent à jour seuls à partir de ces valeurs.
+Le briefing, l'étiquette du porte-monnaie, l'étiquette de situation et les règles se mettent à jour seuls à partir de ces valeurs. Dans le code, ces champs sont privés : on les lit avec leurs getters (`get_rent_amount()`, `has_job()`…), comme pour les autres données fixes (voir les conventions en A.1).
 
 ### A.6 Ajouter un choix du jour
 

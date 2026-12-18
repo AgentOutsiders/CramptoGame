@@ -15,5 +15,4 @@ _name = "Appareil photo"
 _price = 150.0
 _texture = ExtResource("3")
 _stat_modifiers = Array[ExtResource("1")]([SubResource("Mod_0")])
-_description = "Un appareil photo."
 _max_owned = 1

@@ -16,6 +16,5 @@ _name = "Surligneur"
 _price = 8.0
 _texture = ExtResource("3_icon")
 _stat_modifiers = Array[ExtResource("1_mod")]([SubResource("Resource_mod1")])
-_description = "Un surligneur."
 _max_owned = 3
 metadata/_custom_type_script = "uid://cdjt27bxeesjj"
